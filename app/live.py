@@ -42,6 +42,13 @@ class DeviceSession:
         """Send a [System ...] message into the conversation so the agent acts on it."""
         if not self.live:
             return
+        # the same system message twice in a short window (e.g. on accept and on reconnect) would make the agent repeat itself
+        recent = getattr(self, "_recent_injects", {})
+        t = time.time()
+        if t - recent.get(text, 0) < 15:
+            return
+        recent[text] = t
+        self._recent_injects = {k: v for k, v in recent.items() if t - v < 60}
         HUB.event("inject", text[:160], role=self.role)
         try:
             await self.live.send_client_content(turns={"role": "user", "parts": [{"text": text}]}, turn_complete=True)
@@ -186,11 +193,13 @@ class DeviceSession:
                 if sc.interrupted:
                     await self.to_browser({"type": "interrupted"})
                 if sc.input_transcription and sc.input_transcription.text:
-                    self.user_line = say(self.role, sc.input_transcription.text, final=False)
+                    self.user_line = say(self.role, sc.input_transcription.text, final=False,
+                                         finished=bool(sc.input_transcription.finished))
                     await self.to_browser({"type": "heard", "text": self.user_line["text"]})
                 if sc.output_transcription and sc.output_transcription.text:
                     HUB.agent(voice_agent(self.role), "speaking")
-                    self.agent_line = say(self.role + "_agent", sc.output_transcription.text, final=False)
+                    self.agent_line = say(self.role + "_agent", sc.output_transcription.text, final=False,
+                                          finished=bool(sc.output_transcription.finished))
                     await self.to_browser({"type": "said", "text": self.agent_line["text"]})
                 if sc.model_turn:
                     for p in sc.model_turn.parts:

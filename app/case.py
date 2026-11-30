@@ -118,13 +118,19 @@ class Hub:
 HUB = Hub()
 
 
-def say(role: str, text: str, lang: Optional[str] = None, final: bool = True) -> Dict:
-    """Append (or extend) a transcript line for a speaker."""
+def say(role: str, text: str, lang: Optional[str] = None, final: bool = True, finished: bool = False) -> Dict:
+    """Append (or extend) a transcript line for a speaker.
+    Live transcription streams pieces and may also send the whole utterance again at the end (finished=True);
+    a piece that repeats what is already there replaces the line instead of doubling it."""
     tr = HUB.case["transcript"]
     if tr and tr[-1]["role"] == role and not tr[-1]["final"]:
-        tr[-1]["text"] += text
-        tr[-1]["final"] = final
         line = tr[-1]
+        have, new = line["text"].strip(), text.strip()
+        if new and (finished or len(new) > 12) and (new == have or new.startswith(have) or have.endswith(new)):
+            line["text"] = text if len(new) >= len(have) else line["text"]
+        else:
+            line["text"] += text
+        line["final"] = final
     else:
         line = {"id": uuid.uuid4().hex[:8], "t": now(), "role": role, "text": text, "lang": lang,
                 "final": final, "translations": {}}
