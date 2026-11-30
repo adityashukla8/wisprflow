@@ -67,6 +67,7 @@ export default function Caller() {
           </>
         )}
         {v.state === 'error' && <div className="err">{v.detail}</div>}
+        {!c.pin && <div className="demo-area">Demo area: Kamareddy district, Telangana · describe a nearby village, temple, masjid, school, petrol pump or railway station</div>}
         {unit && <div className="foot"><SimTag>ambulance position: simulated source</SimTag></div>}
       </div>
     </div>

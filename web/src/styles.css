@@ -237,3 +237,5 @@ button { font: inherit; cursor: pointer; border: 0; }
 /* light theme polish */
 .crew-head, .agents, .panel { box-shadow: 0 1px 2px #0f172a0d; }
 .leaflet-container { background: #e9eef3; }
+
+.demo-area { font-size: 11.5px; color: var(--muted); max-width: 360px; line-height: 1.4; }

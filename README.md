@@ -37,6 +37,16 @@ Microphones on phones and tablets need HTTPS, so for multi-device use, serve the
 
 Both screens offer **push-to-talk** (hold the button, or the Space bar on a laptop) so devices in the same room do not trigger each other, and a hands-free mode.
 
+### Try it
+
+The map covers **Kamareddy district, Telangana** (real OpenStreetMap roads and places); the simulated ambulances and hospitals are in the same district. Open `/caller` on one device and `/crew` on another, press **Call 108** and describe an emergency in any language. Describe where you are using real places, for example:
+
+- "Kamareddy ke paas, highway pe petrol pump hai, saamne masjid hai"
+- "near Kamareddi railway station, there is a Hanuman temple"
+- "Lingapur village, near the school"
+
+The system asks one narrowing question at a time (answer yes, no or not sure) until it has a single pin. Places outside the district will not match; it will keep asking for a nearby landmark.
+
 ### Configuration (`.env`)
 
 | Variable | Purpose |
