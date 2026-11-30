@@ -15,6 +15,15 @@ from .case import HUB, say
 SESSIONS: Dict[str, "DeviceSession"] = {}
 
 
+def voice_agent(role: str) -> str:
+    """Which voice agent is talking on this device right now."""
+    if role == "crew":
+        return "assistant"
+    if role == "caller":
+        return "family" if HUB.case["phase"] in ("en_route", "handover") else "call"
+    return ""
+
+
 class DeviceSession:
     def __init__(self, ws: WebSocket, role: str, hospital_id: Optional[str], hospital_name: str, ptt: bool = False):
         self.ptt = ptt  # push-to-talk: the device marks speech start/end instead of automatic voice detection
@@ -70,6 +79,7 @@ class DeviceSession:
             while True:
                 async with client.aio.live.connect(model=config.LIVE_MODEL, config=self.live_config()) as live:
                     self.live = live
+                    HUB.agent(voice_agent(self.role), "listening")
                     if first:
                         await self.to_browser({"type": "status", "state": "live", "model": config.LIVE_MODEL})
                         await self.on_connect()
@@ -93,6 +103,7 @@ class DeviceSession:
                 await asyncio.sleep(0.3)
         finally:
             up.cancel()
+            HUB.agent(voice_agent(self.role), "idle")
 
     async def on_connect(self):
         c = HUB.case
@@ -166,6 +177,7 @@ class DeviceSession:
                     self.user_line = say(self.role, sc.input_transcription.text, final=False)
                     await self.to_browser({"type": "heard", "text": self.user_line["text"]})
                 if sc.output_transcription and sc.output_transcription.text:
+                    HUB.agent(voice_agent(self.role), "speaking")
                     self.agent_line = say(self.role + "_agent", sc.output_transcription.text, final=False)
                     await self.to_browser({"type": "said", "text": self.agent_line["text"]})
                 if sc.model_turn:
@@ -174,6 +186,7 @@ class DeviceSession:
                             await self.to_browser(audio=p.inline_data.data)
                 if sc.turn_complete or sc.generation_complete:
                     await self.close_lines()
+                    HUB.agent(voice_agent(self.role), "listening")
             if not got:
                 return  # the Live connection closed; run() reconnects
 
@@ -182,7 +195,8 @@ class DeviceSession:
             line = getattr(self, attr)
             if line and not line["final"]:
                 line["final"] = True
-                if line["role"] == "caller":
+                if line["role"] == "caller" and HUB.case["phase"] in ("call", "dispatched", "on_scene"):
+                    HUB.handoff("call", "relay", "caller's words → crew language")
                     asyncio.ensure_future(S.translate_line(line, ["crew"]))
                 if line["role"] == "crew_agent" and self.pending_note and ("as per" in line["text"].lower() or len(line["text"]) > 80):
                     n, self.pending_note = self.pending_note, None

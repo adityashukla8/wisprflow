@@ -71,6 +71,7 @@ async def coach_loop():
         except Exception as e:
             HUB.event("error", f"coach look: {e}")
             continue
+        HUB.agent("vision", "watching", (look.get("saw") or "watching")[:80])
         if look.get("saw"):
             c["coach"]["last_look"] = {"t": now(), "saw": look["saw"]}
             HUB.changed()
@@ -83,6 +84,7 @@ async def coach_loop():
         c["coach"].setdefault("raised", []).append(concern)
         refs = await S.protocols(look.get("protocol_query") or concern, "crew") if (look.get("protocol_query") or concern) else []
         c["coach"]["pending_concern"] = concern
+        HUB.handoff("vision", "assistant", concern[:90])
         await crew.inject("[System: vision alert] The camera shows: " + look.get("saw", "") + ". Concern: " + concern
                           + ". Protocol entries: " + json.dumps([{"id": p["id"], "text": p["text"], "source": p["source"]} for p in refs[:2]], ensure_ascii=False)
                           + ". Tell the crew in one short sentence in their language, starting with 'As per <source>' if you use a protocol, "

@@ -37,7 +37,15 @@ def new_case() -> Dict[str, Any]:
         "coach": {"active": False, "notes": [], "frames": 0, "camera_started": None},
         "family": {"messages": []},
         "events": [],
+        # orchestration view: which agent is doing what, and the handoffs between them
+        "agents": {a: {"status": "idle", "detail": "", "t": 0} for a in AGENTS},
+        "handoffs": [],
     }
+
+
+# voice agents talk to people; background agents work on the case and report through the voice agents
+AGENTS = ["call", "dispatch", "relay", "finder", "assistant", "vision", "family",
+          "cap_vitals_capture", "cap_drug_advisory", "cap_vision_guidance", "cap_documentation"]
 
 
 class Hub:
@@ -58,6 +66,25 @@ class Hub:
 
     def changed(self):
         self._dirty.set()
+
+    def agent(self, aid: str, status: str, detail: Optional[str] = None):
+        """Update one agent's status (idle, listening, speaking, working, watching, done)."""
+        a = self.case["agents"].get(aid)
+        if a is None:
+            return
+        if a["status"] == status and (detail is None or a["detail"] == detail):
+            return
+        a["status"] = status
+        if detail is not None:
+            a["detail"] = detail
+        a["t"] = now()
+        self.changed()
+
+    def handoff(self, frm: str, to: str, text: str):
+        """Record work passed from one agent to another."""
+        self.case["handoffs"].append({"t": now(), "from": frm, "to": to, "text": text})
+        del self.case["handoffs"][:-30]
+        self.changed()
 
     def set_phase(self, phase: str):
         if self.case["phase"] == phase:

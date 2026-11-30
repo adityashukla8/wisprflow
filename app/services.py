@@ -97,6 +97,7 @@ def listener_lang(role: str) -> Optional[str]:
 
 
 async def translate_line(line: Dict, targets: List[str]):
+    HUB.agent("relay", "working", "translating for " + ", ".join(targets))
     for t in targets:
         lang = listener_lang(t)
         if not lang:
@@ -105,6 +106,7 @@ async def translate_line(line: Dict, targets: List[str]):
         if tx:
             line["translations"][t] = tx
             HUB.changed()
+    HUB.agent("relay", "idle", "last: " + (line["text"][:40] if line.get("text") else ""))
 
 
 # ---------------- dispatch and tracking ----------------
@@ -112,6 +114,8 @@ async def dispatch():
     c = HUB.case
     if c["unit"] or not c["pin"]:
         return
+    HUB.handoff("call", "dispatch", f"pin set near {c['pin']['label']}")
+    HUB.agent("dispatch", "working", "routing free ambulances to the pin")
     fleet = (await src_get("/fleet"))["units"]
     scene = (c["pin"]["lat"], c["pin"]["lon"])
     options = []
@@ -131,6 +135,8 @@ async def dispatch():
                  "leg": "to_scene", "lat": u["lat"], "lon": u["lon"], "assigned_at": now(),
                  "considered": [{"id": x[1]["id"], "eta_min": round(x[0] / 60, 1)} for x in options]}
     HUB.event("dispatch", f"{u['id']} assigned, routed ETA {round(secs / 60)} min", eta_min=round(secs / 60))
+    HUB.agent("dispatch", "watching", f"{u['id']} assigned · tracking ETA")
+    HUB.handoff("dispatch", "call", f"{u['id']} assigned, ETA {round(secs / 60)} min")
     HUB.set_phase("dispatched")
 
 
@@ -152,6 +158,8 @@ async def track_loop():
         u["time_scale"] = fleet["time_scale"]
         if me["arrived"] and u["leg"] == "to_scene" and c["phase"] == "dispatched":
             HUB.event("arrival", f"{u['id']} reached the patient")
+            HUB.handoff("dispatch", "finder", "ambulance on scene · find a hospital")
+            HUB.agent("dispatch", "done", f"{u['id']} on scene")
             HUB.set_phase("on_scene")
         elif me["arrived"] and u["leg"] == "to_hospital" and c["phase"] == "en_route":
             HUB.event("arrival", f"{u['id']} reached {c['finder']['accepted']['name']}")
@@ -170,6 +178,8 @@ async def start_transport() -> Dict:
                                                "label": f"to {acc['name']}", "time_scale": config.TRANSPORT_TIME_SCALE})
     u.update({"leg": "to_hospital", "route": r["coords"], "eta_s": r["seconds"]})
     HUB.event("transport", f"leaving for {acc['name']}, ETA {round(r['seconds'] / 60)} min")
+    HUB.agent("dispatch", "watching", f"to {acc['name']} · tracking ETA")
+    HUB.handoff("assistant", "family", "patient on the way · caller line becomes family companion")
     HUB.set_phase("en_route")
     return {"ok": True, "destination": acc["name"], "eta_min": round(r["seconds"] / 60),
             "next": "Tell the crew the destination and ETA in one sentence. Then, in their language, ask permission to watch "
@@ -217,6 +227,7 @@ async def run_finder():
     if f["state"] not in ("idle", "failed"):
         return
     f["state"] = "ranking"
+    HUB.agent("finder", "working", "deriving needs and ranking hospitals")
     HUB.changed()
     needs = await derive_needs()
     hs = (await src_get("/hospitals"))["hospitals"]
@@ -236,6 +247,7 @@ async def run_finder():
     summary = patient_summary()
     first = next((h for h in ranked if not h["missing_listed"]), None)
     if first:
+        HUB.agent("finder", "working", f"checking {first['name']}")
         await tell_crew(f"The patient needs {', '.join(needs).replace('_', ' ') or 'emergency care'}. "
                         f"Checking availability at {first['name']}, {first['eta_min']} minutes away.")
     for i, h in enumerate(ranked):
@@ -263,9 +275,14 @@ async def run_finder():
                   accept=bool(res.get("accept")))
         if not res.get("accept"):
             nxt = next((x for x in ranked[i + 1:] if not x["missing_listed"]), None)
+            HUB.handoff("finder", "assistant", f"{h['name']}: {_why(res.get('reason'))}")
+            if nxt:
+                HUB.agent("finder", "working", f"checking {nxt['name']}")
             await tell_crew(f"{h['name']} replied: {_why(res.get('reason'))}. "
                             + (f"Now checking {nxt['name']}, {nxt['eta_min']} minutes away." if nxt else "No other listed hospital left."))
         if res.get("accept"):
+            HUB.agent("finder", "done", f"{h['name']} locked")
+            HUB.handoff("finder", "assistant", f"{h['name']} accepted · destination locked")
             await tell_crew(f"{h['name']} has confirmed it can take the patient; locking it as the destination. "
                             f"Road time {h['eta_min']} minutes. The crew can say when they are leaving.")
             f["accepted"] = dict(h, bay=res.get("bay"), reason=res.get("reason"))
@@ -276,6 +293,7 @@ async def run_finder():
                 asyncio.ensure_future(fn("finder", "accepted"))
             return
     f["state"] = "failed"
+    HUB.agent("finder", "done", "no hospital accepted")
     f["pending"] = None
     HUB.event("finder", "no hospital accepted; escalate to control room")
 
@@ -327,6 +345,7 @@ async def coach_look(facts: Dict) -> Dict:
     f = LAST_FRAME
     if not f.get("data") or now() - f["t"] > 15:
         return {"needs_action": False, "saw": None}
+    HUB.agent("vision", "working", "analysing the latest frame")
     prompt = ("You watch an ambulance patient camera for the crew. Describe briefly what you see of the patient and "
               "equipment. Decide if something needs the crew's attention now (for example: patient position, airway, "
               "bleeding, a monitor showing an alarming value, a reading that is old for this patient). Do not invent "

@@ -1,6 +1,7 @@
 import { useMemo, useState, useEffect } from 'react'
 import CameraPanel from '../components/CameraPanel.jsx'
 import MapView from '../components/MapView.jsx'
+import AgentsPanel from '../components/AgentsPanel.jsx'
 import Orb from '../components/Orb.jsx'
 import { ModeBadge, SimTag, Timeline, TalkControl } from '../components/Bits.jsx'
 import { ensureTabCapture } from '../lib/capture.js'
@@ -134,6 +135,7 @@ export default function Crew() {
             <button className="mic-btn" onClick={async () => { v.start(); if (cfg?.camera?.youtube_id) ensureTabCapture() }} disabled={cfg && !cfg.key_set}>{cfg && !cfg.key_set ? 'key not set' : 'Start voice'}</button>}
         </div>
       </header>
+      <AgentsPanel c={c} />
       <main className="crew-main">
         <div className="crew-left">
           {['en_route', 'handover'].includes(c.phase) ? (

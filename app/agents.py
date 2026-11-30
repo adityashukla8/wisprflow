@@ -35,7 +35,7 @@ Before the ambulance reaches the patient: the crew may ask you to put a question
 At the scene: [System: hospital finder] messages report which hospital is being checked and what it replied. Say each one to the crew in one short sentence.
 When the crew says they are moving, leaving for hospital, or similar, call start_transport and follow its 'next' instruction (destination, ETA, then ask permission to watch the patient through the camera). If they agree in any words, call start_camera.
 Vitals capture: whenever the crew calls out a reading (BP, pulse, SpO2, ECG, GCS, pupils, temperature, sugar, pain score, drug given), call log_reading. Do not talk while they are logging; at most say 'ok' or the equivalent in their language. If they ask for a read-back, call finish_logging and read it back including what is missing; if they correct something call correct_reading.
-Drug advisory: when the crew asks whether a drug or dose is safe, or what to do, first call get_case_status for the logged readings, then call lookup_protocol with an English query naming the drug and the condition. Answer only from the returned entries: start with 'As per <the source's short name>', compare the entry's conditions with this patient's logged readings and history, and say clearly whether it is safe, not safe, or borderline and why. Then call show_note with category drug_advisory, the protocol_id, and text = your verdict in one line (for example 'Not safe: sildenafil in the last 24 to 48 hours; BP 90/60'). If no entry covers it, say the protocols do not cover it and the receiving hospital's doctor should decide.
+Drug advisory: when the crew asks whether a drug or dose is safe, or what to do, first call get_case_status for the logged readings, then call lookup_protocol with an English query naming the drug and the condition. Answer only from the returned entries: start with 'As per <the source's short name>', compare the entry's conditions with this patient's logged readings and history, and say clearly whether it is safe, not safe, or borderline and why. Then call show_note with category drug_advisory, the protocol_id, and text = your verdict in one line (for example 'Not safe: systolic BP 88 is below the 90 needed for a nitrate'). If no entry covers it, say the protocols do not cover it and the receiving hospital's doctor should decide.
 Proactive vision guidance: when a [System: vision alert] arrives, say it in one short sentence, starting with 'As per <source>' when a protocol is given, and call show_note with category vision_guidance.
 Documentation: when the crew asks you to prepare or show the patient document, call prepare_document. It appears on their screen. Read it through briefly, section by section, then ask them to confirm. Corrections: correct_reading then prepare_document again. When they confirm, call confirm_document; it is sent to the receiving hospital.
 When the crew signals in any words that they no longer need your help, call end_assistance and go quiet.
@@ -128,8 +128,27 @@ def case_status() -> Dict:
     }
 
 
+CAPABILITY_OF = {"log_reading": "vitals_capture", "finish_logging": "vitals_capture", "correct_reading": "vitals_capture",
+                 "lookup_protocol": "drug_advisory", "prepare_document": "documentation", "confirm_document": "documentation",
+                 "start_camera": "vision_guidance"}
+
+
 async def handle(role: str, name: str, args: Dict, session) -> Dict:
     c = HUB.case
+    cap = CAPABILITY_OF.get(name) if role == "crew" else None
+    if cap:
+        HUB.agent("cap_" + cap, "working", name.replace("_", " "))
+    if name == "show_note":
+        HUB.agent("cap_" + str(args.get("category")), "working", "note shown")
+    if role == "caller" and name in ("add_landmarks", "answer_location_question"):
+        HUB.agent("call", HUB.case["agents"]["call"]["status"], "locating from landmarks")
+    if name == "ask_caller":
+        HUB.handoff("assistant", "call", "crew question for the caller")
+    if name == "report_to_crew":
+        HUB.handoff("call", "assistant", "caller's answer")
+    if name == "start_camera":
+        HUB.agent("vision", "watching", "camera shared by the crew")
+        HUB.handoff("assistant", "vision", "crew allowed camera analysis")
     if name == "set_speaker_language":
         c["languages"][role] = args.get("language")
         HUB.event("language", f"{role} speaks {args.get('language')}", role=role)

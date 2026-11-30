@@ -199,3 +199,28 @@ button { font: inherit; cursor: pointer; border: 0; }
 .crew-head .eta { white-space: nowrap; }
 .timeline span, .timeline > * { white-space: nowrap; }
 @media (max-width: 1350px) { .crew-head .case { display: none; } }
+
+/* agents / orchestration */
+.crew { grid-template-rows: auto auto 1fr auto; }
+.agents { margin: 10px 12px 0; padding: 8px 12px; border: 1px solid #1f2937; border-radius: 12px; background: #0d1420; display: grid; gap: 6px; }
+.agents-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.agents-title { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: #64748b; margin-right: 4px; }
+.agent { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px; border: 1px solid #1f2937; font-size: 12px; color: #64748b; background: #0b1017; transition: all .25s; }
+.agent .dot { width: 7px; height: 7px; border-radius: 50%; background: #334155; }
+.agent .an { color: #94a3b8; font-weight: 600; }
+.agent .as { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
+.agent.listening { border-color: #14532d; } .agent.listening .dot { background: #22c55e; } .agent.listening .as { color: #4ade80; }
+.agent.watching { border-color: #1e3a8a; } .agent.watching .dot { background: #60a5fa; } .agent.watching .as { color: #93c5fd; }
+.agent.working { border-color: #2563eb; background: #172554; } .agent.working .an { color: #dbeafe; } .agent.working .dot { background: #60a5fa; animation: pulse 1s infinite; } .agent.working .as { color: #bfdbfe; }
+.agent.speaking { border-color: #e11d48; background: #4c0519; } .agent.speaking .an { color: #fff; } .agent.speaking .dot { background: #fb7185; animation: pulse .6s infinite; } .agent.speaking .as { color: #fecdd3; }
+.agent.done .dot { background: #16a34a; } .agent.done .as { color: #86efac; }
+.agent.used .dot { background: #475569; }
+.caps-mini { display: inline-flex; gap: 3px; margin-left: 4px; }
+.capm { font-size: 9px; padding: 1px 5px; border-radius: 6px; border: 1px solid #1f2937; color: #475569; }
+.capm.used { color: #93c5fd; border-color: #1e3a8a; }
+.capm.on { color: #fff; background: #2563eb; border-color: #2563eb; }
+.handoffs { display: flex; gap: 14px; font-size: 11.5px; color: #64748b; white-space: nowrap; overflow: hidden; }
+.handoffs .ho { overflow: hidden; text-overflow: ellipsis; }
+.handoffs .ho b { color: #94a3b8; font-weight: 600; }
+.handoffs .ho.fresh { color: #cbd5e1; } .handoffs .ho.fresh b { color: #93c5fd; }
+@keyframes pulse { 0%,100% { opacity: 1; transform: scale(1) } 50% { opacity: .4; transform: scale(1.35) } }
