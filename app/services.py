@@ -229,11 +229,17 @@ async def ask_camera():
     from .live import SESSIONS
     c = HUB.case
     c["coach"]["camera_asked"] = True
-    crew = SESSIONS.get("crew")
-    if crew and not c["coach"].get("camera_on"):
-        await asyncio.sleep(4)  # let the acceptance sentence finish first
-        if not c["coach"].get("camera_on"):
-            await crew.inject(CAMERA_ASK)
+    case_id = c["id"]
+    await asyncio.sleep(6)  # let the acceptance sentence finish first
+    for attempt in range(2):  # ask, and ask once more if the camera is still off
+        crew = SESSIONS.get("crew")
+        if HUB.case["id"] != case_id or c["coach"].get("camera_on"):
+            return
+        if crew:
+            await crew.inject(CAMERA_ASK if attempt == 0 else
+                              "[System: camera request] The camera is still not shared. Ask the crew once more, briefly, in their language, "
+                              "whether you may observe the patient through the camera to guide them. If they agree, call start_camera.")
+        await asyncio.sleep(25)
 
 
 def _why(reason: Optional[str]) -> str:
@@ -305,7 +311,7 @@ async def run_finder():
             HUB.case["coach"]["camera_asked"] = True
             await tell_crew(f"{h['name']} has confirmed it can take the patient; locking it as the destination. "
                             f"Road time {h['eta_min']} minutes.")
-            await ask_camera()
+            TASKS.append(asyncio.ensure_future(ask_camera()))
             f["accepted"] = dict(h, bay=res.get("bay"), reason=res.get("reason"))
             f["state"] = "accepted"
             f["pending"] = None
