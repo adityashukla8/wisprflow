@@ -105,10 +105,32 @@ async def gps(g: Gps):
     if not S.in_coverage(g.lat, g.lon):
         HUB.case["gps_outside"] = g.dict()
         HUB.event("gps", "GPS fix is outside the mapped district; location from speech only", role="caller")
+        await tell_caller_gps()
         return {"ok": True, "used": False, "km_away": round(_km_to_coverage(g.lat, g.lon))}
     HUB.case["gps"] = g.dict()
     HUB.event("gps", f"GPS fix ±{round(g.accuracy or 0)} m", role="caller")
+    await tell_caller_gps()
     return {"ok": True, "used": True}
+
+
+async def tell_caller_gps():
+    """Let the call agent know what the phone's GPS gave, once, whichever arrives first (GPS or session)."""
+    c = HUB.case
+    sess = SESSIONS.get("caller")
+    if not sess or not sess.live or c.get("gps_told") or c["phase"] != "call":
+        return
+    c["gps_told"] = True
+    await sess.inject(gps_note())
+
+
+def gps_note() -> str:
+    from .locate import nearest_place
+    c = HUB.case
+    g = c.get("gps")
+    if g:
+        return (f"[System] Phone GPS: rough fix ±{round(g.get('accuracy') or 0)} m near {nearest_place((g['lat'], g['lon']), S.POIS)}. "
+                "It is not exact; still get a nearby landmark to pin the spot.")
+    return "[System] Phone GPS is not usable for this call (outside the mapped district or not shared). Locate from landmarks only."
 
 
 def _km_to_coverage(lat: float, lon: float) -> float:

@@ -72,6 +72,10 @@ class DeviceSession:
         c = HUB.case
         if self.role == "crew" and c["phase"] != "call":
             await self.inject(f"[System: case briefing] {json.dumps(_brief(), ensure_ascii=False)}")
+        if self.role == "caller" and c["phase"] == "call" and (c.get("gps") or c.get("gps_outside")) and not c.get("gps_told"):
+            from .main import gps_note
+            c["gps_told"] = True
+            await self.inject(gps_note())
         if self.role == "caller" and c["phase"] in ("en_route", "handover"):
             from .agents import FAMILY
             await self.inject(FAMILY)

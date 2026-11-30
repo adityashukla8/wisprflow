@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Deploy ResQOS to Google Cloud Run (HTTPS, so phone/tablet microphones work).
+# Usage: PROJECT=my-gcp-project [REGION=asia-south1] ./deploy/cloudrun.sh
+# Reads GEMINI_API_KEY and CAM_* from .env if present. The project needs billing enabled.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+: "${PROJECT:?set PROJECT to your GCP project id}"
+REGION="${REGION:-asia-south1}"
+REPO=resqos
+IMAGE="$REGION-docker.pkg.dev/$PROJECT/$REPO/resqos:$(date +%Y%m%d-%H%M%S)"
+[ -f .env ] && { set -a; . ./.env; set +a; }
+
+gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com --project "$PROJECT"
+gcloud artifacts repositories describe "$REPO" --location "$REGION" --project "$PROJECT" >/dev/null 2>&1 ||
+  gcloud artifacts repositories create "$REPO" --repository-format docker --location "$REGION" --project "$PROJECT"
+gcloud builds submit --tag "$IMAGE" --project "$PROJECT" .
+
+# Simulated external sources (fleet, hospitals, protocols)
+gcloud run deploy resqos-sources --image "$IMAGE" --region "$REGION" --project "$PROJECT" \
+  --command uvicorn --args "simsources.main:app,--host,0.0.0.0,--port,8080" \
+  --set-env-vars "RESQOS_SIM_TIME_SCALE=${RESQOS_SIM_TIME_SCALE:-4}" \
+  --min-instances 0 --max-instances 1 --allow-unauthenticated --quiet
+SOURCES_URL=$(gcloud run services describe resqos-sources --region "$REGION" --project "$PROJECT" --format 'value(status.url)')
+
+# App: one instance holds the live case, so cap at one; long timeout for voice WebSockets
+ENV_FILE=$(mktemp); trap 'rm -f "$ENV_FILE"' EXIT
+cat > "$ENV_FILE" <<EOF
+RESQOS_SOURCES_URL: "$SOURCES_URL"
+GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+CAM_YOUTUBE_ID: "${CAM_YOUTUBE_ID:-}"
+CAM_START: "${CAM_START:-0}"
+CAM_END: "${CAM_END:-0}"
+EOF
+gcloud run deploy resqos --image "$IMAGE" --region "$REGION" --project "$PROJECT" \
+  --env-vars-file "$ENV_FILE" --port 3000 --memory 1Gi --cpu 1 \
+  --min-instances 0 --max-instances 1 --session-affinity --timeout 3600 \
+  --allow-unauthenticated --quiet
+gcloud run services describe resqos --region "$REGION" --project "$PROJECT" --format 'value(status.url)'

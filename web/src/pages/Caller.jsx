@@ -16,14 +16,14 @@ export default function Caller() {
   const [gpsState, setGpsState] = useState(null)
   const call = async () => {
     await fetch('/api/case/reset', { method: 'POST' })
-    if (!navigator.geolocation) setGpsState({ text: 'GPS not available on this device · locating by landmarks', bad: true })
+    if (!navigator.geolocation) setGpsState({ text: 'No GPS on this device · using landmarks', bad: true })
     else {
       setGpsState({ text: 'Getting GPS fix…' })
       navigator.geolocation.getCurrentPosition(async p => {
         const r = await fetch('/api/case/gps', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lat: p.coords.latitude, lon: p.coords.longitude, accuracy: p.coords.accuracy }) }).then(r => r.json()).catch(() => ({}))
-        setGpsState(r.used ? { text: `GPS fix ±${Math.round(p.coords.accuracy)} m · narrowing with landmarks`, ok: true }
-          : { text: `GPS is ${r.km_away ?? '?'} km outside the mapped district · locating by landmarks`, bad: true })
-      }, e => setGpsState({ text: (e.code === 1 ? 'GPS permission denied' : 'No GPS fix') + ' · locating by landmarks', bad: true }),
+        setGpsState(r.used ? { text: `GPS ±${Math.round(p.coords.accuracy)} m · confirming with landmarks`, ok: true }
+          : { text: `GPS ${r.km_away ?? '?'} km outside mapped area · using landmarks`, bad: true })
+      }, e => setGpsState({ text: (e.code === 1 ? 'GPS permission denied' : 'No GPS fix') + ' · using landmarks', bad: true }),
       { enableHighAccuracy: true, timeout: 8000 })
     }
     v.start()
