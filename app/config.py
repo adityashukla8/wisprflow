@@ -21,6 +21,9 @@ SOURCES_URL = os.environ.get("RESQOS_SOURCES_URL", "http://127.0.0.1:8081")
 # Optional separate speed for the ride to hospital (simulated fleet); empty = same as the fleet default
 TRANSPORT_TIME_SCALE = float(os.environ.get("RESQOS_TRANSPORT_TIME_SCALE", "0") or 0) or None
 
+# Seconds after the crew shares the camera at which the assistant speaks unprompted about what it sees
+VISION_MOMENTS_S = [int(x) for x in os.environ.get("RESQOS_VISION_MOMENTS_S", "20,60").split(",") if x.strip()]
+
 # Patient camera clip (set by the operator; empty means no clip configured)
 CAM_YOUTUBE_ID = os.environ.get("CAM_YOUTUBE_ID", "").strip()
 CAM_START = int(os.environ.get("CAM_START", "0") or 0)

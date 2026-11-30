@@ -117,6 +117,9 @@ class DeviceSession:
         c = HUB.case
         if self.role == "crew" and c["phase"] != "call":
             await self.inject(f"[System: case briefing] {json.dumps(_brief(), ensure_ascii=False)}")
+        if self.role == "crew" and c["finder"].get("accepted") and not c["coach"].get("camera_on") and c["phase"] in ("on_scene", "en_route"):
+            await asyncio.sleep(3)
+            await self.inject(S.CAMERA_ASK)
         if self.role == "caller" and c["phase"] == "call" and (c.get("gps") or c.get("gps_outside")) and not c.get("gps_told"):
             from .main import gps_note
             c["gps_told"] = True

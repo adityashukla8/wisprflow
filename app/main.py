@@ -16,7 +16,7 @@ from .case import HUB, now
 from .live import SESSIONS, voice_ws
 
 app = FastAPI(title="ResQOS")
-COACH_EVERY_S = 12
+COACH_EVERY_S = 10
 COACH_ALERT_GAP_S = 40
 
 
@@ -53,42 +53,53 @@ async def on_phase(old: str, new: str):
 
 
 async def coach_loop():
-    """Every few seconds en route: a vision check decides; the crew's voice session speaks only when needed."""
+    """Vision watcher. Every few seconds it looks at the newest camera frame (shown on the tablet as 'Sees: ...').
+    At fixed moments after the crew shares the camera (config), the assistant speaks unprompted: what it sees, then guidance.
+    The timing is fixed; what it says comes from the live frame and the protocol library."""
     while True:
-        await asyncio.sleep(COACH_EVERY_S)
+        await asyncio.sleep(3)
         c = HUB.case
-        crew = SESSIONS.get("crew")
-        if not (c["coach"]["active"] and c["coach"].get("camera_on") and c["phase"] in ("on_scene", "en_route")):
+        co = c["coach"]
+        if not (co.get("camera_on") and c["phase"] in ("on_scene", "en_route") and co.get("active", True)):
             continue
+        elapsed = now() - (co.get("camera_started") or now())
+        spoken = co.setdefault("moments_done", [])
+        due = next((m for m in config.VISION_MOMENTS_S if m not in spoken and elapsed >= m), None)
+        if due is None and now() - co.get("last_look_t", 0) < COACH_EVERY_S:
+            continue
+        co["last_look_t"] = now()
         last = {}
         for v in c["vitals"]:
             last[v["name"].lower()] = v
         facts = {"triage": {k: v["value"] for k, v in c["triage"].items()},
                  "readings": {k: {"value": v["value"], "minutes_ago": round((now() - v["t"]) / 60, 1)} for k, v in last.items()},
-                 "already_raised": c["coach"].get("raised", [])[-3:]}
+                 "already_said": [n["text"] for n in co["notes"] if n.get("kind") == "vision_guidance"][-2:]}
         try:
             look = await S.coach_look(facts)
         except Exception as e:
-            HUB.event("error", f"coach look: {e}")
+            HUB.event("error", f"vision look: {e}")
             continue
-        HUB.agent("vision", "watching", (look.get("saw") or "watching")[:80])
-        if look.get("saw"):
-            c["coach"]["last_look"] = {"t": now(), "saw": look["saw"]}
-            HUB.changed()
+        if not look.get("saw"):
+            continue  # no fresh frame yet; a due moment waits for one
+        co["last_look"] = {"t": now(), "saw": look["saw"]}
+        HUB.agent("vision", "watching", look["saw"][:80])
+        HUB.changed()
+        crew = SESSIONS.get("crew")
+        if due is None or not crew:
+            continue
+        spoken.append(due)
         concern = (look.get("concern") or "").strip()
-        if not (look.get("needs_action") and concern and crew):
-            continue
-        if now() - c["coach"].get("last_alert_t", 0) < COACH_ALERT_GAP_S or concern in c["coach"].get("raised", [])[-3:]:
-            continue
-        c["coach"]["last_alert_t"] = now()
-        c["coach"].setdefault("raised", []).append(concern)
-        refs = await S.protocols(look.get("protocol_query") or concern, "crew") if (look.get("protocol_query") or concern) else []
-        c["coach"]["pending_concern"] = concern
-        HUB.handoff("vision", "assistant", concern[:90])
-        await crew.inject("[System: vision alert] The camera shows: " + look.get("saw", "") + ". Concern: " + concern
-                          + ". Protocol entries: " + json.dumps([{"id": p["id"], "text": p["text"], "source": p["source"]} for p in refs[:2]], ensure_ascii=False)
-                          + ". Tell the crew in one short sentence in their language, starting with 'As per <source>' if you use a protocol, "
-                            "using only the protocol text for any advice, then call show_note with category vision_guidance, the text, what you saw and the protocol id.")
+        query = look.get("protocol_query") or concern or ((c["triage"].get("complaint") or {}).get("value", "") + " monitoring")
+        refs = await S.protocols(query, "crew")
+        co["pending_concern"] = concern or look["saw"]
+        HUB.handoff("vision", "assistant", (concern or look["saw"])[:90])
+        await crew.inject(
+            "[System: vision observation] The camera shows: " + look["saw"] + ". Possible concern: " + (concern or "none noted")
+            + ". Protocol entries: " + json.dumps([{"id": p["id"], "text": p["text"], "source": p["source"]} for p in refs[:2]], ensure_ascii=False)
+            + ". Speak to the crew now, unprompted, in their language. First say what you can see, starting like 'From what I can see' "
+              "(in Hinglish for example 'Main dekh sakta hoon ki'), in one sentence. Then one sentence of guidance starting 'As per <source>', "
+              "using only the protocol text; if no entry fits, say what you will keep watching. Then call show_note with category "
+              "vision_guidance, the text, what you saw and the protocol id.")
 
 
 @app.on_event("startup")

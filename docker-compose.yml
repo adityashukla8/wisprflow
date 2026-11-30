@@ -12,7 +12,7 @@ services:
       RESQOS_SOURCES_URL: http://sources:8081
       RESQOS_TRANSPORT_TIME_SCALE: ${RESQOS_TRANSPORT_TIME_SCALE:-}
       CAM_YOUTUBE_ID: ${CAM_YOUTUBE_ID:-YMKpMXaLZdc}
-      CAM_START: ${CAM_START:-5615}
+      CAM_START: ${CAM_START:-5635}
       CAM_END: ${CAM_END:-5700}
     depends_on:
       - sources

@@ -219,6 +219,23 @@ async def tell_crew(text: str):
         await crew.inject("[System: hospital finder] " + text + " Tell the crew all of it in one or two short sentences, including any reason given.")
 
 
+CAMERA_ASK = ("[System: camera request] Now, unprompted, ask the crew in their language for permission to observe the patient "
+              "through the camera so you can guide them while they treat (for example 'Kya main camera se patient ko observe kar sakta hoon, "
+              "taaki aap treat karte waqt main guide kar sakun?'). If they agree in any words, call start_camera.")
+
+
+async def ask_camera():
+    """The assistant asks for camera consent once a hospital is locked (or as soon as the crew's voice connects after that)."""
+    from .live import SESSIONS
+    c = HUB.case
+    c["coach"]["camera_asked"] = True
+    crew = SESSIONS.get("crew")
+    if crew and not c["coach"].get("camera_on"):
+        await asyncio.sleep(4)  # let the acceptance sentence finish first
+        if not c["coach"].get("camera_on"):
+            await crew.inject(CAMERA_ASK)
+
+
 def _why(reason: Optional[str]) -> str:
     return (reason or "no reason given").replace("_", " ")
 
@@ -287,8 +304,8 @@ async def run_finder():
             HUB.handoff("finder", "assistant", f"{h['name']} accepted · destination locked")
             HUB.case["coach"]["camera_asked"] = True
             await tell_crew(f"{h['name']} has confirmed it can take the patient; locking it as the destination. "
-                            f"Road time {h['eta_min']} minutes. Then, if the camera is not shared yet, ask the crew for permission to watch the "
-                            "patient through the camera while they treat; if they agree, call start_camera.")
+                            f"Road time {h['eta_min']} minutes.")
+            await ask_camera()
             f["accepted"] = dict(h, bay=res.get("bay"), reason=res.get("reason"))
             f["state"] = "accepted"
             f["pending"] = None
