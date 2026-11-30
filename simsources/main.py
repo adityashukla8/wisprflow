@@ -21,6 +21,15 @@ PROTOCOLS = json.load(open(DATA / "protocols.json"))["entries"]
 TRIPS: Dict[str, Dict] = {}
 
 
+@app.post("/reset")
+def reset():
+    """Demo reset: every unit back at base and free, no trips in progress."""
+    TRIPS.clear()
+    FLEET.clear()
+    FLEET.update({u["id"]: dict(u) for u in json.load(open(DATA / "fleet.json"))["units"]})
+    return {"ok": True, "units": len(FLEET)}
+
+
 @app.get("/health")
 def health():
     return {"ok": True, "time_scale": TIME_SCALE}

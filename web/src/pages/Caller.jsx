@@ -1,7 +1,7 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, useEffect } from 'react'
 import MapView from '../components/MapView.jsx'
 import Orb from '../components/Orb.jsx'
-import { ModeBadge, SimTag, TalkControl } from '../components/Bits.jsx'
+import { ModeBadge, SimTag, TalkControl, ResetButton } from '../components/Bits.jsx'
 import { useCase, useConfig, fmtMin } from '../lib/useCase.js'
 import { useVoice } from '../lib/useVoice.js'
 
@@ -14,6 +14,8 @@ export default function Caller() {
   const family = c.phase === 'en_route' || c.phase === 'handover'
 
   const [gpsState, setGpsState] = useState(null)
+  // a reset from either device ends this session; clear the GPS chip with it
+  useEffect(() => { if (v.state === 'idle') setGpsState(null) }, [v.state])
   const call = async () => {
     await fetch('/api/case/reset', { method: 'POST' })
     if (!navigator.geolocation) setGpsState({ text: 'No GPS on this device · using landmarks', bad: true })
@@ -46,7 +48,7 @@ export default function Caller() {
       <div className="caller-map">
         <MapView gps={gps} candidates={c.candidates || []} pin={c.pin} unit={unit}
           hospitals={family && acc ? [{ ...acc, status: 'destination' }] : []} destination={family ? acc : null} compact />
-        <div className="caller-top"><span className="brand">108 · ResQOS</span><ModeBadge cfg={cfg} /></div>
+        <div className="caller-top"><span className="brand">108 · ResQOS</span><span className="top-r"><ResetButton /><ModeBadge cfg={cfg} /></span></div>
         {gpsState && !c.pin && <div className={'gps-chip' + (gpsState.ok ? ' ok' : gpsState.bad ? ' bad' : '')}>{gpsState.text}</div>}
         {status && <div className="eta-card">{unit && !family && <span className="eta-big">{fmtMin(unit.eta_s)}</span>}<span>{status}</span></div>}
       </div>

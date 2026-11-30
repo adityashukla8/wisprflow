@@ -18,6 +18,7 @@ export function useVoice(role, extra = {}) {
     const v = new VoiceLink({
       role, hospitalId: extra.hospitalId, ptt,
       onStatus: (s, m) => {
+        if (s === 'reset') { wanted.current = false; v.stop(); setState('idle'); setHeard(''); setSaid(''); setTalking(false); return }
         setState(s); if (m?.detail) setDetail(m.detail)
         // reconnect if the live session drops while the device is in use
         if ((s === 'closed' || s === 'error') && wanted.current && link.current === v) setTimeout(() => { if (link.current === v) start() }, 1500)

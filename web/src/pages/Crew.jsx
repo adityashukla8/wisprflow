@@ -3,7 +3,7 @@ import CameraPanel from '../components/CameraPanel.jsx'
 import MapView from '../components/MapView.jsx'
 import AgentsPanel from '../components/AgentsPanel.jsx'
 import Orb from '../components/Orb.jsx'
-import { ModeBadge, SimTag, Timeline, TalkControl } from '../components/Bits.jsx'
+import { ModeBadge, SimTag, Timeline, TalkControl, ResetButton } from '../components/Bits.jsx'
 import { ensureTabCapture } from '../lib/capture.js'
 import { useCase, useConfig, fmtMin } from '../lib/useCase.js'
 import { useVoice } from '../lib/useVoice.js'
@@ -130,6 +130,7 @@ export default function Crew() {
         <div className="ch-right">
           {acc ? <span className="dest">→ {acc.name}{acc.bay ? ` · ${acc.bay}` : ''}</span> : c.pin ? <span className="dest">Scene: near {c.pin.label}</span> : null}
           {u && <span className="eta">{fmtMin(u.eta_s)}</span>}
+          <ResetButton />
           <ModeBadge cfg={cfg} />
           {live ? <Orb state="live" level={v.level} speaking={v.speaking} /> :
             <button className="mic-btn" onClick={async () => { v.start(); if (cfg?.camera?.youtube_id) ensureTabCapture() }} disabled={cfg && !cfg.key_set}>{cfg && !cfg.key_set ? 'key not set' : 'Start voice'}</button>}

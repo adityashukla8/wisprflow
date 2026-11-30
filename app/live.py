@@ -48,6 +48,14 @@ class DeviceSession:
         except Exception as e:
             HUB.event("error", f"inject failed: {e}", role=self.role)
 
+    async def end(self, state: str):
+        """Close this device's session from the server side (e.g. demo reset)."""
+        try:
+            await self.to_browser({"type": "status", "state": state})
+            await self.ws.close()
+        except Exception:
+            pass
+
     async def to_browser(self, obj=None, audio: bytes = None):
         async with self._send_lock:
             if audio is not None:

@@ -30,7 +30,7 @@ async def on_phase(old: str, new: str):
         if crew:
             await crew.inject("[System: case briefing] " + json.dumps({"location": c["pin"]["label"], "triage": {k: v["value"] for k, v in c["triage"].items()}}, ensure_ascii=False))
     elif new == "on_scene":
-        asyncio.ensure_future(S.run_finder())
+        S.TASKS.append(asyncio.ensure_future(S.run_finder()))
         if crew:
             await crew.inject("[System] You have reached the patient. The hospital finder is checking hospitals now; you will get its updates.")
         if caller:
@@ -139,6 +139,32 @@ async def get_config():
 
 @app.post("/api/case/reset")
 async def reset():
+    """Start a new case. If the current one has already been used, do a full demo reset."""
+    c = HUB.case
+    if c["phase"] != "call" or c["pin"] or c["transcript"] or c["landmarks"]:
+        return await demo_reset()
+    HUB.reset()
+    return {"ok": True, "case": HUB.case["id"]}
+
+
+@app.post("/api/demo/reset")
+async def demo_reset():
+    """Full reset: new case, ambulances back at base, background work stopped, voice sessions closed
+    (so no agent remembers the previous case). Devices return to their start screen."""
+    for t in S.TASKS:
+        t.cancel()
+    S.TASKS.clear()
+    for fut in S.DESK_REPLIES.values():
+        if not fut.done():
+            fut.cancel()
+    S.DESK_REPLIES.clear()
+    S.LAST_FRAME.clear()
+    try:
+        await S.src_post("/reset", {})
+    except Exception as e:
+        HUB.event("error", f"sources reset: {e}")
+    for sess in list(SESSIONS.values()):
+        await sess.end("reset")
     HUB.reset()
     return {"ok": True, "case": HUB.case["id"]}
 

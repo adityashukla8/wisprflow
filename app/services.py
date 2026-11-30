@@ -205,6 +205,7 @@ async def derive_needs():
     return needs
 
 
+TASKS: List[asyncio.Future] = []  # background work for the current case (cancelled on demo reset)
 HUMAN_DESKS: Dict[str, Any] = {}  # hospital id -> live session of a staffed laptop
 DESK_REPLIES: Dict[str, asyncio.Future] = {}
 DESK_WAIT_S = 90
