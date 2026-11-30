@@ -1,0 +1,10 @@
+.env
+.venv
+web/node_modules
+web/dist
+.scratch
+.scratch_*
+research
+sources_raw
+*.md
+!README.md

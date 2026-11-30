@@ -1,0 +1,4141 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-29T18:47:51Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 245643626,
+  "lat": 18.1883539,
+  "lon": 78.3995200,
+  "tags": {
+    "name": "Bhiknoor",
+    "place": "village",
+    "postal_code": "503101"
+  }
+},
+{
+  "type": "node",
+  "id": 245643915,
+  "lat": 18.2520872,
+  "lon": 78.4367073,
+  "tags": {
+    "name": "Domkonda",
+    "place": "village",
+    "postal_code": "503123",
+    "source": "AND, Bing"
+  }
+},
+{
+  "type": "node",
+  "id": 2242382035,
+  "lat": 18.3222091,
+  "lon": 78.3387118,
+  "tags": {
+    "name": "Kamareddy",
+    "name:en": "Kamareddy",
+    "name:kn": "ಕಾಮಾರೆಡ್ಡಿ",
+    "name:ml": "കാമറെഡ്ഡി",
+    "name:te": "కామారెడ్డి",
+    "place": "town",
+    "population": "5000",
+    "postal_code": "503111",
+    "source": "AND",
+    "wikidata": "Q2564921",
+    "wikipedia": "en:Kamareddy"
+  }
+},
+{
+  "type": "node",
+  "id": 2525304229,
+  "lat": 18.2394558,
+  "lon": 78.3574305,
+  "tags": {
+    "internet_access": "no",
+    "name": "Talmadla",
+    "network": "IR",
+    "operator": "SCR",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "TMD",
+    "train": "yes",
+    "wikidata": "Q63357639"
+  }
+},
+{
+  "type": "node",
+  "id": 2525304309,
+  "lat": 18.3251976,
+  "lon": 78.3360019,
+  "tags": {
+    "internet_access": "no",
+    "name": "Kamareddi",
+    "name:ur": "کاماریڈی",
+    "network": "IR",
+    "operator": "SCR",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "KMC",
+    "train": "yes",
+    "wikidata": "Q63356504"
+  }
+},
+{
+  "type": "node",
+  "id": 3039814272,
+  "lat": 18.4096328,
+  "lon": 78.3205537,
+  "tags": {
+    "name": "Moshampoor",
+    "place": "village",
+    "postal_code": "503144",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 3039815970,
+  "lat": 18.3910922,
+  "lon": 78.3530750,
+  "tags": {
+    "name": "Gollapalle",
+    "place": "village",
+    "postal_code": "503144",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 3039815971,
+  "lat": 18.3918519,
+  "lon": 78.3229628,
+  "tags": {
+    "name": "Rangampet",
+    "place": "village",
+    "postal_code": "503144",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 3039817124,
+  "lat": 18.4044722,
+  "lon": 78.3333339,
+  "tags": {
+    "name": "Posanipet",
+    "place": "village",
+    "postal_code": "503144",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 3039817127,
+  "lat": 18.4104291,
+  "lon": 78.2743169,
+  "tags": {
+    "name": "Sadashivnagar",
+    "place": "village",
+    "postal_code": "503145",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 3039817513,
+  "lat": 18.4061786,
+  "lon": 78.2977036,
+  "tags": {
+    "name": "Markal",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3039818400,
+  "lat": 18.4415779,
+  "lon": 78.3481655,
+  "tags": {
+    "name": "Gokul Thanda",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3039818743,
+  "lat": 18.4165775,
+  "lon": 78.4213784,
+  "tags": {
+    "name": "Reddipet",
+    "place": "village",
+    "postal_code": "503144",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 3039819041,
+  "lat": 18.4180211,
+  "lon": 78.3282084,
+  "tags": {
+    "name": "Uppalwai",
+    "place": "village",
+    "postal_code": "503144",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 3039819631,
+  "lat": 18.4252557,
+  "lon": 78.3008842,
+  "tags": {
+    "name": "Tirmanpalli",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3039821480,
+  "lat": 18.4671398,
+  "lon": 78.3605891,
+  "tags": {
+    "name": "Kotalapalli",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3039821773,
+  "lat": 18.4978640,
+  "lon": 78.4436311,
+  "tags": {
+    "name": "Thumpalle",
+    "place": "village",
+    "postal_code": "503165",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 3039822734,
+  "lat": 18.4998911,
+  "lon": 78.4377558,
+  "tags": {
+    "name": "Kondapoor",
+    "place": "village",
+    "postal_code": "503165",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 3039825655,
+  "lat": 18.4100957,
+  "lon": 78.3663685,
+  "tags": {
+    "name": "Ramareddy",
+    "place": "village",
+    "postal_code": "503144"
+  }
+},
+{
+  "type": "node",
+  "id": 3039825657,
+  "lat": 18.4247060,
+  "lon": 78.3161423,
+  "tags": {
+    "internet_access": "no",
+    "name": "Uppalavai",
+    "network": "IR",
+    "operator": "SCR",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "UPW",
+    "train": "yes",
+    "wikidata": "Q63360824"
+  }
+},
+{
+  "type": "node",
+  "id": 3048086895,
+  "lat": 18.3315154,
+  "lon": 78.4967687,
+  "tags": {
+    "name": "Machareddy",
+    "place": "village",
+    "postal_code": "503112",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month",
+    "wikidata": "Q6723438"
+  }
+},
+{
+  "type": "node",
+  "id": 3048087941,
+  "lat": 18.3652308,
+  "lon": 78.4501152,
+  "tags": {
+    "name": "Isaipet",
+    "place": "village",
+    "postal_code": "503144",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 3048088157,
+  "lat": 18.3714188,
+  "lon": 78.4892023,
+  "tags": {
+    "name": "Akkapur",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3048089126,
+  "lat": 18.4030953,
+  "lon": 78.4983902,
+  "tags": {
+    "name": "Yellampeta",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3048089708,
+  "lat": 18.4029665,
+  "lon": 78.4585131,
+  "tags": {
+    "name": "Annaram",
+    "place": "village",
+    "postal_code": "503144",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 4338450889,
+  "lat": 18.3300616,
+  "lon": 78.3321714,
+  "tags": {
+    "name": "Mosuqe-Riyan",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 4338450989,
+  "lat": 18.3206632,
+  "lon": 78.3344876,
+  "tags": {
+    "amenity": "fuel",
+    "name": "Petrol bunk"
+  }
+},
+{
+  "type": "node",
+  "id": 4339464744,
+  "lat": 18.3279586,
+  "lon": 78.3297312,
+  "tags": {
+    "name": "CSI CHURCH",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 4508211183,
+  "lat": 18.3626024,
+  "lon": 78.1831245,
+  "tags": {
+    "name": "Karadpalle",
+    "place": "village",
+    "postal_code": "503120",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 4508211184,
+  "lat": 18.3735737,
+  "lon": 78.2260560,
+  "tags": {
+    "name": "Amarlabada",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 4508211185,
+  "lat": 18.3973443,
+  "lon": 78.2415484,
+  "tags": {
+    "name": "Dharmaraopeta",
+    "place": "village",
+    "postal_code": "503145",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 4508211186,
+  "lat": 18.4486056,
+  "lon": 78.1981610,
+  "tags": {
+    "name": "Utnoor",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 4508211187,
+  "lat": 18.4263639,
+  "lon": 78.2045339,
+  "tags": {
+    "name": "Bhoompally",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 4754178924,
+  "lat": 18.2134222,
+  "lon": 78.3950142,
+  "tags": {
+    "amenity": "fuel"
+  }
+},
+{
+  "type": "node",
+  "id": 5909691585,
+  "lat": 18.4525738,
+  "lon": 78.2882181,
+  "tags": {
+    "name": "Telangana University south campus boy's MESS",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "node",
+  "id": 5909691586,
+  "lat": 18.2326097,
+  "lon": 78.3922576,
+  "tags": {
+    "name": "Telangana University south campus boys hostel",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "node",
+  "id": 5909691685,
+  "lat": 18.2325539,
+  "lon": 78.3922298,
+  "tags": {
+    "name": "Telangana University south campus-boys mess",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "node",
+  "id": 5995354385,
+  "lat": 18.2211731,
+  "lon": 78.3911550,
+  "tags": {
+    "name": "Telangana University south campus boy's hostel",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "node",
+  "id": 5995354685,
+  "lat": 18.2339652,
+  "lon": 78.3854669,
+  "tags": {
+    "name": "Telangana University south campus boy's mess",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "node",
+  "id": 6144443964,
+  "lat": 18.2295965,
+  "lon": 78.2809174,
+  "tags": {
+    "name": "Argonda",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6144443965,
+  "lat": 18.2725043,
+  "lon": 78.3124560,
+  "tags": {
+    "name": "Thimmakkapalle(K)",
+    "place": "hamlet",
+    "postal_code": "503110",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6144443966,
+  "lat": 18.2406783,
+  "lon": 78.2993210,
+  "tags": {
+    "name": "Basanna Palle",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6144443967,
+  "lat": 18.2686889,
+  "lon": 78.2896308,
+  "tags": {
+    "name": "Somaram",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6144443968,
+  "lat": 18.3252208,
+  "lon": 78.2129795,
+  "tags": {
+    "name": "Pedda Demi",
+    "place": "village",
+    "postal_code": "503120",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6144443969,
+  "lat": 18.3537253,
+  "lon": 78.2473203,
+  "tags": {
+    "name": "Sangojiwadi",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6144443970,
+  "lat": 18.3515903,
+  "lon": 78.2775725,
+  "tags": {
+    "name": "Brahmanpalle",
+    "place": "village",
+    "postal_code": "503112",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6144443971,
+  "lat": 18.3427891,
+  "lon": 78.2464832,
+  "tags": {
+    "name": "Chandapur",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6144443972,
+  "lat": 18.3668327,
+  "lon": 78.2786362,
+  "tags": {
+    "name": "Kupriyal",
+    "place": "village",
+    "postal_code": "503145",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6144443973,
+  "lat": 18.3630329,
+  "lon": 78.2591743,
+  "tags": {
+    "name": "Kalojiwadi",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6144443974,
+  "lat": 18.3389037,
+  "lon": 78.2154600,
+  "tags": {
+    "name": "Kankal",
+    "place": "village",
+    "postal_code": "503120",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6144443975,
+  "lat": 18.3103812,
+  "lon": 78.2883801,
+  "tags": {
+    "name": "Krishnajiwada",
+    "place": "village",
+    "postal_code": "503112",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6144443976,
+  "lat": 18.3165144,
+  "lon": 78.3095092,
+  "tags": {
+    "name": "Lingapur",
+    "place": "village",
+    "postal_code": "503112",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6144443977,
+  "lat": 18.3127540,
+  "lon": 78.2517378,
+  "tags": {
+    "name": "Tadwai",
+    "place": "village",
+    "postal_code": "503120",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month",
+    "wikidata": "Q7674693"
+  }
+},
+{
+  "type": "node",
+  "id": 6144443978,
+  "lat": 18.3162511,
+  "lon": 78.2660545,
+  "tags": {
+    "name": "Devai Palle",
+    "place": "village",
+    "postal_code": "503120",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6144443979,
+  "lat": 18.3025378,
+  "lon": 78.2779334,
+  "tags": {
+    "name": "Brahamajiwadi",
+    "place": "village",
+    "postal_code": "503112",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6144443980,
+  "lat": 18.2585377,
+  "lon": 78.2520866,
+  "tags": {
+    "name": "Chityal",
+    "place": "village",
+    "postal_code": "503110",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6144443981,
+  "lat": 18.2786816,
+  "lon": 78.2358962,
+  "tags": {
+    "name": "Endriyal",
+    "place": "village",
+    "postal_code": "503120",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6144443982,
+  "lat": 18.2770378,
+  "lon": 78.2142828,
+  "tags": {
+    "name": "Nandiwada",
+    "place": "village",
+    "postal_code": "503120",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6144443983,
+  "lat": 18.2923321,
+  "lon": 78.2209002,
+  "tags": {
+    "name": "Yerrapahad",
+    "place": "village",
+    "postal_code": "503120",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6144444186,
+  "lat": 18.2228587,
+  "lon": 78.1768217,
+  "tags": {
+    "name": "Keshaipally",
+    "place": "hamlet",
+    "postal_code": "503124",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6144444187,
+  "lat": 18.2240246,
+  "lon": 78.1815663,
+  "tags": {
+    "name": "Komatipally",
+    "place": "village",
+    "postal_code": "503124",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6144444188,
+  "lat": 18.2275605,
+  "lon": 78.1731985,
+  "tags": {
+    "name": "Kannareddypally",
+    "place": "hamlet",
+    "postal_code": "503124",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6144444189,
+  "lat": 18.2291188,
+  "lon": 78.1815787,
+  "tags": {
+    "name": "Pothaipalle",
+    "place": "village",
+    "postal_code": "503124",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6144444190,
+  "lat": 18.2379658,
+  "lon": 78.1600017,
+  "tags": {
+    "name": "Suraipally",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6144444191,
+  "lat": 18.2221485,
+  "lon": 78.1511565,
+  "tags": {
+    "name": "Ramaipally",
+    "place": "hamlet",
+    "postal_code": "503124",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6144444196,
+  "lat": 18.2478864,
+  "lon": 78.1513055,
+  "tags": {
+    "name": "Onterpally Thanda",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6144444197,
+  "lat": 18.2724994,
+  "lon": 78.1549541,
+  "tags": {
+    "name": "Musthapur",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6144444199,
+  "lat": 18.2853307,
+  "lon": 78.1590576,
+  "tags": {
+    "name": "Yellaram",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6144444201,
+  "lat": 18.2830116,
+  "lon": 78.1767383,
+  "tags": {
+    "name": "Burugidda Thanda",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6144444204,
+  "lat": 18.4200149,
+  "lon": 78.2347753,
+  "tags": {
+    "name": "Modegaon",
+    "place": "village",
+    "postal_code": "503145",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6144444205,
+  "lat": 18.4241220,
+  "lon": 78.2463905,
+  "tags": {
+    "name": "Mallupet",
+    "place": "village",
+    "postal_code": "503145",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6144444206,
+  "lat": 18.4449407,
+  "lon": 78.2411452,
+  "tags": {
+    "name": "Kolwaral",
+    "place": "village",
+    "postal_code": "503145",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6144444207,
+  "lat": 18.4381348,
+  "lon": 78.2406115,
+  "tags": {
+    "name": "Padmajiwadi",
+    "place": "village",
+    "postal_code": "503145",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6144444208,
+  "lat": 18.4576290,
+  "lon": 78.2243852,
+  "tags": {
+    "name": "Kammajiwada",
+    "place": "hamlet",
+    "postal_code": "503145",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6144444209,
+  "lat": 18.4537410,
+  "lon": 78.2198616,
+  "tags": {
+    "name": "Thimmajiwadi",
+    "place": "village",
+    "postal_code": "503145",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6144444210,
+  "lat": 18.4421347,
+  "lon": 78.2207038,
+  "tags": {
+    "name": "Tukkojiwadi",
+    "place": "hamlet",
+    "postal_code": "503145",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6144444211,
+  "lat": 18.4959498,
+  "lon": 78.1643505,
+  "tags": {
+    "name": "Yellamkunta",
+    "place": "village",
+    "postal_code": "503230",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6144444212,
+  "lat": 18.4636228,
+  "lon": 78.1998517,
+  "tags": {
+    "name": "Vijjepally (Kalan)",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6144444213,
+  "lat": 18.4591048,
+  "lon": 78.1825795,
+  "tags": {
+    "name": "Vajjepally Thanda",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6144444214,
+  "lat": 18.4666408,
+  "lon": 78.1693089,
+  "tags": {
+    "name": "Yacharam",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6144444215,
+  "lat": 18.4695471,
+  "lon": 78.2148386,
+  "tags": {
+    "name": "Daggi",
+    "place": "hamlet",
+    "postal_code": "503145",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6144444218,
+  "lat": 18.3281255,
+  "lon": 78.1587250,
+  "tags": {
+    "name": "Vendrikal",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6144444223,
+  "lat": 18.3833479,
+  "lon": 78.1819175,
+  "tags": {
+    "name": "Jangaon",
+    "place": "village",
+    "postal_code": "503120",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6144444225,
+  "lat": 18.3911959,
+  "lon": 78.1586661,
+  "tags": {
+    "name": "Juvvadi",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6144444227,
+  "lat": 18.4226459,
+  "lon": 78.1652131,
+  "tags": {
+    "name": "Karakwadi",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6144444228,
+  "lat": 18.4226021,
+  "lon": 78.1548928,
+  "tags": {
+    "name": "Boppajiwadi",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6144444229,
+  "lat": 18.4070257,
+  "lon": 78.1631616,
+  "tags": {
+    "name": "Gudimet",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6144444231,
+  "lat": 18.4324232,
+  "lon": 78.1608775,
+  "tags": {
+    "name": "Burgul",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437434,
+  "lat": 18.4328625,
+  "lon": 78.3315345,
+  "tags": {
+    "name": "Radhaipalle",
+    "place": "village",
+    "postal_code": "503144",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437435,
+  "lat": 18.4351194,
+  "lon": 78.3326052,
+  "tags": {
+    "name": "Gidda",
+    "place": "village",
+    "postal_code": "503144",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437436,
+  "lat": 18.3521746,
+  "lon": 78.3244665,
+  "tags": {
+    "name": "Elichpur",
+    "place": "village",
+    "postal_code": "503112",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437437,
+  "lat": 18.3569540,
+  "lon": 78.3312026,
+  "tags": {
+    "name": "Adlur",
+    "place": "village",
+    "postal_code": "503112",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437438,
+  "lat": 18.3713175,
+  "lon": 78.3110886,
+  "tags": {
+    "name": "Adlooryellareddi",
+    "place": "village",
+    "postal_code": "503145",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437439,
+  "lat": 18.3436302,
+  "lon": 78.3043079,
+  "tags": {
+    "name": "Tekriyal",
+    "place": "village",
+    "postal_code": "503112",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437440,
+  "lat": 18.1748364,
+  "lon": 78.2068811,
+  "tags": {
+    "name": "Kapuraipalle",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437441,
+  "lat": 18.1965326,
+  "lon": 78.1623791,
+  "tags": {
+    "name": "Kannapur",
+    "place": "village",
+    "postal_code": "503124",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437448,
+  "lat": 18.1757166,
+  "lon": 78.1616613,
+  "tags": {
+    "name": "Polkampet",
+    "place": "village",
+    "postal_code": "503124",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437449,
+  "lat": 18.1672526,
+  "lon": 78.1720560,
+  "tags": {
+    "name": "Kothapalle",
+    "place": "village",
+    "postal_code": "503124",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437519,
+  "lat": 18.1649627,
+  "lon": 78.2415486,
+  "tags": {
+    "name": "Siddapur",
+    "place": "village",
+    "postal_code": "503110",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437520,
+  "lat": 18.1686528,
+  "lon": 78.3268250,
+  "tags": {
+    "name": "Bilya Thanda",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437521,
+  "lat": 18.1857069,
+  "lon": 78.3311344,
+  "tags": {
+    "name": "Dantepalle",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437522,
+  "lat": 18.1696169,
+  "lon": 78.3232446,
+  "tags": {
+    "name": "Subash Thanda",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437523,
+  "lat": 18.1708613,
+  "lon": 78.3331288,
+  "tags": {
+    "name": "Jemla Thanda",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437524,
+  "lat": 18.1883958,
+  "lon": 78.2772634,
+  "tags": {
+    "name": "Kondapur",
+    "place": "village",
+    "postal_code": "503110",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437525,
+  "lat": 18.1714999,
+  "lon": 78.2514361,
+  "tags": {
+    "name": "Gundaram",
+    "place": "village",
+    "postal_code": "503110",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437526,
+  "lat": 18.1687250,
+  "lon": 78.2629125,
+  "tags": {
+    "name": "Yellareddi Palle",
+    "place": "village",
+    "postal_code": "503110",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437527,
+  "lat": 18.2383508,
+  "lon": 78.2463957,
+  "tags": {
+    "name": "Santaipet",
+    "place": "village",
+    "postal_code": "503110",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437528,
+  "lat": 18.2367777,
+  "lon": 78.2476032,
+  "tags": {
+    "name": "Annaram (H)",
+    "place": "hamlet",
+    "postal_code": "503110",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437529,
+  "lat": 18.2351366,
+  "lon": 78.2601452,
+  "tags": {
+    "name": "Asannaram Thanda",
+    "place": "hamlet",
+    "postal_code": "503110",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437530,
+  "lat": 18.2454373,
+  "lon": 78.2742391,
+  "tags": {
+    "name": "Vankayalapalle",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437531,
+  "lat": 18.2842663,
+  "lon": 78.3507460,
+  "tags": {
+    "name": "Patha Rajampet",
+    "place": "village",
+    "postal_code": "503102",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437532,
+  "lat": 18.2909189,
+  "lon": 78.3364123,
+  "tags": {
+    "name": "Chinna Mallareddy",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437533,
+  "lat": 18.2629239,
+  "lon": 78.3357787,
+  "tags": {
+    "name": "Rajampet",
+    "place": "village",
+    "postal_code": "503110",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437534,
+  "lat": 18.2702260,
+  "lon": 78.3408723,
+  "tags": {
+    "name": "Kothalpalle",
+    "place": "village",
+    "postal_code": "503110",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437535,
+  "lat": 18.2735270,
+  "lon": 78.3545945,
+  "tags": {
+    "name": "Narasannapalle",
+    "place": "village",
+    "postal_code": "503102",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437536,
+  "lat": 18.2686329,
+  "lon": 78.3299516,
+  "tags": {
+    "name": "Lingayapalle",
+    "place": "village",
+    "postal_code": "503110",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437537,
+  "lat": 18.2511548,
+  "lon": 78.3595086,
+  "tags": {
+    "name": "Pondurthi",
+    "place": "village",
+    "postal_code": "503102",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437538,
+  "lat": 18.2406987,
+  "lon": 78.3846787,
+  "tags": {
+    "name": "Jangampalle",
+    "place": "village",
+    "postal_code": "503102",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437539,
+  "lat": 18.2102043,
+  "lon": 78.4162942,
+  "tags": {
+    "name": "Laxmidevipalle",
+    "place": "village",
+    "postal_code": "503102",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437540,
+  "lat": 18.2396419,
+  "lon": 78.4143543,
+  "tags": {
+    "name": "Lingupalle",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437541,
+  "lat": 18.2166766,
+  "lon": 78.4065853,
+  "tags": {
+    "name": "Anthampalle",
+    "place": "village",
+    "postal_code": "503102",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437542,
+  "lat": 18.1905677,
+  "lon": 78.3904085,
+  "tags": {
+    "name": "Rameswarpalle",
+    "place": "village",
+    "postal_code": "503101",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437543,
+  "lat": 18.2396280,
+  "lon": 78.3555267,
+  "tags": {
+    "name": "Shivaipalle",
+    "place": "hamlet",
+    "postal_code": "503102",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437544,
+  "lat": 18.2349570,
+  "lon": 78.3261203,
+  "tags": {
+    "name": "Peddapalle",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437545,
+  "lat": 18.1953752,
+  "lon": 78.3634664,
+  "tags": {
+    "name": "Tippapur",
+    "place": "village",
+    "postal_code": "503101",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437546,
+  "lat": 18.2169632,
+  "lon": 78.3472196,
+  "tags": {
+    "name": "Arepalle",
+    "place": "hamlet",
+    "postal_code": "503102",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437547,
+  "lat": 18.2282820,
+  "lon": 78.3551290,
+  "tags": {
+    "name": "Talmadla",
+    "name:ur": "تلمڈلا",
+    "place": "village",
+    "postal_code": "503102",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437548,
+  "lat": 18.2065800,
+  "lon": 78.3470295,
+  "tags": {
+    "name": "Motapalle",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437550,
+  "lat": 18.1623239,
+  "lon": 78.3880654,
+  "tags": {
+    "name": "Gurjakunta",
+    "place": "village",
+    "postal_code": "503101",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437553,
+  "lat": 18.1523970,
+  "lon": 78.4144609,
+  "tags": {
+    "name": "Baswapur",
+    "place": "village",
+    "postal_code": "503101",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437554,
+  "lat": 18.1575671,
+  "lon": 78.4454007,
+  "tags": {
+    "name": "Mallupalle",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437555,
+  "lat": 18.1840429,
+  "lon": 78.4514818,
+  "tags": {
+    "name": "Aaiahwarpally",
+    "place": "hamlet",
+    "postal_code": "503101",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437559,
+  "lat": 18.3546113,
+  "lon": 78.4576661,
+  "tags": {
+    "name": "Antampalle",
+    "place": "hamlet",
+    "postal_code": "503144",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437560,
+  "lat": 18.3545572,
+  "lon": 78.4927913,
+  "tags": {
+    "name": "Kothapalli",
+    "place": "village",
+    "postal_code": "503112",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437561,
+  "lat": 18.1755492,
+  "lon": 78.4644552,
+  "tags": {
+    "name": "Peddamallareddy",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437562,
+  "lat": 18.1727321,
+  "lon": 78.4811696,
+  "tags": {
+    "name": "Kancherla",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437566,
+  "lat": 18.2235170,
+  "lon": 78.4508424,
+  "tags": {
+    "name": "Sangameshwar",
+    "place": "village",
+    "postal_code": "503123",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437568,
+  "lat": 18.2256681,
+  "lon": 78.4356032,
+  "tags": {
+    "name": "Sitarampur",
+    "place": "village",
+    "postal_code": "503123",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437569,
+  "lat": 18.2362834,
+  "lon": 78.4818277,
+  "tags": {
+    "name": "Sitarampalle",
+    "place": "village",
+    "postal_code": "503125",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437570,
+  "lat": 18.2292362,
+  "lon": 78.4996484,
+  "tags": {
+    "name": "Janagaon",
+    "place": "village",
+    "postal_code": "503125",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437572,
+  "lat": 18.2119201,
+  "lon": 78.4848287,
+  "tags": {
+    "name": "Mohammadapur",
+    "place": "village",
+    "postal_code": "503101",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437573,
+  "lat": 18.1984123,
+  "lon": 78.4565159,
+  "tags": {
+    "name": "Kachapur",
+    "place": "village",
+    "postal_code": "503101",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437574,
+  "lat": 18.2445917,
+  "lon": 78.4572986,
+  "tags": {
+    "name": "Anchanur",
+    "place": "village",
+    "postal_code": "503123",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437576,
+  "lat": 18.2895199,
+  "lon": 78.4706706,
+  "tags": {
+    "name": "Faridpet",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437577,
+  "lat": 18.2655209,
+  "lon": 78.4986295,
+  "tags": {
+    "name": "Ambarpet",
+    "place": "village",
+    "postal_code": "503123",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437583,
+  "lat": 18.4326192,
+  "lon": 78.4052419,
+  "tags": {
+    "name": "Maddikunta",
+    "place": "village",
+    "postal_code": "503144",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437584,
+  "lat": 18.4213760,
+  "lon": 78.3734867,
+  "tags": {
+    "name": "Issannapalli",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437585,
+  "lat": 18.4002963,
+  "lon": 78.4221208,
+  "tags": {
+    "name": "Ghanpur (R)",
+    "place": "hamlet",
+    "postal_code": "503144",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437586,
+  "lat": 18.4182143,
+  "lon": 78.4410551,
+  "tags": {
+    "name": "Reddipeta Thnda",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437587,
+  "lat": 18.3865391,
+  "lon": 78.3803787,
+  "tags": {
+    "name": "Kannapoor",
+    "place": "village",
+    "postal_code": "503144",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437588,
+  "lat": 18.3768817,
+  "lon": 78.3610974,
+  "tags": {
+    "name": "Gargul",
+    "place": "village",
+    "postal_code": "503144",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437589,
+  "lat": 18.3769777,
+  "lon": 78.3777717,
+  "tags": {
+    "name": "Thimmakkapalle(G)",
+    "place": "hamlet",
+    "postal_code": "503144",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437590,
+  "lat": 18.3415473,
+  "lon": 78.4149292,
+  "tags": {
+    "name": "Bhavanipet",
+    "place": "village",
+    "postal_code": "503112",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437591,
+  "lat": 18.3629117,
+  "lon": 78.3937444,
+  "tags": {
+    "name": "Gudem",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437592,
+  "lat": 18.3514706,
+  "lon": 78.4043538,
+  "tags": {
+    "name": "Arepally",
+    "place": "village",
+    "postal_code": "503112",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437593,
+  "lat": 18.3525010,
+  "lon": 78.3735416,
+  "tags": {
+    "name": "Sabdipur",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437594,
+  "lat": 18.3656013,
+  "lon": 78.4117745,
+  "tags": {
+    "name": "Singraipalle",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437595,
+  "lat": 18.3587958,
+  "lon": 78.4287030,
+  "tags": {
+    "name": "Potaram",
+    "place": "village",
+    "postal_code": "503144",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437596,
+  "lat": 18.3311124,
+  "lon": 78.3867675,
+  "tags": {
+    "name": "Uggrawai",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437597,
+  "lat": 18.3327897,
+  "lon": 78.3674463,
+  "tags": {
+    "name": "Rameswarpalle",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437598,
+  "lat": 18.3180393,
+  "lon": 78.3953314,
+  "tags": {
+    "name": "Bhavanipet Thanda",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437599,
+  "lat": 18.3111227,
+  "lon": 78.3703278,
+  "tags": {
+    "name": "Kyasampalle",
+    "place": "village",
+    "postal_code": "503112",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437600,
+  "lat": 18.2989976,
+  "lon": 78.3976699,
+  "tags": {
+    "name": "Raghavapur",
+    "place": "village",
+    "postal_code": "503123",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437601,
+  "lat": 18.2859702,
+  "lon": 78.4083026,
+  "tags": {
+    "name": "Muthyampet",
+    "place": "village",
+    "postal_code": "503123",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437602,
+  "lat": 18.2914571,
+  "lon": 78.3883251,
+  "tags": {
+    "name": "Chintamanpalle",
+    "place": "village",
+    "postal_code": "503123",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437603,
+  "lat": 18.3307578,
+  "lon": 78.4456337,
+  "tags": {
+    "name": "Devunipalle",
+    "place": "village",
+    "postal_code": "503112",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437604,
+  "lat": 18.3203077,
+  "lon": 78.4368350,
+  "tags": {
+    "name": "Palvancha",
+    "place": "village",
+    "postal_code": "503112",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437605,
+  "lat": 18.3072882,
+  "lon": 78.4442316,
+  "tags": {
+    "name": "Yellapgonda",
+    "place": "village",
+    "postal_code": "503123",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437606,
+  "lat": 18.3235043,
+  "lon": 78.4840996,
+  "tags": {
+    "name": "Chukkapur",
+    "place": "village",
+    "postal_code": "503112",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437607,
+  "lat": 18.3215495,
+  "lon": 78.4689883,
+  "tags": {
+    "name": "Laxmiraolapalle",
+    "place": "village",
+    "postal_code": "503123",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437608,
+  "lat": 18.3089333,
+  "lon": 78.4818275,
+  "tags": {
+    "name": "Rameshwarpalle",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6149437609,
+  "lat": 18.3074245,
+  "lon": 78.4582213,
+  "tags": {
+    "name": "Wadi",
+    "place": "village",
+    "postal_code": "503123",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6149471471,
+  "lat": 18.3824076,
+  "lon": 78.3390254,
+  "tags": {
+    "name": "Isrojiwadi",
+    "place": "village",
+    "postal_code": "503144",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6158319548,
+  "lat": 18.4857341,
+  "lon": 78.2817430,
+  "tags": {
+    "name": "Sirnapalle",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6158319549,
+  "lat": 18.4828563,
+  "lon": 78.3301373,
+  "tags": {
+    "name": "Donkal",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6163227130,
+  "lat": 18.1595365,
+  "lon": 78.3241597,
+  "tags": {
+    "name": "Gangya Thanda",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6163227131,
+  "lat": 18.1583729,
+  "lon": 78.3298784,
+  "tags": {
+    "name": "Kishan Thanda",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6163227132,
+  "lat": 18.1616428,
+  "lon": 78.3377628,
+  "tags": {
+    "name": "Bikshapathi Thanda",
+    "place": "hamlet",
+    "postal_code": "502115",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6163227133,
+  "lat": 18.1649806,
+  "lon": 78.3249132,
+  "tags": {
+    "name": "Ramchendar Thanda",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6163227134,
+  "lat": 18.1514476,
+  "lon": 78.3499307,
+  "tags": {
+    "name": "Katrial",
+    "place": "village",
+    "postal_code": "502115",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6163227135,
+  "lat": 18.1556086,
+  "lon": 78.3192194,
+  "tags": {
+    "name": "Lakya Thanda",
+    "place": "hamlet"
+  }
+},
+{
+  "type": "node",
+  "id": 6163227136,
+  "lat": 18.1512416,
+  "lon": 78.3264486,
+  "tags": {
+    "name": "Parvathapur",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6163227157,
+  "lat": 18.1532935,
+  "lon": 78.2151031,
+  "tags": {
+    "name": "Wadi",
+    "place": "village",
+    "postal_code": "502113",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6163227158,
+  "lat": 18.1510887,
+  "lon": 78.1902008,
+  "tags": {
+    "name": "Rajpet",
+    "place": "village",
+    "postal_code": "502113",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6282888926,
+  "lat": 18.4879741,
+  "lon": 78.2715212,
+  "tags": {
+    "internet_access": "no",
+    "name": "Sirnapalli",
+    "name:ur": "سرنا پلّی",
+    "network": "IR",
+    "operator": "SCR",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "SCP",
+    "train": "yes",
+    "wikidata": "Q63358234"
+  }
+},
+{
+  "type": "node",
+  "id": 6282936025,
+  "lat": 18.1640649,
+  "lon": 78.3986759,
+  "tags": {
+    "internet_access": "no",
+    "name": "Bhiknur",
+    "network": "IR",
+    "operator": "SCR",
+    "public_transport": "station",
+    "railway": "station",
+    "ref": "BKU",
+    "train": "yes",
+    "wikidata": "Q63357732"
+  }
+},
+{
+  "type": "node",
+  "id": 6531565009,
+  "lat": 18.3190111,
+  "lon": 78.3299674,
+  "tags": {
+    "addr:district": "Nizamabad",
+    "addr:full": "Nizamsagar Raod , Kamareddy",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "Jeevandan Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6531588572,
+  "lat": 18.3162026,
+  "lon": 78.3364101,
+  "tags": {
+    "addr:district": "Nizamabad",
+    "addr:full": "N. H. 7 Road, Opposite Ibp Petrol Pump",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "Akhila Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6539317599,
+  "lat": 18.2931543,
+  "lon": 78.2231283,
+  "tags": {
+    "addr:district": "Nizamabad",
+    "addr:full": "6-118, ERRAPAHAD, Near Opp GRAMANPANCHYATHI",
+    "addr:postcode": "503120",
+    "addr:state": "Telangana",
+    "addr:street": "SC COLONY",
+    "addr:subdistrict": "Tadwai",
+    "amenity": "clinic",
+    "contact:phone": "250043",
+    "name": "Primary Health Centre, Errapahad",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6541286924,
+  "lat": 18.4519648,
+  "lon": 78.2024619,
+  "tags": {
+    "addr:block": "Gandhari",
+    "addr:district": "Nizamabad",
+    "addr:full": "Uthnoor",
+    "addr:postcode": "503114",
+    "addr:state": "Telangana",
+    "addr:subdistrict": "Gandhari",
+    "amenity": "clinic",
+    "fixme": "Please verify the accurate position of the hospital/health care centre as I have mapped the facility based on the address provided in Open Government data",
+    "name": "Primary Health Centre, Uthnoor",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6544140746,
+  "lat": 18.1952688,
+  "lon": 78.4008729,
+  "tags": {
+    "addr:district": "Nizamabad",
+    "addr:state": "Telangana",
+    "addr:subdistrict": "Bhiknoor",
+    "amenity": "clinic",
+    "name": "Primary Health Centre, Bhiknoor",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6554892338,
+  "lat": 18.3682975,
+  "lon": 78.3101774,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:place": "Adloor Yellareddy",
+    "addr:state": "Telangana",
+    "addr:subdistrict": "Sadashivanagar",
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "SubCentre, Ad.Yellareddy",
+    "operational_status": "operational",
+    "operator:type": "government",
+    "source": "OpenDataTelangana"
+  }
+},
+{
+  "type": "node",
+  "id": 6555406811,
+  "lat": 18.4846262,
+  "lon": 78.2803103,
+  "tags": {
+    "addr:block": "Dichpally",
+    "addr:district": "Nizamabad",
+    "addr:full": "New GP Besaid, Near New G.P. Besaid",
+    "addr:postcode": "503165",
+    "addr:state": "Telangana",
+    "addr:street": "New GP Besaid",
+    "addr:subdistrict": "Dichpalle",
+    "amenity": "clinic",
+    "fixme": "Please verify the accurate position of the hospital/health care centre as I have mapped the facility based on the coordinates provided in Open Government data",
+    "healthcare": "centre",
+    "name": "Sub Centre, Sirnapally",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6555493456,
+  "lat": 18.3597624,
+  "lon": 78.4093450,
+  "tags": {
+    "addr:district": "Nizamabad",
+    "addr:state": "Telangana",
+    "addr:subdistrict": "Machareddy",
+    "amenity": "clinic",
+    "fixme": "Please verify the accurate position of the hospital/health care centre as I have mapped the facility based on the coordinates provided in Open Government data",
+    "healthcare": "centre",
+    "name": "Sub Centre, Singaraipally",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6557168545,
+  "lat": 18.2919234,
+  "lon": 78.2212800,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:place": "Errapahad",
+    "addr:state": "Telangana",
+    "addr:street": "SC COLONY",
+    "addr:subdistrict": "Tadwai",
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Primary Health Centre, Errapahad",
+    "operational_status": "operational",
+    "operator:type": "government",
+    "source": "OpenDataTelangana"
+  }
+},
+{
+  "type": "node",
+  "id": 6557221509,
+  "lat": 18.4038743,
+  "lon": 78.3329795,
+  "tags": {
+    "addr:district": "Nizamabad",
+    "addr:full": "posanipet, Near",
+    "addr:postcode": "503144",
+    "addr:state": "Telangana",
+    "addr:subdistrict": "Sadasivanagar",
+    "amenity": "clinic",
+    "fixme": "Please verify the accurate position of the hospital/health care centre as I have mapped the facility based on the coordinates provided in Open Government data",
+    "healthcare": "centre",
+    "name": "Sub Centre, Posanipet",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6559178531,
+  "lat": 18.3164158,
+  "lon": 78.3095022,
+  "tags": {
+    "addr:district": "Nizamabad",
+    "addr:full": "Water tank area, Near PS School Area",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "addr:street": "BUSSTAND",
+    "addr:subdistrict": "Kamareddy",
+    "amenity": "clinic",
+    "fixme": "Please verify the accurate position of the hospital/health care centre as I have mapped the facility based on the Co-ordinates provided in Open Government data",
+    "healthcare": "centre",
+    "name": "Sub Centre, Lingapur",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6830428509,
+  "lat": 18.2235335,
+  "lon": 78.4503777,
+  "tags": {
+    "addr:district": "Rajanna Sircilla",
+    "addr:full": "Near Banking Servies Point,Sangameshwar",
+    "addr:postcode": "503123",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "Sathish Hospital",
+    "operator:type": "private",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6830428537,
+  "lat": 18.2490068,
+  "lon": 78.4405282,
+  "tags": {
+    "addr:district": "Rajanna Sircilla",
+    "addr:full": "Beside RR group of constructions,Domakonda",
+    "addr:postcode": "503123",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "Happylife Multi Speciality Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6830806505,
+  "lat": 18.3255200,
+  "lon": 78.3364600,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Station Road",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "Homeopathic Hospital",
+    "operator:type": "private",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6830806513,
+  "lat": 18.3263894,
+  "lon": 78.3393219,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Kamareddy Rd",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "SADGURU HOSPITAL",
+    "operator:type": "government",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6830806535,
+  "lat": 18.3261664,
+  "lon": 78.3390979,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Macca Masjid Rd, Lachapet",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "Arshad and asha's opticals",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6830806545,
+  "lat": 18.3269659,
+  "lon": 78.3398618,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Tilak Rd, Padmajiwadi X Road",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "M.R.Children Hospital",
+    "operator:type": "private",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6830806561,
+  "lat": 18.3259300,
+  "lon": 78.3385100,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Gambhiraopet - Kamareddy Rd",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "Venkatesh goud Children Hospital",
+    "operator:type": "private",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6830806575,
+  "lat": 18.3272662,
+  "lon": 78.3385987,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Dharmashala",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "Dr.Bhirayya Hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6830806583,
+  "lat": 18.3207925,
+  "lon": 78.3348695,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "sai Bagh Colony high School, Road, Ashok Nagar",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "sadana hospital",
+    "opening_hours": "24/7",
+    "operator:type": "government",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6830806589,
+  "lat": 18.3280974,
+  "lon": 78.3284778,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "N.G.O's Colony, NGOS Colony",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "Sri Sai Simha hospital",
+    "operator:type": "private",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6830806613,
+  "lat": 18.3282310,
+  "lon": 78.3383685,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Macca Masjid Rd",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "LIONS EYE HOSPITAL",
+    "operator:type": "private",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6830806629,
+  "lat": 18.3276400,
+  "lon": 78.3427300,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Ramareddy Road Gandhi Nagar",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "Vaishnavi Hospital",
+    "operator:type": "private",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6830806651,
+  "lat": 18.3271978,
+  "lon": 78.3423000,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Sircilla Road",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "R.R.HOSPITAL",
+    "operator:type": "government",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6830806658,
+  "lat": 18.3194000,
+  "lon": 78.3341239,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "NH 44, Ashok Nagar",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "Sri Rama Multi Specality Hospital",
+    "opening_hours": "24/7",
+    "operator:type": "private",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6830806680,
+  "lat": 18.3271400,
+  "lon": 78.3398000,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "1-5-98, Tilak Rd",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "Jagruthi Hospital",
+    "operator:type": "private",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6830806695,
+  "lat": 18.3270100,
+  "lon": 78.3413700,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Sree Bakers",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "Supreetha Hospital",
+    "operator:type": "private",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6830806709,
+  "lat": 18.3269834,
+  "lon": 78.3400370,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Kamareddy Station Rd",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "Balaji Hospital,Kamareddy",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6830806724,
+  "lat": 18.3245010,
+  "lon": 78.3394704,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Padmajiwadi X Road",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "Sri Ganesha Multi Speciality Hospital",
+    "operator:type": "private",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6830806733,
+  "lat": 18.3264634,
+  "lon": 78.3316528,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "kamadenu Super market, Ashok Nagar",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "clinic",
+    "name": "vinayaka skin clinic",
+    "operator:type": "private",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6830806746,
+  "lat": 18.3286100,
+  "lon": 78.3311100,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Vijaya Bank, Ashok Nagar",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "Sai Krishna Hospital,Kamareddy",
+    "operator:type": "private",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6830806760,
+  "lat": 18.3205595,
+  "lon": 78.3351429,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Nizamabad, SH-11, Kamareddy Sircilla Road",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "Srinivasa Children Hospital",
+    "opening_hours": "24/7",
+    "operator:type": "private",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6830806776,
+  "lat": 18.3262303,
+  "lon": 78.3374451,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Tilak Road, Padmajiwadi X Road",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "Parvati Childrens Hospital",
+    "operator:type": "private",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6830806791,
+  "lat": 18.3275365,
+  "lon": 78.3383157,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Thakur Blood Bank",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "Sammi Reddy Eye Hospital",
+    "operator:type": "private",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6840090711,
+  "lat": 18.2937693,
+  "lon": 78.4716763,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Hanuman Temple,Fareedpet",
+    "religion": "hindu",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 6840090759,
+  "lat": 18.2232887,
+  "lon": 78.4509207,
+  "tags": {
+    "amenity": "bank",
+    "name": "Banking Servies Point",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 6840090801,
+  "lat": 18.3271496,
+  "lon": 78.3386837,
+  "tags": {
+    "amenity": "school",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 6840090888,
+  "lat": 18.3270906,
+  "lon": 78.3395381,
+  "tags": {
+    "name": "Sadguru Kiranam",
+    "shop": "department_store",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 6840281995,
+  "lat": 18.3266487,
+  "lon": 78.3316192,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "beside balaji ramdev mithai bhandar",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "clinic",
+    "name": "Sri Lakshmi Venkateshwara Clinic",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6840282052,
+  "lat": 18.3255663,
+  "lon": 78.3245843,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "DVR school",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "clinic",
+    "name": "Sri Sai Primary Clinic",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6840282068,
+  "lat": 18.3266443,
+  "lon": 78.3288233,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "opp. andhra bank",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "clinic",
+    "name": "sheshadri skin hospital",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6840282070,
+  "lat": 18.3263310,
+  "lon": 78.3314110,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "beside kamdhenu super market",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "clinic",
+    "name": "Sriya First aid Center",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6840391525,
+  "lat": 18.3267364,
+  "lon": 78.3284929,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "beside andhra bank",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "clinic",
+    "geometry": "Point",
+    "name": "sai clinic",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6847212647,
+  "lat": 18.3275590,
+  "lon": 78.3387820,
+  "tags": {
+    "name": "Sun Optical Center",
+    "shop": "optician",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 6847212661,
+  "lat": 18.3236845,
+  "lon": 78.3407513,
+  "tags": {
+    "name": "Sri laxmi button and general store",
+    "shop": "department_store",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 6850830257,
+  "lat": 18.3255030,
+  "lon": 78.3382736,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Ankapur Family Mess",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 6853050091,
+  "lat": 18.3244257,
+  "lon": 78.3398312,
+  "tags": {
+    "name": "Niharika General Stores",
+    "shop": "department_store",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 6853050092,
+  "lat": 18.3273810,
+  "lon": 78.3340870,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjid-E-Yousuf",
+    "religion": "muslim",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 6853050093,
+  "lat": 18.3283040,
+  "lon": 78.3371790,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Farooq Masjid",
+    "religion": "muslim",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 6853050094,
+  "lat": 18.3275748,
+  "lon": 78.3373904,
+  "tags": {
+    "name": "Radhika General store",
+    "shop": "department_store",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 6853050095,
+  "lat": 18.3273476,
+  "lon": 78.3361999,
+  "tags": {
+    "name": "Indian Chicken Center",
+    "shop": "butcher",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 6853050097,
+  "lat": 18.3263380,
+  "lon": 78.3365320,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Madina Masjid",
+    "religion": "muslim",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 6853050098,
+  "lat": 18.3259910,
+  "lon": 78.3363270,
+  "tags": {
+    "name": "Sri Sairam Kirana and General Stores",
+    "shop": "department_store",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 6853050099,
+  "lat": 18.3251439,
+  "lon": 78.3369609,
+  "tags": {
+    "name": "D.LAXMIKANTHAM Kiranam",
+    "shop": "department_store",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 6853050100,
+  "lat": 18.3234690,
+  "lon": 78.3383860,
+  "tags": {
+    "name": "Kaswa Hanumandlu Kirana And General Stores",
+    "shop": "department_store",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 6853050101,
+  "lat": 18.3168830,
+  "lon": 78.3356820,
+  "tags": {
+    "amenity": "bank",
+    "name": "Union Bank Of India",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 6853050102,
+  "lat": 18.3156390,
+  "lon": 78.3365420,
+  "tags": {
+    "name": "Yedul kirana and general stores",
+    "shop": "department_store",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 6853050103,
+  "lat": 18.3148315,
+  "lon": 78.3347570,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Masjid E Furqan, AhleHadees KMR",
+    "religion": "muslim",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 6853050104,
+  "lat": 18.3150622,
+  "lon": 78.3323321,
+  "tags": {
+    "amenity": "school",
+    "name": "LITTLE SCHOLARS HIGH SCHOOL",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 6853050105,
+  "lat": 18.3181324,
+  "lon": 78.3353403,
+  "tags": {
+    "amenity": "bank",
+    "name": "The Nizamabad District Co-operative Central Bank Limited",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 6853050106,
+  "lat": 18.3213110,
+  "lon": 78.3361790,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Tahsil Masjid",
+    "religion": "muslim",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 6853050107,
+  "lat": 18.3212609,
+  "lon": 78.3342341,
+  "tags": {
+    "amenity": "bank",
+    "name": "Syndicate Bank",
+    "source": "survey"
+  }
+},
+{
+  "type": "node",
+  "id": 6853248992,
+  "lat": 18.3280805,
+  "lon": 78.3302671,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Opposite Ganesh temple",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "clinic",
+    "name": "Chandu opticalsand vision eye care clinic",
+    "operator:type": "private",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6853248993,
+  "lat": 18.3277719,
+  "lon": 78.3303193,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Near CSi church, Ashok nagar road",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "clinic",
+    "name": "sidartha clinic",
+    "operator:type": "private",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6853248994,
+  "lat": 18.3303447,
+  "lon": 78.3320331,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Near Parsi ramulu kalyana mandapam, Ashok Nagar road",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "clinic",
+    "name": "Vallapureddy raju clinic",
+    "operator:type": "private",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6853248995,
+  "lat": 18.3317141,
+  "lon": 78.3329587,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Near Ashok nager colony temple",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "clinic",
+    "name": "Thirumala nursing home",
+    "operator:type": "private",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6853248996,
+  "lat": 18.3269792,
+  "lon": 78.3361253,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Near Shanthi theater",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "clinic",
+    "name": "Sri sri gurukrupa first aid center",
+    "operator:type": "private",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6853248997,
+  "lat": 18.3274174,
+  "lon": 78.3385345,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Near childrens play park",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "clinic",
+    "name": "Sri balaji skin and ENT hospital",
+    "operator:type": "private",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6853248998,
+  "lat": 18.3274300,
+  "lon": 78.3386091,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Near congress office road",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "Kamareddy eye hospital",
+    "operator:type": "private",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6853248999,
+  "lat": 18.3267608,
+  "lon": 78.3389615,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Near SBI, Madina masjid road",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "Smell care dental hospital",
+    "operator:type": "private",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6853249000,
+  "lat": 18.3269143,
+  "lon": 78.3389607,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Near sri s.v. printersMadina masjid road",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "sri krishna eye hospital",
+    "operator:type": "private",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6853249001,
+  "lat": 18.3268144,
+  "lon": 78.3391774,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Near Dr.Bhirayya Hospital Madina masjid road",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "Skin and ENT hospital",
+    "operator:type": "private",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6853249002,
+  "lat": 18.3272036,
+  "lon": 78.3402748,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Near dharmashala, lachapet",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "clinic",
+    "name": "srinivasa clinic",
+    "operator:type": "private",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6853249003,
+  "lat": 18.3270129,
+  "lon": 78.3404774,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Beside Balaji hospital, Lachapet",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "clinic",
+    "name": "amrutha physiotheraphy clinic",
+    "operator:type": "private",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6853249004,
+  "lat": 18.3259330,
+  "lon": 78.3423758,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Sircilla Road, Lachapet",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "clinic",
+    "name": "sri sai clinic",
+    "operator:type": "private",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6853249005,
+  "lat": 18.3259480,
+  "lon": 78.3425313,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Sircilla Road, Lachapet",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "vikram eye hospital",
+    "operator:type": "private",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6853249006,
+  "lat": 18.3265309,
+  "lon": 78.3502328,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Beside Anjaneya idly cemter",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "life hospitals",
+    "operator:type": "private",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6853249007,
+  "lat": 18.3259655,
+  "lon": 78.3419273,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Sircilla Road, Lachapet",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "S.V.R. Hospital",
+    "operator:type": "private",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 6853249008,
+  "lat": 18.3203556,
+  "lon": 78.3376758,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Ashok Nagar",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "sri venkateshwara dental and cosmetic hospital",
+    "operator:type": "private",
+    "source": "OpenGovernmentData"
+  }
+},
+{
+  "type": "node",
+  "id": 7088828015,
+  "lat": 18.3257863,
+  "lon": 78.3379912,
+  "tags": {
+    "amenity": "bank",
+    "brand": "State Bank of India",
+    "brand:wikidata": "Q1340361",
+    "brand:wikipedia": "en:State Bank of India",
+    "name": "State Bank of India"
+  }
+},
+{
+  "type": "node",
+  "id": 7088828016,
+  "lat": 18.3253535,
+  "lon": 78.3380414,
+  "tags": {
+    "amenity": "bank",
+    "brand": "Andhra Bank",
+    "brand:wikidata": "Q2003476",
+    "brand:wikipedia": "en:Andhra Bank",
+    "name": "Andhra Bank"
+  }
+},
+{
+  "type": "node",
+  "id": 7088828017,
+  "lat": 18.3232595,
+  "lon": 78.3373749,
+  "tags": {
+    "name": "bombay cloth house",
+    "shop": "mall"
+  }
+},
+{
+  "type": "node",
+  "id": 7088828018,
+  "lat": 18.3231343,
+  "lon": 78.3373227,
+  "tags": {
+    "name": "china bazar",
+    "shop": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7088828019,
+  "lat": 18.3205693,
+  "lon": 78.3347131,
+  "tags": {
+    "amenity": "school",
+    "name": "SPR school"
+  }
+},
+{
+  "type": "node",
+  "id": 7088828020,
+  "lat": 18.3203730,
+  "lon": 78.3349997,
+  "tags": {
+    "name": "denim",
+    "shop": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7088828026,
+  "lat": 18.3198764,
+  "lon": 78.3359777,
+  "tags": {
+    "amenity": "post_office"
+  }
+},
+{
+  "type": "node",
+  "id": 7088828033,
+  "lat": 18.3202496,
+  "lon": 78.3387477,
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "mallikarjuna hospitals"
+  }
+},
+{
+  "type": "node",
+  "id": 7088828046,
+  "lat": 18.3229959,
+  "lon": 78.3328207,
+  "tags": {
+    "amenity": "school",
+    "name": "gowtham model school"
+  }
+},
+{
+  "type": "node",
+  "id": 7088828047,
+  "lat": 18.3231405,
+  "lon": 78.3327677,
+  "tags": {
+    "brand": "More",
+    "brand:wikidata": "Q6910891",
+    "brand:wikipedia": "en:More (store)",
+    "name": "More",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 8721253740,
+  "lat": 18.3340915,
+  "lon": 78.3532852,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Rameswarpalle",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "Government Hospital, Rajiv Colony Kamareddy",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 8721304594,
+  "lat": 18.3155327,
+  "lon": 78.3360156,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:full": "Kamareddy",
+    "addr:postcode": "503111",
+    "addr:state": "Telangana",
+    "amenity": "hospital",
+    "name": "Russh Multispeciality Hospital",
+    "source": "Local Knowledge"
+  }
+},
+{
+  "type": "node",
+  "id": 9355891281,
+  "lat": 18.3166971,
+  "lon": 78.3382695,
+  "tags": {
+    "amenity": "cafe"
+  }
+},
+{
+  "type": "node",
+  "id": 9821537096,
+  "lat": 18.1533822,
+  "lon": 78.4126492,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "christian"
+  }
+},
+{
+  "type": "node",
+  "id": 9821537097,
+  "lat": 18.1533170,
+  "lon": 78.4128093,
+  "tags": {
+    "amenity": "bank",
+    "brand": "Canara Bank",
+    "brand:wikidata": "Q2003777",
+    "name": "Canara Bank"
+  }
+},
+{
+  "type": "node",
+  "id": 9821537102,
+  "lat": 18.1531106,
+  "lon": 78.4141646,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 9821537107,
+  "lat": 18.1524748,
+  "lon": 78.4130438,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 10277933427,
+  "lat": 18.4018090,
+  "lon": 78.1596901,
+  "tags": {
+    "brand": "Residence Inn",
+    "brand:wikidata": "Q7315394",
+    "name": "Funtion Hall",
+    "official_name": "Residence Inn by Marriott",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 10277933436,
+  "lat": 18.4010171,
+  "lon": 78.1694018,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Mahadev Gutta",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 10279822649,
+  "lat": 18.3192578,
+  "lon": 78.3384595,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "neta"
+  }
+},
+{
+  "type": "node",
+  "id": 10279822651,
+  "lat": 18.3190961,
+  "lon": 78.3294952,
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "1"
+  }
+},
+{
+  "type": "node",
+  "id": 10279822654,
+  "lat": 18.3271733,
+  "lon": 78.3385958,
+  "tags": {
+    "amenity": "school",
+    "name": "pp"
+  }
+},
+{
+  "type": "node",
+  "id": 10279822655,
+  "lat": 18.3358279,
+  "lon": 78.3338266,
+  "tags": {
+    "amenity": "college",
+    "name": "gpd"
+  }
+},
+{
+  "type": "node",
+  "id": 10279822661,
+  "lat": 18.3322770,
+  "lon": 78.4459406,
+  "tags": {
+    "name": "nine",
+    "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 10280144597,
+  "lat": 18.4170709,
+  "lon": 78.2129029,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Sri anjaneya swami temple bompally",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 10280153462,
+  "lat": 18.4304414,
+  "lon": 78.2438573,
+  "tags": {
+    "amenity": "fuel",
+    "name": "Bharath Petrol"
+  }
+},
+{
+  "type": "node",
+  "id": 10280153499,
+  "lat": 18.4260286,
+  "lon": 78.2497549,
+  "tags": {
+    "amenity": "place_of_worship",
+    "name": "Malli Karjuna Swami Temple",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 10280153514,
+  "lat": 18.4127335,
+  "lon": 78.2600403,
+  "tags": {
+    "name": "Model School Hostel",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "node",
+  "id": 10280153703,
+  "lat": 18.3641508,
+  "lon": 78.3025520,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Hindustan Petroleum",
+    "brand:wikidata": "Q1619375",
+    "name": "HP",
+    "official_name": "Hindustan Petroleum"
+  }
+},
+{
+  "type": "node",
+  "id": 10280153720,
+  "lat": 18.3494878,
+  "lon": 78.3071863,
+  "tags": {
+    "amenity": "fuel",
+    "name": "Bharath Petrol"
+  }
+},
+{
+  "type": "node",
+  "id": 10280153721,
+  "lat": 18.3493214,
+  "lon": 78.3070462,
+  "tags": {
+    "amenity": "fuel",
+    "name": "Bharath Petrol"
+  }
+},
+{
+  "type": "node",
+  "id": 11697874333,
+  "lat": 18.4627871,
+  "lon": 78.2027324,
+  "tags": {
+    "name": "VAMSHIKRISHNA",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 11697874334,
+  "lat": 18.4630841,
+  "lon": 78.2025900,
+  "tags": {
+    "amenity": "school"
+  }
+},
+{
+  "type": "node",
+  "id": 11697874335,
+  "lat": 18.4630958,
+  "lon": 78.2003102,
+  "tags": {
+    "amenity": "place_of_worship",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "node",
+  "id": 11697882006,
+  "lat": 18.3305369,
+  "lon": 78.3247533,
+  "tags": {
+    "amenity": "college"
+  }
+},
+{
+  "type": "node",
+  "id": 11697903657,
+  "lat": 18.3253929,
+  "lon": 78.3324272,
+  "tags": {
+    "amenity": "cafe"
+  }
+},
+{
+  "type": "node",
+  "id": 11697911606,
+  "lat": 18.3203949,
+  "lon": 78.3315778,
+  "tags": {
+    "amenity": "bank"
+  }
+},
+{
+  "type": "node",
+  "id": 11697951342,
+  "lat": 18.3245601,
+  "lon": 78.3339764,
+  "tags": {
+    "brand": "Xiaomi",
+    "brand:wikidata": "Q1636958",
+    "name": "Xiaomi",
+    "shop": "mobile_phone"
+  }
+},
+{
+  "type": "node",
+  "id": 11697974412,
+  "lat": 18.3259381,
+  "lon": 78.3404472,
+  "tags": {
+    "brand": "Zara",
+    "brand:wikidata": "Q147662",
+    "name": "Zara",
+    "shop": "clothes"
+  }
+},
+{
+  "type": "node",
+  "id": 11698032173,
+  "lat": 18.3266761,
+  "lon": 78.3339778,
+  "tags": {
+    "amenity": "place_of_worship"
+  }
+},
+{
+  "type": "node",
+  "id": 11698039337,
+  "lat": 18.3307101,
+  "lon": 78.3321941,
+  "tags": {
+    "brand": "Hugo Boss",
+    "brand:wikidata": "Q491627",
+    "name": "Hugo Boss",
+    "shop": "clothes",
+    "short_name": "Boss"
+  }
+},
+{
+  "type": "node",
+  "id": 11698042233,
+  "lat": 18.3264194,
+  "lon": 78.3327133,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "korean"
+  }
+},
+{
+  "type": "node",
+  "id": 11698050174,
+  "lat": 18.3309120,
+  "lon": 78.3323744,
+  "tags": {
+    "amenity": "restaurant",
+    "cuisine": "japanese"
+  }
+},
+{
+  "type": "node",
+  "id": 11930074149,
+  "lat": 18.3240161,
+  "lon": 78.3343084,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:place": "Kamareddy",
+    "addr:state": "Telangana",
+    "addr:street": "NEAR RAILWAY STATION",
+    "addr:subdistrict": "Kamareddy",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Area Hospital, Kamareddy",
+    "operational_status": "operational",
+    "operator:type": "government",
+    "source": "OpenDataTelangana"
+  }
+},
+{
+  "type": "node",
+  "id": 11930549509,
+  "lat": 18.4112821,
+  "lon": 78.3685770,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:place": "Sadashivanagar",
+    "addr:state": "Telangana",
+    "addr:subdistrict": "Sadashivanagar",
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Primary Health Centre, Ramareddy",
+    "operational_status": "operational",
+    "operator:type": "government",
+    "source": "OpenDataTelangana"
+  }
+},
+{
+  "type": "node",
+  "id": 11939135485,
+  "lat": 18.3239738,
+  "lon": 78.3342630,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:state": "Telangana",
+    "addr:subdistrict": "Kamareddy",
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Urban  Primary Health Centre, Rajeevnagar,Kamareddy",
+    "operational_status": "operational",
+    "operator:type": "government",
+    "source": "OpenDataTelangana"
+  }
+},
+{
+  "type": "node",
+  "id": 11941288870,
+  "lat": 18.4102107,
+  "lon": 78.2710928,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:place": "Sadashivanagar",
+    "addr:state": "Telangana",
+    "addr:subdistrict": "Sadashivanagar",
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Primary Health Centre, Sadashiv Nagar",
+    "operational_status": "operational",
+    "operator:type": "government",
+    "source": "OpenDataTelangana"
+  }
+},
+{
+  "type": "node",
+  "id": 11942405038,
+  "lat": 18.1883228,
+  "lon": 78.3998603,
+  "tags": {
+    "addr:district": "Kamareddy",
+    "addr:state": "Telangana",
+    "addr:subdistrict": "Bhiknoor",
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Primary Health Centre, Bhiknoor",
+    "operational_status": "operational",
+    "operator:type": "government",
+    "source": "OpenDataTelangana"
+  }
+},
+{
+  "type": "node",
+  "id": 13295210136,
+  "lat": 18.4869013,
+  "lon": 78.4577231,
+  "tags": {
+    "name": "Saju Nayak Thanda",
+    "place": "hamlet",
+    "postal_code": "503165",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "way",
+  "id": 55987388,
+  "center": {
+    "lat": 18.1368750,
+    "lon": 78.1838750
+  },
+  "tags": {
+    "name": "Pocharam Reservoir",
+    "natural": "water",
+    "source": "Landsat",
+    "water": "reservoir"
+  }
+},
+{
+  "type": "way",
+  "id": 599531823,
+  "center": {
+    "lat": 18.3296820,
+    "lon": 78.3357858
+  },
+  "tags": {
+    "building": "yes",
+    "name": "srinivasa genral store",
+    "shop": "general"
+  }
+},
+{
+  "type": "way",
+  "id": 600110832,
+  "center": {
+    "lat": 18.3203113,
+    "lon": 78.3344950
+  },
+  "tags": {
+    "building": "yes",
+    "name": "kissan shopping mall",
+    "shop": "mall"
+  }
+},
+{
+  "type": "way",
+  "id": 602343777,
+  "center": {
+    "lat": 18.3257880,
+    "lon": 78.3379906
+  },
+  "tags": {
+    "amenity": "bank",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 602476789,
+  "center": {
+    "lat": 18.3206470,
+    "lon": 78.3338747
+  },
+  "tags": {
+    "amenity": "restaurant",
+    "building": "yes",
+    "name": "honey bakery"
+  }
+},
+{
+  "type": "way",
+  "id": 809618741,
+  "center": {
+    "lat": 18.3327344,
+    "lon": 78.4420585
+  },
+  "tags": {
+    "intermittent": "yes",
+    "name": "Kanapur Gudem Vagu",
+    "waterway": "river"
+  }
+},
+{
+  "type": "way",
+  "id": 809618742,
+  "center": {
+    "lat": 18.2848660,
+    "lon": 78.5202585
+  },
+  "tags": {
+    "name": "Maneru",
+    "waterway": "river"
+  }
+},
+{
+  "type": "way",
+  "id": 1123872330,
+  "center": {
+    "lat": 18.4297910,
+    "lon": 78.2484637
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Go Down",
+    "shop": "storage_rental"
+  }
+},
+{
+  "type": "way",
+  "id": 1123872331,
+  "center": {
+    "lat": 18.4296679,
+    "lon": 78.2489222
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Go Down",
+    "shop": "storage_rental"
+  }
+},
+{
+  "type": "way",
+  "id": 1124141627,
+  "center": {
+    "lat": 18.4248066,
+    "lon": 78.2248455
+  },
+  "tags": {
+    "amenity": "school",
+    "name": "MOdel school play groud"
+  }
+},
+{
+  "type": "way",
+  "id": 1124141629,
+  "center": {
+    "lat": 18.4273134,
+    "lon": 78.2273187
+  },
+  "tags": {
+    "name": "Brammana pally river",
+    "natural": "water",
+    "water": "reservoir"
+  }
+},
+{
+  "type": "way",
+  "id": 1124141636,
+  "center": {
+    "lat": 18.4310233,
+    "lon": 78.2464026
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Go Down",
+    "shop": "storage_rental"
+  }
+},
+{
+  "type": "way",
+  "id": 1124141643,
+  "center": {
+    "lat": 18.4071840,
+    "lon": 78.2686276
+  },
+  "tags": {
+    "name": "Sadashivanagar lake",
+    "natural": "water",
+    "water": "lake"
+  }
+},
+{
+  "type": "way",
+  "id": 1124141646,
+  "center": {
+    "lat": 18.3871262,
+    "lon": 78.2904527
+  },
+  "tags": {
+    "building": "yes",
+    "name": "Go Down",
+    "shop": "storage_rental"
+  }
+},
+{
+  "type": "way",
+  "id": 1124141655,
+  "center": {
+    "lat": 18.3641754,
+    "lon": 78.3025808
+  },
+  "tags": {
+    "amenity": "fuel"
+  }
+},
+{
+  "type": "way",
+  "id": 1150035928,
+  "center": {
+    "lat": 18.3694447,
+    "lon": 78.4455428
+  },
+  "tags": {
+    "name": "Issaipet Reservoir",
+    "natural": "water",
+    "water": "reservoir"
+  }
+},
+{
+  "type": "way",
+  "id": 1150035956,
+  "center": {
+    "lat": 18.3079028,
+    "lon": 78.4872947
+  },
+  "tags": {
+    "intermittent": "yes",
+    "name": "Maneru",
+    "waterway": "river"
+  }
+},
+{
+  "type": "way",
+  "id": 1150035957,
+  "center": {
+    "lat": 18.2597533,
+    "lon": 78.5339993
+  },
+  "tags": {
+    "name": "Upper Manair Reservoir",
+    "natural": "water",
+    "source:position": "Bing Imagery",
+    "source:tracer": "scanaerial",
+    "water": "reservoir"
+  }
+},
+{
+  "type": "way",
+  "id": 1449467165,
+  "center": {
+    "lat": 18.5001086,
+    "lon": 78.4525948
+  },
+  "tags": {
+    "amenity": "place_of_worship",
+    "building": "yes",
+    "religion": "hindu"
+  }
+},
+{
+  "type": "relation",
+  "id": 6048886,
+  "center": {
+    "lat": 18.4898303,
+    "lon": 79.1536517
+  },
+  "tags": {
+    "name": "Maneru",
+    "type": "waterway",
+    "waterway": "river",
+    "wikidata": "Q6748418",
+    "wikipedia": "en:Maner River"
+  }
+},
+{
+  "type": "relation",
+  "id": 11552115,
+  "center": {
+    "lat": 18.3607597,
+    "lon": 78.5307889
+  },
+  "tags": {
+    "name": "Link-III",
+    "type": "waterway",
+    "waterway": "canal"
+  }
+}
+
+  ]
+}

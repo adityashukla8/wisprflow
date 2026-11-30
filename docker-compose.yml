@@ -1,0 +1,20 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      # Optional. Without it the app starts and shows every screen; live voice reads "key not set".
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      RESQOS_SOURCES_URL: http://sources:8081
+      CAM_YOUTUBE_ID: ${CAM_YOUTUBE_ID:-}
+      CAM_START: ${CAM_START:-0}
+      CAM_END: ${CAM_END:-0}
+    depends_on:
+      - sources
+  sources:
+    # Simulated 108 fleet feed, hospital directory and protocol library
+    build: .
+    command: ["uvicorn", "simsources.main:app", "--host", "0.0.0.0", "--port", "8081"]
+    environment:
+      RESQOS_SIM_TIME_SCALE: ${RESQOS_SIM_TIME_SCALE:-4}

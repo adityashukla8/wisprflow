@@ -1,0 +1,37 @@
+{
+ "_note": "SIMULATED SOURCE. Ambulance units and their base stations. Positions move along routed roads once dispatched.",
+ "units": [
+  {
+   "id": "AP-108-14",
+   "type": "ALS",
+   "base": "Anthampalle station",
+   "lat": 18.2166766,
+   "lon": 78.4065853,
+   "status": "free"
+  },
+  {
+   "id": "AP-108-22",
+   "type": "BLS",
+   "base": "Sadashivnagar PHC",
+   "lat": 18.4104291,
+   "lon": 78.2743169,
+   "status": "free"
+  },
+  {
+   "id": "AP-108-31",
+   "type": "ALS",
+   "base": "Machareddy PHC",
+   "lat": 18.3315154,
+   "lon": 78.4967687,
+   "status": "free"
+  },
+  {
+   "id": "AP-108-07",
+   "type": "BLS",
+   "base": "Rajampet PHC",
+   "lat": 18.2629239,
+   "lon": 78.3357787,
+   "status": "busy"
+  }
+ ]
+}

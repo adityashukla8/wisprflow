@@ -1,0 +1,284 @@
+"""Services the agents call: sources client, dispatch, tracking, hospital finder, translation, needs."""
+import asyncio
+import json
+from typing import Any, Dict, List, Optional
+
+import httpx
+
+from . import config
+from .case import HUB, now
+from .geo import Roads, haversine_m, load_pois
+
+ROADS: Optional[Roads] = None
+POIS: List[Dict] = []
+_client = None
+
+
+def load_world():
+    global ROADS, POIS
+    ROADS = Roads()
+    POIS = load_pois()
+
+
+def coverage() -> Dict:
+    lats = [p[0] for p in ROADS.nodes.values()]
+    lons = [p[1] for p in ROADS.nodes.values()]
+    return {"south": min(lats), "north": max(lats), "west": min(lons), "east": max(lons)}
+
+
+def in_coverage(lat: float, lon: float) -> bool:
+    b = coverage()
+    return b["south"] <= lat <= b["north"] and b["west"] <= lon <= b["east"]
+
+
+def genai_client():
+    global _client
+    if _client is None and config.key_set():
+        from google import genai
+        _client = genai.Client(api_key=config.GEMINI_API_KEY)
+    return _client
+
+
+async def llm_json(prompt: str, fallback: Any) -> Any:
+    c = genai_client()
+    if not c:
+        return fallback
+    last = None
+    for model in config.TEXT_MODELS:
+        for attempt in range(2):
+            try:
+                r = await c.aio.models.generate_content(
+                    model=model, contents=prompt, config={"response_mime_type": "application/json"})
+                return json.loads(r.text)
+            except Exception as e:
+                last = e
+                await asyncio.sleep(0.6 * (attempt + 1))
+    HUB.event("error", f"text model: {str(last)[:160]}")
+    return fallback
+
+
+async def src_get(path: str, **params) -> Dict:
+    async with httpx.AsyncClient(base_url=config.SOURCES_URL, timeout=20) as c:
+        r = await c.get(path, params=params)
+        r.raise_for_status()
+        return r.json()
+
+
+async def src_post(path: str, body: Dict) -> Dict:
+    async with httpx.AsyncClient(base_url=config.SOURCES_URL, timeout=30) as c:
+        r = await c.post(path, json=body)
+        r.raise_for_status()
+        return r.json()
+
+
+# ---------------- translation ----------------
+async def translate(text: str, target: Optional[str]) -> Optional[str]:
+    if not target or not text.strip():
+        return None
+    out = await llm_json(
+        "Translate this emergency-call utterance for the listener. Keep numbers, drug names and place names. "
+        f"Target language (as the listener speaks it, code-mixing allowed): {target}. "
+        'Return JSON {"text": "..."}. Utterance: ' + text, {"text": None})
+    return out.get("text")
+
+
+def listener_lang(role: str) -> Optional[str]:
+    c = HUB.case
+    return c["languages"].get(role) or c["device_languages"].get(role)
+
+
+async def translate_line(line: Dict, targets: List[str]):
+    for t in targets:
+        lang = listener_lang(t)
+        if not lang:
+            continue
+        tx = await translate(line["text"], lang)
+        if tx:
+            line["translations"][t] = tx
+            HUB.changed()
+
+
+# ---------------- dispatch and tracking ----------------
+async def dispatch():
+    c = HUB.case
+    if c["unit"] or not c["pin"]:
+        return
+    fleet = (await src_get("/fleet"))["units"]
+    scene = (c["pin"]["lat"], c["pin"]["lon"])
+    options = []
+    for u in fleet:
+        if u["status"] != "free":
+            continue
+        r = await asyncio.to_thread(ROADS.route, (u["lat"], u["lon"]), scene)
+        options.append((r["seconds"], u, r))
+    if not options:
+        HUB.event("dispatch", "no free ambulance in the fleet feed")
+        return
+    options.sort(key=lambda x: x[0])
+    secs, u, r = options[0]
+    await src_post(f"/fleet/{u['id']}/trip", {"coords": r["coords"], "cum_secs": r["cum_secs"],
+                                               "label": f"to scene {c['id']}"})
+    c["unit"] = {"id": u["id"], "type": u["type"], "base": u["base"], "eta_s": secs, "route": r["coords"],
+                 "leg": "to_scene", "lat": u["lat"], "lon": u["lon"], "assigned_at": now(),
+                 "considered": [{"id": x[1]["id"], "eta_min": round(x[0] / 60, 1)} for x in options]}
+    HUB.event("dispatch", f"{u['id']} assigned, routed ETA {round(secs / 60)} min", eta_min=round(secs / 60))
+    HUB.set_phase("dispatched")
+
+
+async def track_loop():
+    while True:
+        await asyncio.sleep(1.0)
+        c = HUB.case
+        u = c.get("unit")
+        if not u:
+            continue
+        try:
+            fleet = (await src_get("/fleet"))
+        except Exception:
+            continue
+        me = next((x for x in fleet["units"] if x["id"] == u["id"]), None)
+        if not me:
+            continue
+        u["lat"], u["lon"], u["eta_s"] = me["lat"], me["lon"], me["remaining_s"]
+        u["time_scale"] = fleet["time_scale"]
+        if me["arrived"] and u["leg"] == "to_scene" and c["phase"] == "dispatched":
+            HUB.event("arrival", f"{u['id']} reached the patient")
+            HUB.set_phase("on_scene")
+        elif me["arrived"] and u["leg"] == "to_hospital" and c["phase"] == "en_route":
+            HUB.event("arrival", f"{u['id']} reached {c['finder']['accepted']['name']}")
+            HUB.set_phase("handover")
+        HUB.changed()
+
+
+async def start_transport() -> Dict:
+    c = HUB.case
+    acc = c["finder"].get("accepted")
+    if not acc:
+        return {"ok": False, "why": "no hospital has accepted yet", "finder": c["finder"]["state"]}
+    u = c["unit"]
+    r = await asyncio.to_thread(ROADS.route, (u["lat"], u["lon"]), (acc["lat"], acc["lon"]))
+    await src_post(f"/fleet/{u['id']}/trip", {"coords": r["coords"], "cum_secs": r["cum_secs"],
+                                               "label": f"to {acc['name']}"})
+    u.update({"leg": "to_hospital", "route": r["coords"], "eta_s": r["seconds"]})
+    HUB.event("transport", f"leaving for {acc['name']}, ETA {round(r['seconds'] / 60)} min")
+    HUB.set_phase("en_route")
+    return {"ok": True, "destination": acc["name"], "eta_min": round(r["seconds"] / 60)}
+
+
+# ---------------- needs and hospital finder ----------------
+NEED_ENUM = ["trauma", "ct", "neurosurgery", "icu", "cath_lab", "obstetrics", "burns", "paediatric"]
+
+
+async def derive_needs():
+    c = HUB.case
+    facts = {"triage": c["triage"], "vitals": [v for v in c["vitals"]], "transcript": [l["text"] for l in c["transcript"][-30:]]}
+    out = await llm_json(
+        "You are a 108 destination planner. From the case facts, list the hospital capabilities this patient needs "
+        f"now, choosing only from {NEED_ENUM}. Be conservative: include only what the facts support. "
+        'Return JSON {"needs": [...], "why": "one short sentence"}. Facts: ' + json.dumps(facts, ensure_ascii=False),
+        {"needs": [], "why": "needs could not be derived (no model)"})
+    needs = [n for n in out.get("needs", []) if n in NEED_ENUM]
+    c["needs"] = {"list": needs, "why": out.get("why", "")}
+    HUB.event("needs", f"needs: {', '.join(needs) or 'none stated'} ({out.get('why', '')})")
+    return needs
+
+
+HUMAN_DESKS: Dict[str, Any] = {}  # hospital id -> live session of a staffed laptop
+DESK_REPLIES: Dict[str, asyncio.Future] = {}
+DESK_WAIT_S = 90
+
+
+async def run_finder():
+    c = HUB.case
+    f = c["finder"]
+    if f["state"] not in ("idle", "failed"):
+        return
+    f["state"] = "ranking"
+    HUB.changed()
+    needs = await derive_needs()
+    hs = (await src_get("/hospitals"))["hospitals"]
+    scene = (c["pin"]["lat"], c["pin"]["lon"])
+    ranked = []
+    for h in hs:
+        r = await asyncio.to_thread(ROADS.route, scene, (h["lat"], h["lon"]))
+        covers = [n for n in needs if n in h["listed"]]
+        ranked.append({"id": h["id"], "name": h["name"], "lat": h["lat"], "lon": h["lon"], "listed": h["listed"],
+                       "eta_min": round(r["seconds"] / 60, 1), "covers": covers,
+                       "missing_listed": [n for n in needs if n not in h["listed"]]})
+    # destination rule: hospitals listed for every need first, then nearest by road time
+    ranked.sort(key=lambda h: (len(h["missing_listed"]), h["eta_min"]))
+    f["ranking"] = ranked
+    f["state"] = "calling"
+    HUB.event("finder", "ranked " + ", ".join(f"{h['name']} ({h['eta_min']} min)" for h in ranked[:4]))
+    summary = patient_summary()
+    for h in ranked:
+        if h["missing_listed"]:
+            f["calls"].append({"hospital": h["name"], "id": h["id"], "t": now(), "status": "skipped", "accept": False,
+                               "reason": "not listed for " + ", ".join(h["missing_listed"])})
+            continue
+        call = {"hospital": h["name"], "id": h["id"], "t": now(), "via": None, "status": "sent", "accept": None, "reason": None}
+        f["calls"].append(call)
+        f["pending"] = h["id"]
+        HUB.changed()
+        if h["id"] in HUMAN_DESKS:
+            call["via"] = "staffed ER desk"
+            res = await ask_human_desk(h, needs, summary)
+        else:
+            call["via"] = "hospital system (simulated source)"
+            try:
+                res = await src_post(f"/hospitals/{h['id']}/desk", {"message": request_text(needs, summary),
+                                                                   "needs": needs, "patient_summary": summary})
+            except Exception as e:
+                res = {"accept": False, "reason": f"line failed: {e}", "reply": None}
+        call.update({"accept": res.get("accept"), "status": "accepted" if res.get("accept") else "rejected",
+                     "reason": res.get("reason"), "bay": res.get("bay"), "t_done": now()})
+        HUB.event("finder", f"{h['name']}: {'ACCEPTED' if res.get('accept') else 'refused'} - {res.get('reason')}",
+                  accept=bool(res.get("accept")))
+        if res.get("accept"):
+            f["accepted"] = dict(h, bay=res.get("bay"), reason=res.get("reason"))
+            f["state"] = "accepted"
+            f["pending"] = None
+            HUB.changed()
+            for fn in list(HUB.listeners):
+                asyncio.ensure_future(fn("finder", "accepted"))
+            return
+    f["state"] = "failed"
+    f["pending"] = None
+    HUB.event("finder", "no hospital accepted; escalate to control room")
+
+
+def request_text(needs: List[str], summary: str) -> str:
+    return f"108 ambulance with a patient needing {', '.join(needs) or 'emergency care'}. {summary} Can you take them?"
+
+
+def patient_summary() -> str:
+    c = HUB.case
+    t = "; ".join(f"{k}: {v.get('value')}" for k, v in c["triage"].items())
+    v = "; ".join(f"{x['name']} {x['value']}" for x in c["vitals"])
+    return f"Triage: {t}. Vitals: {v or 'not yet measured'}."
+
+
+async def ask_human_desk(h: Dict, needs: List[str], summary: str) -> Dict:
+    loop = asyncio.get_event_loop()
+    fut = loop.create_future()
+    DESK_REPLIES[h["id"]] = fut
+    sess = HUMAN_DESKS.get(h["id"])
+    if sess:
+        await sess.inject(
+            "[System: incoming 108 request] An ambulance is asking whether your hospital can take this patient. "
+            f"Needs: {', '.join(needs) or 'not stated'}. {summary} Tell the desk staff briefly in their language, "
+            "then listen. When they decide, call respond_to_request.")
+    try:
+        return await asyncio.wait_for(fut, DESK_WAIT_S)
+    except asyncio.TimeoutError:
+        return {"accept": False, "reason": "no answer from the desk", "reply": None}
+    finally:
+        DESK_REPLIES.pop(h["id"], None)
+
+
+# ---------------- protocols ----------------
+async def protocols(q: str, audience: str) -> List[Dict]:
+    try:
+        return (await src_get("/protocols/search", q=q, audience=audience))["results"]
+    except Exception:
+        return []
