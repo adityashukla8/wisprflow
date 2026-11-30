@@ -1,0 +1,11 @@
+# Upload only what the image build needs
+/*
+!Dockerfile
+!.dockerignore
+!requirements.txt
+!app/
+!simsources/
+!data/
+!web/
+web/node_modules/
+web/dist/
