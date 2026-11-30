@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import CameraPanel from '../components/CameraPanel.jsx'
+import MapView from '../components/MapView.jsx'
 import Orb from '../components/Orb.jsx'
 import { ModeBadge, SimTag, Timeline } from '../components/Bits.jsx'
 import { useCase, useConfig, fmtMin } from '../lib/useCase.js'
@@ -56,6 +57,22 @@ function Coach({ coach }) {
   )
 }
 
+function Scene({ c }) {
+  const t = Object.entries(c.triage || {})
+  const acc = c.finder.accepted
+  return (
+    <section className="scene">
+      <MapView gps={c.gps} candidates={c.candidates || []} pin={c.pin} unit={c.unit}
+        hospitals={(c.finder.ranking || []).map(h => ({ ...h, status: acc?.id === h.id ? 'destination' : '' }))} destination={acc} />
+      <div className="triage-card">
+        <header>Patient · from the caller <span className="muted small">camera starts when you leave for hospital</span></header>
+        {t.length === 0 ? <div className="muted">Waiting for the caller's details</div> :
+          <dl>{t.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v.value}</dd></div>)}</dl>}
+      </div>
+    </section>
+  )
+}
+
 export default function Crew() {
   const kase = useCase(), cfg = useConfig()
   const v = useVoice('crew')
@@ -79,9 +96,10 @@ export default function Crew() {
         </div>
       </header>
       <main className="crew-main">
-        <CameraPanel active={c.coach.active || c.phase === 'en_route'} cfg={cfg} voice={v.link} frames={c.coach.frames}>
-          {c.coach.notes.length > 0 && c.coach.active && <div className="cam-note">{c.coach.notes[c.coach.notes.length - 1].text}</div>}
-        </CameraPanel>
+        {['en_route', 'handover'].includes(c.phase) ? (
+          <CameraPanel active={c.coach.active || c.phase === 'en_route'} cfg={cfg} voice={v.link} frames={c.coach.frames}>
+            {c.coach.notes.length > 0 && c.coach.active && <div className="cam-note">{c.coach.notes[c.coach.notes.length - 1].text}</div>}
+          </CameraPanel>) : <Scene c={c} />}
         <div className="crew-side">
           <Vitals vitals={c.vitals} scribe={c.scribe} />
           <Finder finder={c.finder} />

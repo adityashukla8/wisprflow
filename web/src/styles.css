@@ -143,3 +143,14 @@ button { font: inherit; cursor: pointer; border: 0; }
   background: rgba(15, 23, 42, 0.88); color: #cbd5e1; font-size: 12px; padding: 6px 10px; border-radius: 999px; border: 1px solid #334155; }
 .gps-chip.ok { border-color: #2563eb; color: #bfdbfe; }
 .gps-chip.bad { border-color: #b45309; color: #fde68a; }
+
+.scene { position: relative; border: 1px solid #1f2937; border-radius: 14px; overflow: hidden; min-height: 0; }
+.scene > div:first-child { position: absolute; inset: 0; }
+.triage-card { position: absolute; z-index: 500; left: 12px; bottom: 12px; width: min(360px, calc(100% - 24px));
+  background: rgba(15, 23, 42, 0.92); border: 1px solid #334155; border-radius: 12px; padding: 12px 14px; color: #e2e8f0; }
+.triage-card header { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #94a3b8; margin-bottom: 8px; display: flex; flex-direction: column; gap: 2px; }
+.triage-card .small { font-size: 11px; text-transform: none; letter-spacing: 0; }
+.triage-card dl { margin: 0; display: grid; gap: 4px; }
+.triage-card dl > div { display: grid; grid-template-columns: 96px 1fr; gap: 8px; font-size: 14px; }
+.triage-card dt { color: #94a3b8; text-transform: capitalize; }
+.triage-card dd { margin: 0; }
