@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Deploy ResQOS to Google Cloud Run (HTTPS, so phone/tablet microphones work).
-# Usage: PROJECT=my-gcp-project [REGION=asia-south1] ./deploy/cloudrun.sh
+# Usage: PROJECT=my-gcp-project [PROJECT_NUMBER=123...] [REGION=asia-south1] ./deploy/cloudrun.sh
 # Uses Vertex AI with the service's own Google Cloud identity (no API key). Reads CAM_* from .env if present.
 # The project needs billing enabled.
 set -euo pipefail
@@ -13,8 +13,10 @@ IMAGE="$REGION-docker.pkg.dev/$PROJECT/$REPO/resqos:$(date +%Y%m%d-%H%M%S)"
 
 gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com aiplatform.googleapis.com --project "$PROJECT"
 # Cloud Run's default service account calls Vertex AI
-SA="$(gcloud projects describe "$PROJECT" --format 'value(projectNumber)')-compute@developer.gserviceaccount.com"
-gcloud projects add-iam-policy-binding "$PROJECT" --member "serviceAccount:$SA" --role roles/aiplatform.user --condition None --quiet >/dev/null
+PROJECT_NUMBER="${PROJECT_NUMBER:-$(gcloud projects describe "$PROJECT" --format 'value(projectNumber)')}"
+SA="$PROJECT_NUMBER-compute@developer.gserviceaccount.com"
+gcloud projects add-iam-policy-binding "$PROJECT" --member "serviceAccount:$SA" --role roles/aiplatform.user --condition None --quiet >/dev/null ||
+  echo "warning: could not confirm the Vertex AI role for $SA (fine if it was granted on an earlier deploy)"
 gcloud artifacts repositories describe "$REPO" --location "$REGION" --project "$PROJECT" >/dev/null 2>&1 ||
   gcloud artifacts repositories create "$REPO" --repository-format docker --location "$REGION" --project "$PROJECT"
 gcloud builds submit --tag "$IMAGE" --project "$PROJECT" .
