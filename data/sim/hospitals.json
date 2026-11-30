@@ -99,6 +99,23 @@
     "icu": true,
     "er_beds_free": 2
    }
+  },
+  {
+   "id": "H-HRDY",
+   "name": "Sri Hridaya Heart Hospital",
+   "lat": 18.3262,
+   "lon": 78.3552,
+   "level": "secondary",
+   "listed": [
+    "cath_lab",
+    "icu"
+   ],
+   "live": {
+    "cath_lab": false,
+    "icu": true,
+    "er_beds_free": 2
+   },
+   "desk_note": "Cath lab runs only until 8 pm; no interventional cardiologist on call tonight"
   }
  ]
 }
