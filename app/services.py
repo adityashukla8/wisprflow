@@ -39,7 +39,8 @@ def genai_client():
     return _client
 
 
-async def llm_json(prompt: str, fallback: Any) -> Any:
+async def llm_json(prompt: Any, fallback: Any) -> Any:
+    """prompt: a string, or a list of parts (strings and image parts)."""
     c = genai_client()
     if not c:
         return fallback
@@ -282,3 +283,23 @@ async def protocols(q: str, audience: str) -> List[Dict]:
         return (await src_get("/protocols/search", q=q, audience=audience))["results"]
     except Exception:
         return []
+
+
+# ---------------- coach vision check ----------------
+LAST_FRAME: Dict[str, Any] = {}  # {"data": jpeg bytes, "t": epoch}
+
+
+async def coach_look(facts: Dict) -> Dict:
+    """Look at the newest camera frame with the case facts; report whether the crew should be told something."""
+    from google.genai import types
+    f = LAST_FRAME
+    if not f.get("data") or now() - f["t"] > 15:
+        return {"needs_action": False, "saw": None}
+    prompt = ("You watch an ambulance patient camera for the crew. Describe briefly what you see of the patient and "
+              "equipment. Decide if something needs the crew's attention now (for example: patient position, airway, "
+              "bleeding, a monitor showing an alarming value, a reading that is old for this patient). Do not invent "
+              "what is not visible. Return JSON {\"saw\": \"one short line\", \"needs_action\": true|false, "
+              "\"concern\": \"one short line or empty\", \"protocol_query\": \"keywords to look up or empty\"}. "
+              "Case facts: " + json.dumps(facts, ensure_ascii=False))
+    return await llm_json([types.Part.from_bytes(data=f["data"], mime_type="image/jpeg"), prompt],
+                          {"needs_action": False, "saw": None})

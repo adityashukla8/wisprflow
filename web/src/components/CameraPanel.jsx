@@ -61,9 +61,21 @@ export default function CameraPanel({ active, cfg, voice, frames, children }) {
       {!active && <div className="cam-idle"><div className="cam-idle-icon">◉</div>Patient camera starts when the ambulance leaves for hospital</div>}
       {active && clip && <div className="cam-yt"><div ref={playerEl} /></div>}
       {active && !clip && <video ref={vid} className="cam-video" muted playsInline />}
-      {active && <div className="cam-label">{clip ? 'recorded footage' : 'device camera'} · {frames || 0} frames to Coach</div>}
-      {active && clip && !sharing && <button className="cam-share" onClick={share}>Let Coach see the camera</button>}
+      {active && clip && <Credit c={cfg.camera.credit} id={clip} />}
+      {active && <div className={'cam-label' + (clip ? ' below-credit' : '')}>{clip ? 'recorded footage' : 'device camera'} · {frames || 0} frames to Coach</div>}
+      {active && clip && !sharing && <button className="cam-share below-credit" onClick={share}>Let Coach see the camera</button>}
       {children}
+    </div>
+  )
+}
+
+function Credit({ c, id }) {
+  const url = c?.url || `https://www.youtube.com/watch?v=${id}`
+  return (
+    <div className="cam-credit">
+      <div>Footage: <a href={url} target="_blank" rel="noreferrer">{c?.title || 'YouTube video'}</a>
+        {c?.author && <> · <a href={c.author_url || url} target="_blank" rel="noreferrer">{c.author}</a></>} (YouTube)</div>
+      <div className="cam-credit-note">Embedded with the YouTube player from a publicly available video, for a non-commercial demo only. All rights belong to the owner.</div>
     </div>
   )
 }

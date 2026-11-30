@@ -16,7 +16,8 @@ from .case import HUB, now
 from .live import SESSIONS, voice_ws
 
 app = FastAPI(title="ResQOS")
-COACH_EVERY_S = 20
+COACH_EVERY_S = 12
+COACH_ALERT_GAP_S = 40
 
 
 async def on_phase(old: str, new: str):
@@ -53,19 +54,40 @@ async def on_phase(old: str, new: str):
 
 
 async def coach_loop():
+    """Every few seconds en route: a vision check decides; the crew's voice session speaks only when needed."""
     while True:
         await asyncio.sleep(COACH_EVERY_S)
         c = HUB.case
         crew = SESSIONS.get("crew")
-        if not (crew and c["coach"]["active"] and c["phase"] == "en_route"):
+        if not (c["coach"]["active"] and c["phase"] == "en_route"):
             continue
         last = {}
         for v in c["vitals"]:
             last[v["name"].lower()] = v
-        facts = {k: {"value": v["value"], "minutes_ago": round((now() - v["t"]) / 60, 1)} for k, v in last.items()}
-        await crew.inject("[System: coach check] Latest recorded readings with age in minutes: "
-                          + json.dumps(facts, ensure_ascii=False)
-                          + ". Look at the latest camera frames too.")
+        facts = {"triage": {k: v["value"] for k, v in c["triage"].items()},
+                 "readings": {k: {"value": v["value"], "minutes_ago": round((now() - v["t"]) / 60, 1)} for k, v in last.items()},
+                 "already_raised": c["coach"].get("raised", [])[-3:]}
+        try:
+            look = await S.coach_look(facts)
+        except Exception as e:
+            HUB.event("error", f"coach look: {e}")
+            continue
+        if look.get("saw"):
+            c["coach"]["last_look"] = {"t": now(), "saw": look["saw"]}
+            HUB.changed()
+        concern = (look.get("concern") or "").strip()
+        if not (look.get("needs_action") and concern and crew):
+            continue
+        if now() - c["coach"].get("last_alert_t", 0) < COACH_ALERT_GAP_S or concern in c["coach"].get("raised", [])[-3:]:
+            continue
+        c["coach"]["last_alert_t"] = now()
+        c["coach"].setdefault("raised", []).append(concern)
+        refs = await S.protocols(look.get("protocol_query") or concern, "crew") if (look.get("protocol_query") or concern) else []
+        c["coach"]["pending_concern"] = concern
+        await crew.inject("[System: coach alert] The camera shows: " + look.get("saw", "") + ". Concern: " + concern
+                          + ". Protocol entries: " + json.dumps([{"id": p["id"], "text": p["text"], "source": p["source"]} for p in refs[:2]], ensure_ascii=False)
+                          + ". Tell the crew in one short sentence in their language, using only the protocol text for any advice, "
+                            "then call show_coach_note with kind 'alert', the text, what you saw and the protocol id you used.")
 
 
 @app.on_event("startup")
@@ -77,6 +99,31 @@ async def startup():
     asyncio.ensure_future(coach_loop())
 
 
+_CREDIT = {}
+
+
+async def clip_credit():
+    """Title and channel of the configured clip, from YouTube's public oEmbed endpoint (cached)."""
+    vid = config.CAM_YOUTUBE_ID
+    if not vid:
+        return None
+    if vid not in _CREDIT:
+        url = f"https://www.youtube.com/watch?v={vid}"
+        credit = {"url": url, "title": None, "author": None, "author_url": None}
+        try:
+            import httpx
+            async with httpx.AsyncClient(timeout=5) as cl:
+                r = await cl.get("https://www.youtube.com/oembed", params={"url": url, "format": "json"})
+                if r.status_code == 200:
+                    j = r.json()
+                    credit.update(title=j.get("title"), author=j.get("author_name"), author_url=j.get("author_url"))
+                    _CREDIT[vid] = credit
+        except Exception:
+            pass
+        return _CREDIT.get(vid, credit)
+    return _CREDIT[vid]
+
+
 @app.get("/api/config")
 async def get_config():
     try:
@@ -84,7 +131,8 @@ async def get_config():
     except Exception:
         scale = None
     return {"key_set": config.key_set(), "mode": "key set" if config.key_set() else "keyless", "live_model": config.LIVE_MODEL,
-            "camera": {"youtube_id": config.CAM_YOUTUBE_ID, "start": config.CAM_START, "end": config.CAM_END},
+            "camera": {"youtube_id": config.CAM_YOUTUBE_ID, "start": config.CAM_START, "end": config.CAM_END,
+                       "credit": await clip_credit()},
             "sim_time_scale": scale, "coverage": S.coverage()}
 
 

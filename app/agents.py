@@ -33,7 +33,7 @@ Before the ambulance reaches the patient: crew may ask you to put a question to 
 At the scene (Scribe): the crew calls out readings while measuring (BP, pulse, SpO2, GCS, pupils, temperature, sugar, injuries, drugs given). For each one call log_reading. Do not talk while they are logging; at most say 'haan', 'ok' or the equivalent in their language.
 When the crew signals in any words that they are done logging, call finish_logging and read back the summary it returns, including the missing items, then ask them to confirm. If they correct something call correct_reading. When they confirm, call confirm_log.
 When the crew says they are moving, leaving for hospital, or similar, call start_transport and tell them the destination and ETA.
-On the way (Coach): you can see the patient camera. When asked a medical question, call lookup_protocol first and answer only from what it returns, mentioning the source briefly; if nothing relevant returns, say the protocols do not cover it. When a [System: coach check] arrives, look at the latest camera frames and the facts given. If something needs action, say it in one sentence and call show_coach_note with what you saw and the protocol id if advice is given. If nothing needs action, call show_coach_note with kind 'none' and say nothing.
+On the way (Coach): you can see the patient camera. When asked a medical question, call lookup_protocol first and answer only from what it returns, mentioning the source briefly; if nothing relevant returns, say the protocols do not cover it. When a [System: coach alert] arrives, say it to the crew in one short sentence and call show_coach_note as it asks. Otherwise stay quiet unless the crew speaks to you.
 When the crew signals in any words that they no longer need coaching, call end_coaching and go quiet.
 """
 
@@ -223,7 +223,8 @@ async def handle(role: str, name: str, args: Dict, session) -> Dict:
             except Exception:
                 res = []
             src = next((p for p in _all_protocols() if p["id"] == args["protocol_id"]), None)
-        c["coach"]["notes"].append({"t": now(), "kind": args.get("kind"), "text": args.get("text"), "saw": args.get("saw"),
+        concern = c["coach"].pop("pending_concern", None) if args.get("kind") == "alert" else None
+        c["coach"]["notes"].append({"t": now(), "kind": args.get("kind"), "text": args.get("text"), "saw": args.get("saw"), "concern": concern,
                                     "protocol_id": args.get("protocol_id"),
                                     "source": src["source"] if src else None, "url": src["url"] if src else None})
         HUB.changed()

@@ -2,6 +2,7 @@
 import asyncio
 import base64
 import json
+import time
 from typing import Dict, Optional
 
 from fastapi import WebSocket, WebSocketDisconnect
@@ -91,7 +92,9 @@ class DeviceSession:
             elif msg.get("text"):
                 m = json.loads(msg["text"])
                 if m.get("type") == "frame" and self.role == "crew" and HUB.case["coach"]["active"]:
-                    await self.live.send_realtime_input(video=types.Blob(data=base64.b64decode(m["data"]), mime_type="image/jpeg"))
+                    jpg = base64.b64decode(m["data"])
+                    S.LAST_FRAME.update(data=jpg, t=time.time())
+                    await self.live.send_realtime_input(video=types.Blob(data=jpg, mime_type="image/jpeg"))
                     HUB.case["coach"]["frames"] += 1
                     HUB.changed()
                 elif m.get("type") == "text":

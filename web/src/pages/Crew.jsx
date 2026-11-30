@@ -30,7 +30,9 @@ function Vitals({ vitals, scribe }) {
 }
 
 function Finder({ finder }) {
-  const rows = finder.ranking.map(h => ({ ...h, call: [...finder.calls].reverse().find(c => c.id === h.id) }))
+  const all = finder.ranking.map(h => ({ ...h, call: [...finder.calls].reverse().find(c => c.id === h.id) }))
+  const rows = finder.state === 'accepted' ? all.filter(h => h.call) : all
+  const hidden = all.length - rows.length
   return (
     <section className="panel">
       <header>Nearby hospitals <SimTag /></header>
@@ -41,7 +43,7 @@ function Finder({ finder }) {
             <span className={`hs ${st}`}>{({ sent: 'request sent', accepted: 'accepted', rejected: 'rejected', skipped: 'not listed', queued: '—' })[st]}</span>
             {h.call?.reason && st !== 'accepted' && <span className="hr">{h.call.reason}</span>}
             {st === 'accepted' && h.call?.bay && <span className="hr">{h.call.bay}</span>}</div>
-        })}</div>}
+        })}{hidden > 0 && <div className="muted small">{hidden} more nearby, not contacted</div>}</div>}
     </section>
   )
 }
@@ -51,6 +53,7 @@ function Coach({ coach }) {
   return (
     <section className="panel grow">
       <header>Coach {coach.active ? <span className="pill listening">on</span> : <span className="pill idle">off</span>}</header>
+      {coach.active && coach.last_look && <div className="look"><span>Sees</span> {coach.last_look.saw}</div>}
       {notes.length === 0 ? <div className="muted">{coach.active ? 'Watching the camera and listening' : 'Starts en route'}</div> :
         notes.map((n, i) => <div key={i} className={`note ${n.kind}`}><div>{n.text}</div>{n.source && <a href={n.url} target="_blank" rel="noreferrer" className="src">{n.protocol_id} · {n.source}</a>}{n.saw && <div className="saw">seen: {n.saw}</div>}</div>)}
     </section>
