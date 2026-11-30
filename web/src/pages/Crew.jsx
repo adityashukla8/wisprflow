@@ -97,6 +97,11 @@ function DocumentView({ doc }) {
   )
 }
 
+async function allowCamera() {
+  ensureTabCapture()
+  await fetch('/api/camera/on', { method: 'POST' })
+}
+
 function Scene({ c }) {
   const t = Object.entries(c.triage || {})
   const acc = c.finder.accepted
@@ -105,9 +110,10 @@ function Scene({ c }) {
       <MapView gps={c.gps} candidates={c.candidates || []} pin={c.pin} unit={c.unit}
         hospitals={(c.finder.ranking || []).map(h => ({ ...h, status: acc?.id === h.id ? 'destination' : '' }))} destination={acc} />
       <div className="triage-card">
-        <header>Patient · from the caller <span className="muted small">camera starts when you leave for hospital</span></header>
+        <header>Patient · from the caller <span className="muted small">{acc ? 'hospital locked · the assistant can watch the patient camera' : 'camera available once a hospital is locked'}</span></header>
         {t.length === 0 ? <div className="muted">Waiting for the caller's details</div> :
-          <dl>{t.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v.value}</dd></div>)}</dl>}
+          <dl>{t.map(([k, v]) => <div key={k}><dt>{k.replace('_', ' ')}</dt><dd>{v.value}</dd></div>)}</dl>}
+        {acc && <button className="cam-allow" onClick={allowCamera}>Allow assistant to watch the patient camera</button>}
       </div>
     </section>
   )
@@ -132,14 +138,13 @@ export default function Crew() {
           {u && <span className="eta">{fmtMin(u.eta_s)}</span>}
           <ResetButton />
           <ModeBadge cfg={cfg} />
-          {live ? <Orb state="live" level={v.level} speaking={v.speaking} /> :
-            <button className="mic-btn" onClick={async () => { v.start(); if (cfg?.camera?.youtube_id) ensureTabCapture() }} disabled={cfg && !cfg.key_set}>{cfg && !cfg.key_set ? 'key not set' : 'Start voice'}</button>}
+          {live && <Orb state="live" level={v.level} speaking={v.speaking} />}
         </div>
       </header>
       <AgentsPanel c={c} />
       <main className="crew-main">
         <div className="crew-left">
-          {['en_route', 'handover'].includes(c.phase) ? (
+          {c.coach.camera_on ? (
             <CameraPanel active={!!c.coach.camera_on} cfg={cfg} voice={v.link} frames={c.coach.frames}>
               {c.coach.notes.length > 0 && c.coach.active && <div className="cam-note"><b>{CAP_LABEL[c.coach.notes[c.coach.notes.length - 1].kind] || ''}</b> {c.coach.notes[c.coach.notes.length - 1].text}</div>}
             </CameraPanel>) : <Scene c={c} />}
@@ -155,7 +160,10 @@ export default function Crew() {
         <div className="feed">{feed.length === 0 ? <span className="muted">Caller line: details stream here</span> : feed.map(l => (
           <div key={l.id} className="feed-line"><b>{l.role === 'crew->caller' ? 'You asked' : 'Caller'}</b> {l.translations?.crew || l.text}</div>))}</div>
         <div className="you"><div className="you-line">{v.said ? <span><b>Assistant:</b> {v.said}</span> : v.heard ? <span><b>Heard:</b> {v.heard}</span> : null}</div>
-          <TalkControl v={v} compact /></div>
+          {live ? <TalkControl v={v} compact /> :
+            <button className="mic-btn" onClick={async () => { v.start(); if (cfg?.camera?.youtube_id) ensureTabCapture() }}
+              disabled={(cfg && !cfg.key_set) || v.state === 'connecting'}>
+              {cfg && !cfg.key_set ? 'Live voice: key not set' : v.state === 'connecting' ? 'Connecting…' : 'Start voice'}</button>}</div>
       </footer>
     </div>
   )

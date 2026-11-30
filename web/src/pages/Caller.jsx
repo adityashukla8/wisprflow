@@ -64,6 +64,7 @@ export default function Caller() {
             <div className="cap-user">{v.heard}</div>
             <TalkControl v={v} />
             {family && <div className="family-tag">Family updates · facts only</div>}
+            <Updates c={c} />
           </>
         )}
         {v.state === 'error' && <div className="err">{v.detail}</div>}
@@ -72,4 +73,20 @@ export default function Caller() {
       </div>
     </div>
   )
+}
+
+// What the caller/family can see of the case: the same record the crew works on.
+function Updates({ c }) {
+  const u = c.unit, acc = c.finder?.accepted, doc = c.document
+  const items = [
+    u && `Ambulance ${u.id} assigned`,
+    ['on_scene', 'en_route', 'handover'].includes(c.phase) && 'Ambulance crew is with the patient',
+    c.finder?.state === 'calling' && 'Finding a hospital that can treat now',
+    acc && `${acc.name} confirmed it can take the patient`,
+    doc && (doc.status === 'sent' ? `Patient details sent to ${doc.sent_to || 'the hospital'}` : 'Crew is preparing the patient details'),
+    c.phase === 'en_route' && 'On the way to hospital',
+    c.phase === 'handover' && 'Arrived at the hospital',
+  ].filter(Boolean)
+  if (!items.length) return null
+  return <ul className="updates">{items.slice(-4).map((t, i) => <li key={i}>{t}</li>)}</ul>
 }

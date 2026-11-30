@@ -143,13 +143,14 @@ class DeviceSession:
                             await self.live.send_realtime_input(activity_start=types.ActivityStart())
                         else:
                             await self.live.send_realtime_input(activity_end=types.ActivityEnd())
-                    elif m.get("type") == "frame" and self.role == "crew" and HUB.case["coach"]["active"] and HUB.case["coach"].get("camera_on"):
+                    elif m.get("type") == "frame" and self.role == "crew" and HUB.case["coach"].get("camera_on"):
                         jpg = base64.b64decode(m["data"])
                         S.LAST_FRAME.update(data=jpg, t=time.time())
                         await self.live.send_realtime_input(video=types.Blob(data=jpg, mime_type="image/jpeg"))
                         HUB.case["coach"]["frames"] += 1
                         HUB.changed()
                     elif m.get("type") == "text":
+                        S.on_user_text(self.role, m["text"])
                         await self.inject(m["text"])
             except Exception as e:
                 if self.live and time.time() - getattr(self, "_last_up_err", 0) > 5:
@@ -203,6 +204,8 @@ class DeviceSession:
             line = getattr(self, attr)
             if line and not line["final"]:
                 line["final"] = True
+                if line["role"] in ("caller", "crew"):
+                    S.on_user_text(line["role"], line["text"])
                 if line["role"] == "caller" and HUB.case["phase"] in ("call", "dispatched", "on_scene"):
                     HUB.handoff("call", "relay", "caller's words → crew language")
                     asyncio.ensure_future(S.translate_line(line, ["crew"]))

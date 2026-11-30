@@ -58,7 +58,7 @@ async def coach_loop():
         await asyncio.sleep(COACH_EVERY_S)
         c = HUB.case
         crew = SESSIONS.get("crew")
-        if not (c["coach"]["active"] and c["coach"].get("camera_on") and c["phase"] == "en_route"):
+        if not (c["coach"]["active"] and c["coach"].get("camera_on") and c["phase"] in ("on_scene", "en_route")):
             continue
         last = {}
         for v in c["vitals"]:
@@ -228,6 +228,19 @@ class DeskDecision(BaseModel):
     accept: bool
     bay: Optional[str] = None
     reason: Optional[str] = None
+
+
+@app.post("/api/camera/on")
+async def camera_on():
+    """Button fallback for the crew's voice consent to camera analysis."""
+    c = HUB.case
+    c["coach"]["camera_on"] = True
+    c["coach"]["active"] = True
+    c["coach"]["camera_started"] = now()
+    HUB.agent("vision", "watching", "camera shared by the crew")
+    HUB.handoff("assistant", "vision", "crew allowed camera analysis")
+    HUB.event("camera", "crew allowed the assistant to watch the patient camera (button)", role="crew")
+    return {"ok": True}
 
 
 @app.post("/api/desk/{hid}/respond")

@@ -177,14 +177,15 @@ async def start_transport() -> Dict:
     await src_post(f"/fleet/{u['id']}/trip", {"coords": r["coords"], "cum_secs": r["cum_secs"],
                                                "label": f"to {acc['name']}", "time_scale": config.TRANSPORT_TIME_SCALE})
     u.update({"leg": "to_hospital", "route": r["coords"], "eta_s": r["seconds"]})
+    if not c["coach"].get("camera_on"):
+        c["coach"]["camera_asked"] = True
     HUB.event("transport", f"leaving for {acc['name']}, ETA {round(r['seconds'] / 60)} min")
     HUB.agent("dispatch", "watching", f"to {acc['name']} · tracking ETA")
     HUB.handoff("assistant", "family", "patient on the way · caller line becomes family companion")
     HUB.set_phase("en_route")
     return {"ok": True, "destination": acc["name"], "eta_min": round(r["seconds"] / 60),
-            "next": "Tell the crew the destination and ETA in one sentence. Then, in their language, ask permission to watch "
-                    "the patient through the camera while they treat, so you can analyse and guide. If they agree in any words, "
-                    "call start_camera."}
+            "next": "Tell the crew the destination and ETA in one sentence."
+                    + ("" if HUB.case["coach"].get("camera_on") else " Then ask permission to watch the patient through the camera; if they agree, call start_camera.")}
 
 
 # ---------------- needs and hospital finder ----------------
@@ -284,8 +285,10 @@ async def run_finder():
         if res.get("accept"):
             HUB.agent("finder", "done", f"{h['name']} locked")
             HUB.handoff("finder", "assistant", f"{h['name']} accepted · destination locked")
+            HUB.case["coach"]["camera_asked"] = True
             await tell_crew(f"{h['name']} has confirmed it can take the patient; locking it as the destination. "
-                            f"Road time {h['eta_min']} minutes. The crew can say when they are leaving.")
+                            f"Road time {h['eta_min']} minutes. Then, if the camera is not shared yet, ask the crew for permission to watch the "
+                            "patient through the camera while they treat; if they agree, call start_camera.")
             f["accepted"] = dict(h, bay=res.get("bay"), reason=res.get("reason"))
             f["state"] = "accepted"
             f["pending"] = None
@@ -355,3 +358,54 @@ async def coach_look(facts: Dict) -> Dict:
               "Case facts: " + json.dumps(facts, ensure_ascii=False))
     return await llm_json([types.Part.from_bytes(data=f["data"], mime_type="image/jpeg"), prompt],
                           {"needs_action": False, "saw": None})
+
+
+# ---------------- code-backed extraction from what people say ----------------
+INTAKE_FIELDS = ["name", "age", "sex", "onset", "what_happened", "conscious", "breathing", "conditions", "medication", "allergies"]
+
+
+async def extract_intake(text: str):
+    """Pull patient facts from one caller utterance into the shared record, whether or not the voice agent called its tool."""
+    c = HUB.case
+    if c["phase"] not in ("call", "dispatched", "on_scene") or len(text.strip()) < 8:
+        return
+    out = await llm_json(
+        "A caller on a 108 emergency line said the utterance below about the patient. Extract only facts they stated, for these "
+        f"fields: {INTAKE_FIELDS}. Values: short plain English (for example age '62', sex 'male', onset '30 minutes ago', "
+        "medication 'BP tablets, Ecosprin daily (taken today)', allergies 'none'). Omit fields not stated. Return a JSON object. "
+        "Utterance: " + text, {})
+    if not isinstance(out, dict):
+        return
+    got = []
+    for k, v in out.items():
+        if k in INTAKE_FIELDS and isinstance(v, (str, int, float)) and str(v).strip():
+            if c["triage"].get(k, {}).get("value") != str(v):
+                c["triage"][k] = {"value": str(v), "said": text[:200], "t": now(), "by": "intake extractor"}
+                got.append(k)
+    if got:
+        HUB.event("triage", "intake: " + ", ".join(got), role="caller")
+        HUB.agent("relay", "idle", "intake: " + ", ".join(got))
+
+
+async def camera_consent(text: str):
+    """After the assistant asks to watch the camera, decide from the crew's reply (any wording) whether they agreed."""
+    c = HUB.case
+    if not c["coach"].get("camera_asked") or c["coach"].get("camera_on"):
+        return
+    out = await llm_json(
+        "An ambulance crew was just asked whether the AI assistant may watch the patient through the camera. "
+        'Did this reply agree? Return JSON {"agree": true|false|null} (null if the reply is about something else). Reply: ' + text,
+        {"agree": None})
+    if out.get("agree") is True and not c["coach"].get("camera_on"):
+        c["coach"].update(camera_on=True, active=True, camera_started=now())
+        HUB.agent("vision", "watching", "camera shared by the crew")
+        HUB.handoff("assistant", "vision", "crew allowed camera analysis")
+        HUB.event("camera", "crew allowed the assistant to watch the patient camera", role="crew")
+
+
+def on_user_text(role: str, text: str):
+    """Called for every finished utterance from a person (speech transcript, or typed text in tests)."""
+    if role == "caller":
+        TASKS.append(asyncio.ensure_future(extract_intake(text)))
+    elif role == "crew":
+        TASKS.append(asyncio.ensure_future(camera_consent(text)))

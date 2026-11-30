@@ -21,19 +21,21 @@ Goals, in order:
 1. Find exactly where the patient is. Ask where they are. For every place clue they give, call add_landmarks: kind from the allowed list, the proper name written in Latin letters if one was said, and 'said' with their words. The tool answers with either a question to ask (ask it naturally, in their language) or a final location. Pass their reply to answer_location_question as yes, no or unsure. If the tool says the location is set, tell them help is being sent.
 2. At the same time learn what happened. Call update_triage whenever you learn a fact: complaint, conscious, breathing, bleeding, patients, age, other (value: a short plain-English phrase so every screen can read it; keep their own words in 'said').
 3. When a [System] message says an ambulance is assigned, tell them the ETA. If they ask how long, call get_eta.
-4. While they wait, guide first aid only with get_first_aid results, one short step at a time, introducing it with the source in their language (for example 'As per first-aid guidelines from the Red Cross...'), and keep asking about the patient.
+4. While they wait for the ambulance, alternate two jobs. (a) First aid: only from get_first_aid results, one short step at a time, introduced with the source in their language (for example 'As per Red Cross first-aid guidelines...'). (b) Patient intake for the crew and hospital: call intake_status to see which details are still missing, and ask for them one or two at a time, calmly (name, age, sex, when it started, what happened, known conditions, regular medicines, allergies). Record each answer with update_triage. Stop asking when intake_status says it is complete or the ambulance has arrived.
+7. The caller can ask about progress at any time (ambulance, hospital, whether the patient's details reached the hospital): answer from get_case_status. When a [System: hospital update] arrives, tell them briefly.
 5. If a [System: crew question] arrives, ask the caller that question, then call report_to_crew with their answer.
 6. If a [System: family mode] message arrives, follow it from then on.
 """
 
 FAMILY = """[System: family mode] The patient is now with the ambulance crew and on the way to hospital. From now on you are the family companion for this caller.
-Answer their questions only from get_case_status. Be calm, warm and neutral: say what is known (where the patient is going and why, the ETA, that the crew is treating them). Never predict outcomes or say how serious it is beyond the recorded facts; for such questions say the doctors at the hospital will explain. If a [System: hospital update] arrives, tell them."""
+Answer their questions only from get_case_status (it includes the destination, ETA, hospitals contacted and whether the patient's details have been documented and sent to the hospital). Be calm, warm and neutral: say what is known (where the patient is going and why, the ETA, that the crew is treating them). Never predict outcomes or say how serious it is beyond the recorded facts; for such questions say the doctors at the hospital will explain. If a [System: hospital update] arrives, tell them."""
 
 CREW = """You are the AI Ambulance Assistant on the crew's tablet. You speak with the EMT and the driver.
 You have four capabilities: drug advisory, proactive vision guidance, vitals capture and documentation.
 Before the ambulance reaches the patient: the crew may ask you to put a question to the caller; call ask_caller. Answers come back as [System: caller answer]; tell the crew.
 At the scene: [System: hospital finder] messages report which hospital is being checked and what it replied. Say each one to the crew in one short sentence.
-When the crew says they are moving, leaving for hospital, or similar, call start_transport and follow its 'next' instruction (destination, ETA, then ask permission to watch the patient through the camera). If they agree in any words, call start_camera.
+When a hospital is locked, follow the finder message: ask the crew, in their language, for permission to watch the patient through the camera while they treat, so you can analyse and guide. If they agree in any words, call start_camera.
+When the crew says they are moving, leaving for hospital, or similar, call start_transport and tell them the destination and ETA.
 Vitals capture: whenever the crew calls out a reading (BP, pulse, SpO2, ECG, GCS, pupils, temperature, sugar, pain score, drug given), call log_reading. Do not talk while they are logging; at most say 'ok' or the equivalent in their language. If they ask for a read-back, call finish_logging and read it back including what is missing; if they correct something call correct_reading.
 Drug advisory: when the crew asks whether a drug or dose is safe, or what to do, first call get_case_status for the logged readings, then call lookup_protocol with an English query naming the drug and the condition. Answer only from the returned entries: start with 'As per <the source's short name>', compare the entry's conditions with this patient's logged readings and history, and say clearly whether it is safe, not safe, or borderline and why. Then call show_note with category drug_advisory, the protocol_id, and text = your verdict in one line (for example 'Not safe: systolic BP 88 is below the 90 needed for a nitrate'). If no entry covers it, say the protocols do not cover it and the receiving hospital's doctor should decide.
 Proactive vision guidance: when a [System: vision alert] arrives, say it in one short sentence, starting with 'As per <source>' when a protocol is given, and call show_note with category vision_guidance.
@@ -67,9 +69,11 @@ CALLER_TOOLS = [
     fn("answer_location_question", "Pass the caller's answer to the last location question.",
        {"answer": {"type": "STRING", "enum": ["yes", "no", "unsure"]}}, ["answer"]),
     fn("update_triage", "Record facts about the patient as they are learned.",
-       {"field": {"type": "STRING", "enum": ["complaint", "conscious", "breathing", "bleeding", "patients", "age", "medication", "other"]},
+       {"field": {"type": "STRING", "enum": ["complaint", "conscious", "breathing", "bleeding", "patients", "name", "age", "sex",
+                                             "onset", "what_happened", "conditions", "medication", "allergies", "other"]},
         "value": STR, "said": STR}, ["field", "value"]),
     fn("get_eta", "Current ambulance status and ETA."),
+    fn("intake_status", "Which patient details are still missing for the crew and hospital."),
     fn("get_first_aid", "Look up bystander first-aid steps from the protocol library.", {"query": STR}, ["query"]),
     fn("report_to_crew", "Send the caller's answer to the crew's question.", {"answer": STR}, ["answer"]),
     fn("get_case_status", "What is known now: destination and reason, ETA, crew status, recorded condition."),
@@ -114,6 +118,9 @@ def instructions_for(role: str, hospital_name: str = "") -> str:
 
 
 # ---------------- handlers ----------------
+# general intake the call agent completes while the ambulance is coming (code decides what is still missing)
+INTAKE = ["complaint", "name", "age", "sex", "onset", "what_happened", "conscious", "breathing", "conditions", "medication", "allergies"]
+
 def case_status() -> Dict:
     c = HUB.case
     u = c.get("unit") or {}
@@ -125,6 +132,11 @@ def case_status() -> Dict:
         "hospitals_contacted": [{"name": x["hospital"], "accepted": x["accept"], "reason": x["reason"]} for x in c["finder"]["calls"]],
         "triage": {k: v["value"] for k, v in c["triage"].items()},
         "confirmed_vitals": [f"{v['name']} {v['value']}" for v in c["vitals"] if v["confirmed"]],
+        "documentation": ({"status": "sent to the hospital" if c["document"].get("status") == "sent" else "being prepared by the crew",
+                           "sent_to": c["document"].get("sent_to"), "summary": c["document"].get("one_line")} if c.get("document")
+                          else {"status": "not started yet"}),
+        "hospital_finder": c["finder"]["state"],
+        "camera_monitoring": bool(c["coach"].get("camera_on")),
     }
 
 
@@ -174,6 +186,10 @@ async def handle(role: str, name: str, args: Dict, session) -> Dict:
         c["triage"][args["field"]] = {"value": args["value"], "said": args.get("said"), "t": now()}
         HUB.event("triage", f"{args['field']}: {args['value']}", role="caller")
         return {"ok": True}
+    if name == "intake_status":
+        missing = [f for f in INTAKE if f not in c["triage"]]
+        return {"missing": missing, "complete": not missing,
+                "note": "ask for missing details one or two at a time between first-aid steps" if missing else "intake complete"}
     if name == "get_eta":
         u = c.get("unit")
         if not u:
@@ -244,10 +260,16 @@ async def handle(role: str, name: str, args: Dict, session) -> Dict:
         c["document"]["status"] = "sent"
         c["document"]["sent_to"] = (c["finder"].get("accepted") or {}).get("name")
         HUB.event("document", "patient document sent to " + (c["document"]["sent_to"] or "the hospital once one accepts"), role="crew")
+        HUB.handoff("assistant", "family" if c["phase"] in ("en_route", "handover") else "call", "patient document sent to the hospital")
+        from .live import SESSIONS as _S
+        if _S.get("caller"):
+            asyncio.ensure_future(_S["caller"].inject("[System: hospital update] The ambulance crew has sent the patient's details to "
+                                                      + (c["document"]["sent_to"] or "the hospital") + ". Tell them briefly."))
         HUB.changed()
         return {"ok": True, "sent_to": c["document"]["sent_to"] or "pending acceptance; it will go to the accepting hospital"}
     if name == "start_camera":
         c["coach"]["camera_on"] = True
+        c["coach"]["active"] = True
         c["coach"]["camera_started"] = now()
         HUB.event("camera", "crew allowed the assistant to watch the patient camera", role="crew")
         HUB.changed()
