@@ -32,16 +32,15 @@ async def on_phase(old: str, new: str):
     elif new == "on_scene":
         asyncio.ensure_future(S.run_finder())
         if crew:
-            await crew.inject("[System] You have reached the patient. Scribe mode: log readings as the crew calls them out. The hospital finder has started.")
+            await crew.inject("[System] You have reached the patient. The hospital finder is checking hospitals now; you will get its updates.")
         if caller:
             await caller.inject("[System] The ambulance has reached the patient. Tell the caller the crew is with them.")
     elif old == "finder" and new == "accepted":
         acc = c["finder"]["accepted"]
-        if crew:
-            await crew.inject(f"[System] {acc['name']} accepted the patient ({acc.get('bay') or 'bay not named'}). Road ETA from scene {acc['eta_min']} min. Tell the crew in one sentence.")
+        if caller:
+            await caller.inject(f"[System: hospital update] {acc['name']} is ready to receive the patient. Tell them briefly and calmly.")
     elif new == "en_route":
         c["coach"]["active"] = True
-        c["coach"]["camera_started"] = now()
         HUB.changed()
         if caller:
             await caller.inject(FAMILY)
@@ -59,7 +58,7 @@ async def coach_loop():
         await asyncio.sleep(COACH_EVERY_S)
         c = HUB.case
         crew = SESSIONS.get("crew")
-        if not (c["coach"]["active"] and c["phase"] == "en_route"):
+        if not (c["coach"]["active"] and c["coach"].get("camera_on") and c["phase"] == "en_route"):
             continue
         last = {}
         for v in c["vitals"]:
@@ -84,10 +83,10 @@ async def coach_loop():
         c["coach"].setdefault("raised", []).append(concern)
         refs = await S.protocols(look.get("protocol_query") or concern, "crew") if (look.get("protocol_query") or concern) else []
         c["coach"]["pending_concern"] = concern
-        await crew.inject("[System: coach alert] The camera shows: " + look.get("saw", "") + ". Concern: " + concern
+        await crew.inject("[System: vision alert] The camera shows: " + look.get("saw", "") + ". Concern: " + concern
                           + ". Protocol entries: " + json.dumps([{"id": p["id"], "text": p["text"], "source": p["source"]} for p in refs[:2]], ensure_ascii=False)
-                          + ". Tell the crew in one short sentence in their language, using only the protocol text for any advice, "
-                            "then call show_coach_note with kind 'alert', the text, what you saw and the protocol id you used.")
+                          + ". Tell the crew in one short sentence in their language, starting with 'As per <source>' if you use a protocol, "
+                            "using only the protocol text for any advice, then call show_note with category vision_guidance, the text, what you saw and the protocol id.")
 
 
 @app.on_event("startup")

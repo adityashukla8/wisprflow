@@ -22,7 +22,7 @@ gcloud builds submit --tag "$IMAGE" --project "$PROJECT" .
 # Simulated external sources (fleet, hospitals, protocols)
 gcloud run deploy resqos-sources --image "$IMAGE" --region "$REGION" --project "$PROJECT" \
   --command uvicorn --args "simsources.main:app,--host,0.0.0.0,--port,8080" \
-  --set-env-vars "RESQOS_SIM_TIME_SCALE=${RESQOS_SIM_TIME_SCALE:-4}" \
+  --set-env-vars "RESQOS_SIM_TIME_SCALE=${RESQOS_SIM_TIME_SCALE:-4},RESQOS_SIM_DESK_RESPONSE_S=${RESQOS_SIM_DESK_RESPONSE_S:-5}" \
   --min-instances 0 --max-instances 1 --allow-unauthenticated --quiet
 SOURCES_URL=$(gcloud run services describe resqos-sources --region "$REGION" --project "$PROJECT" --format 'value(status.url)')
 
@@ -33,6 +33,7 @@ RESQOS_SOURCES_URL: "$SOURCES_URL"
 GOOGLE_CLOUD_PROJECT: "$PROJECT"
 RESQOS_LIVE_LOCATION: "${RESQOS_LIVE_LOCATION:-asia-south1}"
 RESQOS_TEXT_LOCATION: "${RESQOS_TEXT_LOCATION:-global}"
+RESQOS_TRANSPORT_TIME_SCALE: "${RESQOS_TRANSPORT_TIME_SCALE:-}"
 CAM_YOUTUBE_ID: "${CAM_YOUTUBE_ID:-}"
 CAM_START: "${CAM_START:-0}"
 CAM_END: "${CAM_END:-0}"

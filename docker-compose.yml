@@ -10,6 +10,7 @@ services:
       GOOGLE_APPLICATION_CREDENTIALS: ${GOOGLE_APPLICATION_CREDENTIALS_IN_CONTAINER:-}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       RESQOS_SOURCES_URL: http://sources:8081
+      RESQOS_TRANSPORT_TIME_SCALE: ${RESQOS_TRANSPORT_TIME_SCALE:-}
       CAM_YOUTUBE_ID: ${CAM_YOUTUBE_ID:-YMKpMXaLZdc}
       CAM_START: ${CAM_START:-5615}
       CAM_END: ${CAM_END:-5700}
@@ -21,3 +22,4 @@ services:
     command: ["uvicorn", "simsources.main:app", "--host", "0.0.0.0", "--port", "8081"]
     environment:
       RESQOS_SIM_TIME_SCALE: ${RESQOS_SIM_TIME_SCALE:-4}
+      RESQOS_SIM_DESK_RESPONSE_S: ${RESQOS_SIM_DESK_RESPONSE_S:-5}

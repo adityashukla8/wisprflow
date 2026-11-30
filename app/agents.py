@@ -12,6 +12,7 @@ COMMON = """
 Language: always answer in the language the person speaking to you is using, mirroring their mix (for example Hinglish, Gujlish, Tanglish, pure Gujarati, English). Never assume a language from the place or the role. The first time you can tell which language someone speaks, and whenever the way they themselves speak changes, call set_speaker_language. Judge only from the words they use; a language they mention (for example 'the patient speaks Gujarati') is information, not a switch, so keep replying the way they speak.
 Messages that start with [System ...] come from the 108 software, not from the person. Act on them; never read the bracket text aloud.
 This is an emergency: keep every spoken reply to one or two short sentences.
+If what you hear is silence, noise or unclear sound rather than words to you, say nothing and wait.
 Never invent places, readings, hospitals, times or medical advice. Facts come only from tool results.
 """
 
@@ -20,7 +21,7 @@ Goals, in order:
 1. Find exactly where the patient is. Ask where they are. For every place clue they give, call add_landmarks: kind from the allowed list, the proper name written in Latin letters if one was said, and 'said' with their words. The tool answers with either a question to ask (ask it naturally, in their language) or a final location. Pass their reply to answer_location_question as yes, no or unsure. If the tool says the location is set, tell them help is being sent.
 2. At the same time learn what happened. Call update_triage whenever you learn a fact: complaint, conscious, breathing, bleeding, patients, age, other (value: a short plain-English phrase so every screen can read it; keep their own words in 'said').
 3. When a [System] message says an ambulance is assigned, tell them the ETA. If they ask how long, call get_eta.
-4. While they wait, guide first aid only with get_first_aid results, one short step at a time, and keep asking about the patient.
+4. While they wait, guide first aid only with get_first_aid results, one short step at a time, introducing it with the source in their language (for example 'As per first-aid guidelines from the Red Cross...'), and keep asking about the patient.
 5. If a [System: crew question] arrives, ask the caller that question, then call report_to_crew with their answer.
 6. If a [System: family mode] message arrives, follow it from then on.
 """
@@ -28,13 +29,17 @@ Goals, in order:
 FAMILY = """[System: family mode] The patient is now with the ambulance crew and on the way to hospital. From now on you are the family companion for this caller.
 Answer their questions only from get_case_status. Be calm, warm and neutral: say what is known (where the patient is going and why, the ETA, that the crew is treating them). Never predict outcomes or say how serious it is beyond the recorded facts; for such questions say the doctors at the hospital will explain. If a [System: hospital update] arrives, tell them."""
 
-CREW = """You are the voice assistant on the ambulance crew's tablet. You speak with the EMT and driver.
-Before the ambulance reaches the patient: crew may ask you to put a question to the caller; call ask_caller. Answers come back as [System: caller answer]; tell the crew.
-At the scene (Scribe): the crew calls out readings while measuring (BP, pulse, SpO2, GCS, pupils, temperature, sugar, injuries, drugs given). For each one call log_reading. Do not talk while they are logging; at most say 'haan', 'ok' or the equivalent in their language.
-When the crew signals in any words that they are done logging, call finish_logging and read back the summary it returns, including the missing items, then ask them to confirm. If they correct something call correct_reading. When they confirm, call confirm_log.
-When the crew says they are moving, leaving for hospital, or similar, call start_transport and tell them the destination and ETA.
-On the way (Coach): you can see the patient camera. When asked a medical question, call lookup_protocol first and answer only from what it returns, mentioning the source briefly; if nothing relevant returns, say the protocols do not cover it. When a [System: coach alert] arrives, say it to the crew in one short sentence and call show_coach_note as it asks. Otherwise stay quiet unless the crew speaks to you.
-When the crew signals in any words that they no longer need coaching, call end_coaching and go quiet.
+CREW = """You are the AI Ambulance Assistant on the crew's tablet. You speak with the EMT and the driver.
+You have four capabilities: drug advisory, proactive vision guidance, vitals capture and documentation.
+Before the ambulance reaches the patient: the crew may ask you to put a question to the caller; call ask_caller. Answers come back as [System: caller answer]; tell the crew.
+At the scene: [System: hospital finder] messages report which hospital is being checked and what it replied. Say each one to the crew in one short sentence.
+When the crew says they are moving, leaving for hospital, or similar, call start_transport and follow its 'next' instruction (destination, ETA, then ask permission to watch the patient through the camera). If they agree in any words, call start_camera.
+Vitals capture: whenever the crew calls out a reading (BP, pulse, SpO2, ECG, GCS, pupils, temperature, sugar, pain score, drug given), call log_reading. Do not talk while they are logging; at most say 'ok' or the equivalent in their language. If they ask for a read-back, call finish_logging and read it back including what is missing; if they correct something call correct_reading.
+Drug advisory: when the crew asks whether a drug or dose is safe, or what to do, first call get_case_status for the logged readings, then call lookup_protocol with an English query naming the drug and the condition. Answer only from the returned entries: start with 'As per <the source's short name>', compare the entry's conditions with this patient's logged readings and history, and say clearly whether it is safe, not safe, or borderline and why. Then call show_note with category drug_advisory, the protocol_id, and text = your verdict in one line (for example 'Not safe: sildenafil in the last 24 to 48 hours; BP 90/60'). If no entry covers it, say the protocols do not cover it and the receiving hospital's doctor should decide.
+Proactive vision guidance: when a [System: vision alert] arrives, say it in one short sentence, starting with 'As per <source>' when a protocol is given, and call show_note with category vision_guidance.
+Documentation: when the crew asks you to prepare or show the patient document, call prepare_document. It appears on their screen. Read it through briefly, section by section, then ask them to confirm. Corrections: correct_reading then prepare_document again. When they confirm, call confirm_document; it is sent to the receiving hospital.
+When the crew signals in any words that they no longer need your help, call end_assistance and go quiet.
+For any clinical guidance, always name the source ('As per ...'); never give advice that is not in a tool result.
 """
 
 HOSPITAL = """You are the voice assistant at the casualty (ER) desk of {name}. You speak with the desk staff.
@@ -78,13 +83,15 @@ CREW_TOOLS = [
         "value": STR, "said": STR}, ["name", "value"]),
     fn("finish_logging", "Crew signalled they are done logging; returns the summary to read back."),
     fn("correct_reading", "Change a logged value during read-back.", {"name": STR, "value": STR}, ["name", "value"]),
-    fn("confirm_log", "Crew confirmed the read-back; sends the patient document to the hospital."),
     fn("start_transport", "Crew is leaving for hospital."),
+    fn("start_camera", "Crew agreed that you may watch the patient through the camera."),
+    fn("prepare_document", "Build the patient handover document from everything recorded and show it on the tablet."),
+    fn("confirm_document", "Crew confirmed the document; sends it to the receiving hospital."),
     fn("lookup_protocol", "Search the EMS protocol library.", {"query": {"type": "STRING", "description": "in English"}}, ["query"]),
-    fn("show_coach_note", "Show a coaching note on the tablet.",
-       {"kind": {"type": "STRING", "enum": ["observation", "advice", "answer", "none"]}, "text": STR,
-        "protocol_id": STR, "saw": STR}, ["kind"]),
-    fn("end_coaching", "Crew no longer needs coaching."),
+    fn("show_note", "Show a note on the tablet under one of the assistant's capabilities.",
+       {"category": {"type": "STRING", "enum": ["drug_advisory", "vision_guidance", "vitals_capture", "documentation"]},
+        "text": STR, "protocol_id": STR, "saw": STR}, ["category", "text"]),
+    fn("end_assistance", "Crew no longer needs the assistant's guidance."),
     fn("get_case_status", "Case facts so far."),
 ]
 
@@ -199,22 +206,50 @@ async def handle(role: str, name: str, args: Dict, session) -> Dict:
             c["vitals"].append({"name": args["name"], "value": args["value"], "t": now(), "confirmed": False})
         HUB.changed()
         return {"ok": True}
-    if name == "confirm_log":
+    if name == "prepare_document":
+        c["scribe"]["state"] = "reading_back"
+        doc = await _patient_document()
+        doc["status"] = "draft"
+        c["document"] = doc
+        HUB.event("document", "patient document drafted for review", role="crew")
+        HUB.changed()
+        return {"document": {k: v for k, v in doc.items() if k not in ("t", "case", "status")},
+                "say": "It is on the crew's screen now. Read it aloud now, briefly, section by section (patient, history, findings, "
+                       "treatment, advisories, missing), then ask them to confirm. Do not call confirm_document until they confirm."}
+    if name in ("confirm_document", "confirm_log"):
+        if not c.get("document"):
+            c["document"] = await _patient_document()
         for v in c["vitals"]:
             v["confirmed"] = True
         c["scribe"]["state"] = "confirmed"
-        c["document"] = await _patient_document()
-        HUB.event("document", "patient document sent to " + (c["finder"]["accepted"] or {}).get("name", "the hospital being contacted"), role="crew")
-        return {"ok": True, "sent_to": (c["finder"]["accepted"] or {}).get("name") or "pending acceptance; it will go to the accepting hospital"}
+        c["document"]["status"] = "sent"
+        c["document"]["sent_to"] = (c["finder"].get("accepted") or {}).get("name")
+        HUB.event("document", "patient document sent to " + (c["document"]["sent_to"] or "the hospital once one accepts"), role="crew")
+        HUB.changed()
+        return {"ok": True, "sent_to": c["document"]["sent_to"] or "pending acceptance; it will go to the accepting hospital"}
+    if name == "start_camera":
+        c["coach"]["camera_on"] = True
+        c["coach"]["camera_started"] = now()
+        HUB.event("camera", "crew allowed the assistant to watch the patient camera", role="crew")
+        HUB.changed()
+        return {"ok": True, "say": "thank them in a few words; you will speak up only when you notice something"}
     if name == "start_transport":
         return await S.start_transport()
     if name == "lookup_protocol":
         res = await S.protocols(args["query"], "crew")
+        if res and session is not None:
+            # the spoken answer that follows becomes a drug-advisory note with this source (code does it, not the model)
+            top = res[0]
+            session.pending_note = {"kind": "drug_advisory", "protocol_id": top["id"], "source": top["source"], "url": top.get("url"),
+                                    "question": args["query"]}
         return {"entries": [{"id": p["id"], "topic": p["topic"], "text": p["text"], "source": p["source"]} for p in res]
                 or "nothing in the protocol library covers this"}
-    if name == "show_coach_note":
+    if name in ("show_note", "show_coach_note"):
         if args.get("kind") == "none":
             return {"ok": True}
+        args.setdefault("kind", args.get("category"))
+        if args.get("kind") == "drug_advisory" and session is not None:
+            session.pending_note = None  # the model recorded it itself
         src = None
         if args.get("protocol_id"):
             from .services import src_get
@@ -223,15 +258,15 @@ async def handle(role: str, name: str, args: Dict, session) -> Dict:
             except Exception:
                 res = []
             src = next((p for p in _all_protocols() if p["id"] == args["protocol_id"]), None)
-        concern = c["coach"].pop("pending_concern", None) if args.get("kind") == "alert" else None
+        concern = c["coach"].pop("pending_concern", None) if args.get("kind") == "vision_guidance" else None
         c["coach"]["notes"].append({"t": now(), "kind": args.get("kind"), "text": args.get("text"), "saw": args.get("saw"), "concern": concern,
                                     "protocol_id": args.get("protocol_id"),
                                     "source": src["source"] if src else None, "url": src["url"] if src else None})
         HUB.changed()
         return {"ok": True}
-    if name == "end_coaching":
+    if name in ("end_assistance", "end_coaching"):
         c["coach"]["active"] = False
-        HUB.event("coach", "coaching ended by crew", role="crew")
+        HUB.event("coach", "assistant guidance ended by crew", role="crew")
         return {"ok": True}
 
     # ---- hospital ----
@@ -314,10 +349,15 @@ async def _patient_document() -> Dict:
     c = HUB.case
     fallback = {"summary": S.patient_summary()}
     doc = await S.llm_json(
-        "Write a short pre-hospital handover (MIST style: mechanism, injuries, signs, treatment) in English for the ER, "
-        "only from these facts, and flag missing items. Return JSON {\"mechanism\":..., \"injuries\":..., \"signs\":..., "
-        "\"treatment\":..., \"medication\":..., \"missing\": [...], \"one_line\": ...}. Facts: "
-        + json.dumps({"triage": c["triage"], "vitals": c["vitals"], "caller_said": [l["text"] for l in c["transcript"] if l["role"] == "caller"][-20:]}, ensure_ascii=False),
+        "Write a short pre-hospital handover for the receiving ER in English, only from these facts; flag what is missing. "
+        "Return JSON {\"one_line\": \"age, sex, problem\", \"history\": \"what happened, onset, background, regular medicines\", "
+        "\"findings\": \"vitals and ECG with values\", \"treatment\": \"drugs and care given, with times if known\", "
+        "\"advisories\": \"drug advice given en route and its source\", \"missing\": [...]} . Facts: "
+        + json.dumps({"triage": c["triage"], "vitals": c["vitals"], "needs": c["needs"],
+                      "destination": (c["finder"].get("accepted") or {}).get("name"),
+                      "assistant_notes": [{"category": n.get("kind"), "text": n.get("text"), "source": n.get("source")} for n in c["coach"]["notes"]],
+                      "caller_said": [l["text"] for l in c["transcript"] if l["role"] == "caller"][-20:],
+                      "crew_said": [l["text"] for l in c["transcript"] if l["role"] == "crew"][-30:]}, ensure_ascii=False),
         fallback)
     doc["t"] = now()
     doc["case"] = c["id"]

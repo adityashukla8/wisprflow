@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { ensureTabCapture, tabCapture } from '../lib/capture.js'
 
 // Patient camera. Starts only when the case enters en-route (active=true).
 // Source: the configured recorded clip, or the device camera if no clip is configured.
@@ -8,14 +9,21 @@ export default function CameraPanel({ active, cfg, voice, frames, children }) {
   const [sharing, setSharing] = useState(false)
   const capture = useRef(null)
   const clip = cfg?.camera?.youtube_id
+  // reuse the tab capture granted when voice started
+  useEffect(() => { if (active && clip && tabCapture()) { capture.current = tabCapture(); setSharing(true) } }, [active, clip])
 
   useEffect(() => {
     if (!active) return
     if (clip) {
       const make = () => {
         player.current = new window.YT.Player(playerEl.current, {
-          videoId: clip, playerVars: { autoplay: 1, mute: 1, controls: 0, start: cfg.camera.start || 0, end: cfg.camera.end || undefined, modestbranding: 1, rel: 0, playsinline: 1 },
-          events: { onReady: e => e.target.playVideo() },
+          videoId: clip, playerVars: { autoplay: 1, mute: 1, controls: 0, start: cfg.camera.start || 0, end: cfg.camera.end || undefined, modestbranding: 1, rel: 0, playsinline: 1, cc_load_policy: 0, iv_load_policy: 3, disablekb: 1, fs: 0 },
+          events: {
+            onReady: e => { ['captions', 'cc'].forEach(m => { try { e.target.unloadModule(m) } catch {} }); e.target.playVideo() },
+            onApiChange: e => { ['captions', 'cc'].forEach(m => { try { e.target.unloadModule(m) } catch {} }) },
+            // loop the configured segment so the end screen never shows
+            onStateChange: e => { if (e.data === 0) { e.target.seekTo(cfg.camera.start || 0, true); e.target.playVideo() } },
+          },
         })
       }
       if (window.YT?.Player) make()
@@ -50,20 +58,19 @@ export default function CameraPanel({ active, cfg, voice, frames, children }) {
 
   const share = async () => {
     try {
-      const st = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 2 }, preferCurrentTab: true, selfBrowserSurface: 'include' })
-      const v = document.createElement('video'); v.srcObject = st; v.muted = true; await v.play()
-      capture.current = v; setSharing(true)
+      const v = await ensureTabCapture()
+      if (v) { capture.current = v; setSharing(true) }
     } catch {}
   }
 
   return (
     <div className="cam" ref={box}>
-      {!active && <div className="cam-idle"><div className="cam-idle-icon">◉</div>Patient camera starts when the ambulance leaves for hospital</div>}
+      {!active && <div className="cam-idle"><div className="cam-idle-icon">◉</div>Patient camera starts when the crew allows the assistant to watch</div>}
       {active && clip && <div className="cam-yt"><div ref={playerEl} /></div>}
       {active && !clip && <video ref={vid} className="cam-video" muted playsInline />}
       {active && clip && <Credit c={cfg.camera.credit} id={clip} />}
-      {active && <div className={'cam-label' + (clip ? ' below-credit' : '')}>{clip ? 'recorded footage' : 'device camera'} · {frames || 0} frames to Coach</div>}
-      {active && clip && !sharing && <button className="cam-share below-credit" onClick={share}>Let Coach see the camera</button>}
+      {active && <div className={'cam-label' + (clip ? ' below-credit' : '')}>{clip ? 'recorded footage' : 'device camera'} · {sharing ? `assistant analysing · ${frames || 0} frames` : 'not shared with the assistant'}</div>}
+      {active && clip && !sharing && <button className="cam-share below-credit" onClick={share}>Share camera with the assistant</button>}
       {children}
     </div>
   )

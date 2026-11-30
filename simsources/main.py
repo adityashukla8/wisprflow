@@ -12,6 +12,7 @@ from pydantic import BaseModel
 DATA = Path(os.environ.get("RESQOS_DATA", Path(__file__).resolve().parent.parent / "data")) / "sim"
 TEXT_MODEL = os.environ.get("RESQOS_TEXT_MODEL", "gemini-3.8-flash")
 TIME_SCALE = float(os.environ.get("RESQOS_SIM_TIME_SCALE", "4"))
+DESK_RESPONSE_S = float(os.environ.get("RESQOS_SIM_DESK_RESPONSE_S", "5"))
 
 app = FastAPI(title="ResQOS simulated sources")
 HOSPITALS = {h["id"]: h for h in json.load(open(DATA / "hospitals.json"))["hospitals"]}
@@ -30,7 +31,7 @@ def _position(u: Dict) -> Dict:
     trip = TRIPS.get(u["id"])
     if not trip:
         return {"lat": u["lat"], "lon": u["lon"], "remaining_s": 0, "arrived": False}
-    elapsed = (time.time() - trip["t0"]) * TIME_SCALE
+    elapsed = (time.time() - trip["t0"]) * (trip.get("time_scale") or TIME_SCALE)
     secs, coords = trip["cum_secs"], trip["coords"]
     if elapsed >= secs[-1]:
         lat, lon = coords[-1]
@@ -54,6 +55,7 @@ class Trip(BaseModel):
     cum_secs: List[float]
     label: str
     status: str = "busy"
+    time_scale: Optional[float] = None
 
 
 @app.post("/fleet/{uid}/trip")
@@ -63,7 +65,8 @@ def start_trip(uid: str, trip: Trip):
     u = FLEET[uid]
     pos = _position(u)
     u["lat"], u["lon"] = pos["lat"], pos["lon"]
-    TRIPS[uid] = {"coords": trip.coords, "cum_secs": trip.cum_secs, "t0": time.time(), "label": trip.label}
+    TRIPS[uid] = {"coords": trip.coords, "cum_secs": trip.cum_secs, "t0": time.time(), "label": trip.label,
+                  "time_scale": trip.time_scale}
     u["status"] = trip.status
     return {"ok": True}
 
@@ -92,11 +95,13 @@ def _desk_rule(h: Dict, needs: List[str]) -> Dict:
 
 
 @app.post("/hospitals/{hid}/desk")
-def desk(hid: str, call: DeskCall):
+async def desk(hid: str, call: DeskCall):
     """A simulated hospital answering a transfer request from its own live state."""
     h = HOSPITALS.get(hid)
     if not h:
         raise HTTPException(404, "no such hospital")
+    import asyncio
+    await asyncio.sleep(float(h.get("desk_response_s", DESK_RESPONSE_S)))  # a real desk takes a moment to check
     decision = _desk_rule(h, call.needs)
     if decision["accept"]:
         decision["bay"] = "ER bay %d" % (h["live"].get("er_beds_free", 1))

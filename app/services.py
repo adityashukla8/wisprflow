@@ -167,11 +167,14 @@ async def start_transport() -> Dict:
     u = c["unit"]
     r = await asyncio.to_thread(ROADS.route, (u["lat"], u["lon"]), (acc["lat"], acc["lon"]))
     await src_post(f"/fleet/{u['id']}/trip", {"coords": r["coords"], "cum_secs": r["cum_secs"],
-                                               "label": f"to {acc['name']}"})
+                                               "label": f"to {acc['name']}", "time_scale": config.TRANSPORT_TIME_SCALE})
     u.update({"leg": "to_hospital", "route": r["coords"], "eta_s": r["seconds"]})
     HUB.event("transport", f"leaving for {acc['name']}, ETA {round(r['seconds'] / 60)} min")
     HUB.set_phase("en_route")
-    return {"ok": True, "destination": acc["name"], "eta_min": round(r["seconds"] / 60)}
+    return {"ok": True, "destination": acc["name"], "eta_min": round(r["seconds"] / 60),
+            "next": "Tell the crew the destination and ETA in one sentence. Then, in their language, ask permission to watch "
+                    "the patient through the camera while they treat, so you can analyse and guide. If they agree in any words, "
+                    "call start_camera."}
 
 
 # ---------------- needs and hospital finder ----------------
@@ -197,6 +200,17 @@ DESK_REPLIES: Dict[str, asyncio.Future] = {}
 DESK_WAIT_S = 90
 
 
+async def tell_crew(text: str):
+    from .live import SESSIONS
+    crew = SESSIONS.get("crew")
+    if crew:
+        await crew.inject("[System: hospital finder] " + text + " Tell the crew all of it in one or two short sentences, including any reason given.")
+
+
+def _why(reason: Optional[str]) -> str:
+    return (reason or "no reason given").replace("_", " ")
+
+
 async def run_finder():
     c = HUB.case
     f = c["finder"]
@@ -220,7 +234,11 @@ async def run_finder():
     f["state"] = "calling"
     HUB.event("finder", "ranked " + ", ".join(f"{h['name']} ({h['eta_min']} min)" for h in ranked[:4]))
     summary = patient_summary()
-    for h in ranked:
+    first = next((h for h in ranked if not h["missing_listed"]), None)
+    if first:
+        await tell_crew(f"The patient needs {', '.join(needs).replace('_', ' ') or 'emergency care'}. "
+                        f"Checking availability at {first['name']}, {first['eta_min']} minutes away.")
+    for i, h in enumerate(ranked):
         if h["missing_listed"]:
             f["calls"].append({"hospital": h["name"], "id": h["id"], "t": now(), "status": "skipped", "accept": False,
                                "reason": "not listed for " + ", ".join(h["missing_listed"])})
@@ -243,7 +261,13 @@ async def run_finder():
                      "reason": res.get("reason"), "bay": res.get("bay"), "t_done": now()})
         HUB.event("finder", f"{h['name']}: {'ACCEPTED' if res.get('accept') else 'refused'} - {res.get('reason')}",
                   accept=bool(res.get("accept")))
+        if not res.get("accept"):
+            nxt = next((x for x in ranked[i + 1:] if not x["missing_listed"]), None)
+            await tell_crew(f"{h['name']} replied: {_why(res.get('reason'))}. "
+                            + (f"Now checking {nxt['name']}, {nxt['eta_min']} minutes away." if nxt else "No other listed hospital left."))
         if res.get("accept"):
+            await tell_crew(f"{h['name']} has confirmed it can take the patient; locking it as the destination. "
+                            f"Road time {h['eta_min']} minutes. The crew can say when they are leaving.")
             f["accepted"] = dict(h, bay=res.get("bay"), reason=res.get("reason"))
             f["state"] = "accepted"
             f["pending"] = None

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import MapView from '../components/MapView.jsx'
 import Orb from '../components/Orb.jsx'
-import { ModeBadge, SimTag } from '../components/Bits.jsx'
+import { ModeBadge, SimTag, TalkControl } from '../components/Bits.jsx'
 import { useCase, useConfig, fmtMin } from '../lib/useCase.js'
 import { useVoice } from '../lib/useVoice.js'
 
@@ -60,6 +60,7 @@ export default function Caller() {
             <Orb state={v.state} level={v.level} speaking={v.speaking} />
             <div className="cap-agent">{v.said || (v.state === 'connecting' ? 'Connecting…' : 'Listening…')}</div>
             <div className="cap-user">{v.heard}</div>
+            <TalkControl v={v} />
             {family && <div className="family-tag">Family updates · facts only</div>}
           </>
         )}

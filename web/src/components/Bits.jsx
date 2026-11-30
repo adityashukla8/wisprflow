@@ -10,3 +10,17 @@ export function Timeline({ phase }) {
   const idx = PHASES.findIndex(p => p[0] === phase)
   return <div className="timeline">{PHASES.map(([k, l], i) => <span key={k} className={i < idx ? 'done' : i === idx ? 'now' : ''}>{l}</span>)}</div>
 }
+
+// Hold to talk (touch or mouse); the space bar does the same on desktop. Includes the mode switch.
+export function TalkControl({ v, compact }) {
+  if (v.state !== 'live') return null
+  const on = e => { e.preventDefault(); v.talk(true) }
+  const off = e => { e.preventDefault(); v.talk(false) }
+  return (
+    <div className={'talk' + (compact ? ' compact' : '')}>
+      {v.ptt && <button className={'ptt' + (v.talking ? ' on' : '')} onPointerDown={on} onPointerUp={off} onPointerLeave={e => v.talking && off(e)}
+        onContextMenu={e => e.preventDefault()}>{v.talking ? 'Listening… release to send' : compact ? 'Hold to talk' : 'Hold to talk · or hold Space'}</button>}
+      <button className="mode" onClick={() => v.setPtt(!v.ptt)}>{v.ptt ? 'Switch to hands-free' : 'Switch to push-to-talk'}</button>
+    </div>
+  )
+}

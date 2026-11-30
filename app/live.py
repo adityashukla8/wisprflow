@@ -16,7 +16,8 @@ SESSIONS: Dict[str, "DeviceSession"] = {}
 
 
 class DeviceSession:
-    def __init__(self, ws: WebSocket, role: str, hospital_id: Optional[str], hospital_name: str):
+    def __init__(self, ws: WebSocket, role: str, hospital_id: Optional[str], hospital_name: str, ptt: bool = False):
+        self.ptt = ptt  # push-to-talk: the device marks speech start/end instead of automatic voice detection
         self.ws = ws
         self.role = role
         self.hospital_id = hospital_id
@@ -25,6 +26,8 @@ class DeviceSession:
         self._send_lock = asyncio.Lock()
         self.user_line = None
         self.agent_line = None
+        self.pending_note = None
+        self.resume_handle = None  # lets the server reconnect to Live without losing the conversation
 
     async def inject(self, text: str):
         """Send a [System ...] message into the conversation so the agent acts on it."""
@@ -52,22 +55,44 @@ class DeviceSession:
             input_audio_transcription=types.AudioTranscriptionConfig(),
             output_audio_transcription=types.AudioTranscriptionConfig(),
             context_window_compression=types.ContextWindowCompressionConfig(sliding_window=types.SlidingWindow()),
+            session_resumption=types.SessionResumptionConfig(handle=self.resume_handle),
+            realtime_input_config=types.RealtimeInputConfig(
+                automatic_activity_detection=types.AutomaticActivityDetection(disabled=True)) if self.ptt else None,
         )
 
     async def run(self):
+        """Keep one Live session per device. Live connections have a limited lifetime, so when one ends
+        the server reconnects with the resumption handle; the browser link stays open throughout."""
         client = S.genai_client("live")
-        async with client.aio.live.connect(model=config.LIVE_MODEL, config=self.live_config()) as live:
-            self.live = live
-            await self.to_browser({"type": "status", "state": "live", "model": config.LIVE_MODEL})
-            await self.on_connect()
-            up = asyncio.ensure_future(self.uplink())
-            down = asyncio.ensure_future(self.downlink())
-            done, pending = await asyncio.wait([up, down], return_when=asyncio.FIRST_COMPLETED)
-            for p in pending:
-                p.cancel()
-            for d in done:
-                if d.exception() and not isinstance(d.exception(), WebSocketDisconnect):
-                    raise d.exception()
+        up = asyncio.ensure_future(self.uplink())
+        first, retries = True, 0
+        try:
+            while True:
+                async with client.aio.live.connect(model=config.LIVE_MODEL, config=self.live_config()) as live:
+                    self.live = live
+                    if first:
+                        await self.to_browser({"type": "status", "state": "live", "model": config.LIVE_MODEL})
+                        await self.on_connect()
+                        first = False
+                    else:
+                        HUB.event("voice", "live session resumed", role=self.role)
+                    down = asyncio.ensure_future(self.downlink())
+                    done, _ = await asyncio.wait([up, down], return_when=asyncio.FIRST_COMPLETED)
+                    if up in done:
+                        down.cancel()
+                        if up.exception() and not isinstance(up.exception(), WebSocketDisconnect):
+                            raise up.exception()
+                        return
+                    err = down.exception()
+                    self.live = None
+                    if err and not self.resume_handle:
+                        raise err
+                retries += 1
+                if retries > 30:
+                    raise RuntimeError("live session kept closing")
+                await asyncio.sleep(0.3)
+        finally:
+            up.cancel()
 
     async def on_connect(self):
         c = HUB.case
@@ -87,23 +112,41 @@ class DeviceSession:
             msg = await self.ws.receive()
             if msg.get("type") == "websocket.disconnect":
                 raise WebSocketDisconnect()
-            if msg.get("bytes"):
-                await self.live.send_realtime_input(audio=types.Blob(data=msg["bytes"], mime_type="audio/pcm;rate=16000"))
-            elif msg.get("text"):
-                m = json.loads(msg["text"])
-                if m.get("type") == "frame" and self.role == "crew" and HUB.case["coach"]["active"]:
-                    jpg = base64.b64decode(m["data"])
-                    S.LAST_FRAME.update(data=jpg, t=time.time())
-                    await self.live.send_realtime_input(video=types.Blob(data=jpg, mime_type="image/jpeg"))
-                    HUB.case["coach"]["frames"] += 1
-                    HUB.changed()
-                elif m.get("type") == "text":
-                    await self.inject(m["text"])
+            if not self.live:
+                continue  # reconnecting; drop this chunk
+            try:
+                if msg.get("bytes"):
+                    await self.live.send_realtime_input(audio=types.Blob(data=msg["bytes"], mime_type="audio/pcm;rate=16000"))
+                elif msg.get("text"):
+                    m = json.loads(msg["text"])
+                    if m.get("type") == "ptt" and self.ptt:
+                        if m.get("on"):
+                            await self.live.send_realtime_input(activity_start=types.ActivityStart())
+                        else:
+                            await self.live.send_realtime_input(activity_end=types.ActivityEnd())
+                    elif m.get("type") == "frame" and self.role == "crew" and HUB.case["coach"]["active"] and HUB.case["coach"].get("camera_on"):
+                        jpg = base64.b64decode(m["data"])
+                        S.LAST_FRAME.update(data=jpg, t=time.time())
+                        await self.live.send_realtime_input(video=types.Blob(data=jpg, mime_type="image/jpeg"))
+                        HUB.case["coach"]["frames"] += 1
+                        HUB.changed()
+                    elif m.get("type") == "text":
+                        await self.inject(m["text"])
+            except Exception as e:
+                if self.live and time.time() - getattr(self, "_last_up_err", 0) > 5:
+                    self._last_up_err = time.time()
+                    HUB.event("error", f"uplink: {str(e)[:120]}", role=self.role)
 
     async def downlink(self):
         from google.genai import types
         while True:
+            got = False
             async for msg in self.live.receive():
+                got = True
+                if msg.session_resumption_update and msg.session_resumption_update.resumable and msg.session_resumption_update.new_handle:
+                    self.resume_handle = msg.session_resumption_update.new_handle
+                if msg.go_away:
+                    HUB.event("voice", f"live session renewing (time left {msg.go_away.time_left})", role=self.role)
                 if msg.tool_call:
                     responses = []
                     for f in msg.tool_call.function_calls:
@@ -131,6 +174,8 @@ class DeviceSession:
                             await self.to_browser(audio=p.inline_data.data)
                 if sc.turn_complete or sc.generation_complete:
                     await self.close_lines()
+            if not got:
+                return  # the Live connection closed; run() reconnects
 
     async def close_lines(self):
         for attr in ("user_line", "agent_line"):
@@ -139,6 +184,10 @@ class DeviceSession:
                 line["final"] = True
                 if line["role"] == "caller":
                     asyncio.ensure_future(S.translate_line(line, ["crew"]))
+                if line["role"] == "crew_agent" and self.pending_note and ("as per" in line["text"].lower() or len(line["text"]) > 80):
+                    n, self.pending_note = self.pending_note, None
+                    from .case import now
+                    HUB.case["coach"]["notes"].append(dict(n, t=now(), text=line["text"].strip()))
                 HUB.changed()
             setattr(self, attr, None)
 
@@ -172,7 +221,7 @@ async def voice_ws(ws: WebSocket):
             hname = next((h["name"] for h in hs if h["id"] == hid), "")
         except Exception:
             pass
-    sess = DeviceSession(ws, role, hid, hname)
+    sess = DeviceSession(ws, role, hid, hname, ptt=bool(hello.get("ptt")))
     old = SESSIONS.get(role)
     SESSIONS[role] = sess
     if role == "hospital" and hid:

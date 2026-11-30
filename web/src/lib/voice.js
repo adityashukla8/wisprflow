@@ -15,8 +15,9 @@ class Down extends AudioWorkletProcessor {
 registerProcessor('down16k', Down);`
 
 export class VoiceLink {
-  constructor({ role, hospitalId, onStatus, onHeard, onSaid, onLevel }) {
-    Object.assign(this, { role, hospitalId, onStatus, onHeard, onSaid, onLevel })
+  constructor({ role, hospitalId, ptt, onStatus, onHeard, onSaid, onLevel }) {
+    Object.assign(this, { role, hospitalId, ptt, onStatus, onHeard, onSaid, onLevel })
+    this.talking = false
     this.playing = []
     this.playHead = 0
     this.muted = false
@@ -34,7 +35,7 @@ export class VoiceLink {
     src.connect(this.node)
     this.ws = new WebSocket(wsUrl('/ws/voice'))
     this.ws.binaryType = 'arraybuffer'
-    this.ws.onopen = () => this.ws.send(JSON.stringify({ type: 'hello', role: this.role, lang: navigator.language, hospital_id: this.hospitalId }))
+    this.ws.onopen = () => this.ws.send(JSON.stringify({ type: 'hello', role: this.role, lang: navigator.language, hospital_id: this.hospitalId, ptt: !!this.ptt }))
     this.ws.onmessage = (e) => {
       if (typeof e.data !== 'string') return this.play(e.data)
       const m = JSON.parse(e.data)
@@ -45,8 +46,10 @@ export class VoiceLink {
     }
     this.ws.onclose = () => this.onStatus?.('closed')
     this.node.port.onmessage = (e) => {
-      this.onLevel?.('in', e.data.level)
-      if (!this.muted && this.ws.readyState === 1) this.ws.send(e.data.pcm)
+      const live = !this.muted && (!this.ptt || this.talking)
+      this.onLevel?.('in', live ? e.data.level : 0)
+      // push-to-talk: while not held, send silence so other devices' speakers can't trigger this one
+      if (this.ws.readyState === 1) this.ws.send(live ? e.data.pcm : new ArrayBuffer(e.data.pcm.byteLength))
     }
   }
 
@@ -66,6 +69,13 @@ export class VoiceLink {
     this.playing.push(s)
     s.onended = () => { this.playing = this.playing.filter(x => x !== s) }
     this.onLevel?.('out', Math.sqrt(sum / f.length))
+  }
+
+  talk(on) {
+    if (!this.ptt || on === this.talking) return
+    this.talking = on
+    if (on) this.flush()
+    if (this.ws?.readyState === 1) this.ws.send(JSON.stringify({ type: 'ptt', on }))
   }
 
   flush() { this.playing.forEach(s => { try { s.stop() } catch {} }); this.playing = []; this.playHead = 0 }

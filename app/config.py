@@ -18,6 +18,9 @@ TEXT_MODEL = os.environ.get("RESQOS_TEXT_MODEL", "gemini-3.8-flash")
 TEXT_MODELS = [TEXT_MODEL] + [m for m in os.environ.get("RESQOS_TEXT_FALLBACKS", "gemini-3.5-flash").split(",") if m and m != TEXT_MODEL]
 SOURCES_URL = os.environ.get("RESQOS_SOURCES_URL", "http://127.0.0.1:8081")
 
+# Optional separate speed for the ride to hospital (simulated fleet); empty = same as the fleet default
+TRANSPORT_TIME_SCALE = float(os.environ.get("RESQOS_TRANSPORT_TIME_SCALE", "0") or 0) or None
+
 # Patient camera clip (set by the operator; empty means no clip configured)
 CAM_YOUTUBE_ID = os.environ.get("CAM_YOUTUBE_ID", "").strip()
 CAM_START = int(os.environ.get("CAM_START", "0") or 0)

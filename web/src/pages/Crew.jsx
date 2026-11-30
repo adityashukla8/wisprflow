@@ -1,8 +1,9 @@
-import { useMemo } from 'react'
+import { useMemo, useState, useEffect } from 'react'
 import CameraPanel from '../components/CameraPanel.jsx'
 import MapView from '../components/MapView.jsx'
 import Orb from '../components/Orb.jsx'
-import { ModeBadge, SimTag, Timeline } from '../components/Bits.jsx'
+import { ModeBadge, SimTag, Timeline, TalkControl } from '../components/Bits.jsx'
+import { ensureTabCapture } from '../lib/capture.js'
 import { useCase, useConfig, fmtMin } from '../lib/useCase.js'
 import { useVoice } from '../lib/useVoice.js'
 
@@ -23,8 +24,8 @@ function Vitals({ vitals, scribe }) {
             <span className="vn">{v.name}</span><span className="vv">{v.value}</span>
             <span className="vt">{Math.round((now - v.t) / 60)}m{arr.length > 1 ? ` · ${arr.length}×` : ''}</span>
           </div>) })}
-        {missing.map(k => <div key={k} className="vital miss"><span className="vn">{k}</span><span className="vv">not taken</span></div>)}
       </div>
+      {missing.length > 0 && <div className="vmiss">Not taken: {missing.join(', ')}</div>}
     </section>
   )
 }
@@ -48,15 +49,50 @@ function Finder({ finder }) {
   )
 }
 
-function Coach({ coach }) {
+const CAPS = [
+  ['drug_advisory', 'Drug advisory'],
+  ['vision_guidance', 'Vision guidance'],
+  ['vitals_capture', 'Vitals capture'],
+  ['documentation', 'Documentation'],
+]
+const CAP_LABEL = Object.fromEntries(CAPS)
+
+function Assistant({ c }) {
+  const coach = c.coach
   const notes = coach.notes.slice(-4).reverse()
+  const used = new Set(coach.notes.map(n => n.kind))
+  if (c.vitals.length) used.add('vitals_capture')
+  if (c.document) used.add('documentation')
   return (
     <section className="panel grow">
-      <header>Coach {coach.active ? <span className="pill listening">on</span> : <span className="pill idle">off</span>}</header>
-      {coach.active && coach.last_look && <div className="look"><span>Sees</span> {coach.last_look.saw}</div>}
-      {notes.length === 0 ? <div className="muted">{coach.active ? 'Watching the camera and listening' : 'Starts en route'}</div> :
-        notes.map((n, i) => <div key={i} className={`note ${n.kind}`}><div>{n.text}</div>{n.source && <a href={n.url} target="_blank" rel="noreferrer" className="src">{n.protocol_id} · {n.source}</a>}{n.saw && <div className="saw">seen: {n.saw}</div>}</div>)}
+      <header>AI Ambulance Assistant {coach.active ? <span className="pill listening">on</span> : <span className="pill idle">{c.phase === 'handover' ? 'done' : 'standby'}</span>}</header>
+      <div className="caps">{CAPS.map(([k, l]) => <span key={k} className={'cap' + (used.has(k) ? ' used' : '')}>{l}</span>)}</div>
+      {coach.camera_on && coach.active && coach.last_look && <div className="look"><span>Sees</span> {coach.last_look.saw}</div>}
+      {notes.length === 0 ? <div className="muted">{coach.active ? (coach.camera_on ? 'Watching the patient and listening' : 'Listening · camera not shared yet') : 'Guidance starts on the way to hospital'}</div> :
+        notes.map((n, i) => <div key={i} className={`note ${n.kind}`}>
+          <div className="note-cat">{CAP_LABEL[n.kind] || n.kind}</div>
+          <div>{n.text}</div>
+          {n.source && <a href={n.url} target="_blank" rel="noreferrer" className="src">As per {n.source} · {n.protocol_id}</a>}
+          {n.saw && <div className="saw">seen: {n.saw}</div>}</div>)}
     </section>
+  )
+}
+
+function DocumentView({ doc }) {
+  const [open, setOpen] = useState(true)
+  useEffect(() => { setOpen(doc.status !== 'sent') }, [doc.status])
+  if (!open) return (
+    <button className="doc-chip" onClick={() => setOpen(true)}>Handover document · confirmed · sent{doc.sent_to ? ' to ' + doc.sent_to : ''} · view</button>)
+  const rows = [['Patient', doc.one_line], ['History', doc.history], ['Findings', doc.findings], ['Treatment', doc.treatment], ['Advisories', doc.advisories]]
+    .filter(([, v]) => v && (typeof v === 'string' ? v.trim() : true))
+  return (
+    <div className="doc-view">
+      <header><span>Patient handover document{doc.status === 'sent' && <button className="doc-x" onClick={() => setOpen(false)}>hide</button>}</span>
+        <span className={'pill ' + (doc.status === 'sent' ? 'confirmed' : 'reading_back')}>{doc.status === 'sent' ? `confirmed · sent${doc.sent_to ? ' to ' + doc.sent_to : ''}` : 'draft · awaiting crew confirmation'}</span></header>
+      <dl>{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{typeof v === 'string' ? v : JSON.stringify(v)}</dd></div>)}
+        {doc.missing?.length > 0 && <div><dt>Missing</dt><dd className="miss">{doc.missing.join(', ')}</dd></div>}
+        {doc.summary && !doc.one_line && <div><dt>Summary</dt><dd>{doc.summary}</dd></div>}</dl>
+    </div>
   )
 }
 
@@ -95,24 +131,28 @@ export default function Crew() {
           {u && <span className="eta">{fmtMin(u.eta_s)}</span>}
           <ModeBadge cfg={cfg} />
           {live ? <Orb state="live" level={v.level} speaking={v.speaking} /> :
-            <button className="mic-btn" onClick={v.start} disabled={cfg && !cfg.key_set}>{cfg && !cfg.key_set ? 'key not set' : 'Start voice'}</button>}
+            <button className="mic-btn" onClick={async () => { v.start(); if (cfg?.camera?.youtube_id) ensureTabCapture() }} disabled={cfg && !cfg.key_set}>{cfg && !cfg.key_set ? 'key not set' : 'Start voice'}</button>}
         </div>
       </header>
       <main className="crew-main">
-        {['en_route', 'handover'].includes(c.phase) ? (
-          <CameraPanel active={c.coach.active || c.phase === 'en_route'} cfg={cfg} voice={v.link} frames={c.coach.frames}>
-            {c.coach.notes.length > 0 && c.coach.active && <div className="cam-note">{c.coach.notes[c.coach.notes.length - 1].text}</div>}
-          </CameraPanel>) : <Scene c={c} />}
+        <div className="crew-left">
+          {['en_route', 'handover'].includes(c.phase) ? (
+            <CameraPanel active={!!c.coach.camera_on} cfg={cfg} voice={v.link} frames={c.coach.frames}>
+              {c.coach.notes.length > 0 && c.coach.active && <div className="cam-note"><b>{CAP_LABEL[c.coach.notes[c.coach.notes.length - 1].kind] || ''}</b> {c.coach.notes[c.coach.notes.length - 1].text}</div>}
+            </CameraPanel>) : <Scene c={c} />}
+          {c.document && <DocumentView doc={c.document} />}
+        </div>
         <div className="crew-side">
           <Vitals vitals={c.vitals} scribe={c.scribe} />
           <Finder finder={c.finder} />
-          <Coach coach={c.coach} />
+          <Assistant c={c} />
         </div>
       </main>
       <footer className="crew-foot">
         <div className="feed">{feed.length === 0 ? <span className="muted">Caller line: details stream here</span> : feed.map(l => (
           <div key={l.id} className="feed-line"><b>{l.role === 'crew->caller' ? 'You asked' : 'Caller'}</b> {l.translations?.crew || l.text}</div>))}</div>
-        <div className="you">{v.said ? <span><b>Assistant:</b> {v.said}</span> : v.heard ? <span><b>Heard:</b> {v.heard}</span> : null}</div>
+        <div className="you"><div className="you-line">{v.said ? <span><b>Assistant:</b> {v.said}</span> : v.heard ? <span><b>Heard:</b> {v.heard}</span> : null}</div>
+          <TalkControl v={v} compact /></div>
       </footer>
     </div>
   )

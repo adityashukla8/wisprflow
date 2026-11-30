@@ -7,7 +7,6 @@ export default function Home() {
       <div className="home-links">
         <Link to="/caller">Caller phone</Link>
         <Link to="/crew">Ambulance tablet</Link>
-        <Link to="/hospital">Hospital ER desk</Link>
       </div>
     </div>
   )
