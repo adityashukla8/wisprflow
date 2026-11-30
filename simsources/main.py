@@ -10,7 +10,6 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
 DATA = Path(os.environ.get("RESQOS_DATA", Path(__file__).resolve().parent.parent / "data")) / "sim"
-GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 TEXT_MODEL = os.environ.get("RESQOS_TEXT_MODEL", "gemini-3.8-flash")
 TIME_SCALE = float(os.environ.get("RESQOS_SIM_TIME_SCALE", "4"))
 

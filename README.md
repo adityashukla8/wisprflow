@@ -24,19 +24,21 @@ Languages are detected from speech. Nothing is fixed to one language, and code-m
 ## Run
 
 ```bash
-cp .env.example .env      # optional: add GEMINI_API_KEY for live voice
+cp .env.example .env      # optional: set an AI backend for live voice
 docker compose up --build
 ```
 
-Open http://localhost:3000. Without a key, all three screens, the map, routing and the simulated sources still work, and the voice controls show "key not set".
+Open http://localhost:3000. Without an AI backend, all three screens, the map, routing and the simulated sources still work, and the voice controls show "key not set".
 
-Microphones on phones and tablets need HTTPS, so for multi-device use, serve the app behind HTTPS.
+Microphones on phones and tablets need HTTPS, so for multi-device use, serve the app behind HTTPS. `deploy/cloudrun.sh` deploys both services to Google Cloud Run with Vertex AI.
 
 ### Configuration (`.env`)
 
 | Variable | Purpose |
 |---|---|
-| `GEMINI_API_KEY` | Enables live voice (Gemini Live) and text tasks |
+| `GOOGLE_CLOUD_PROJECT` | Enables live voice and text tasks through Vertex AI, using the runtime's Google Cloud credentials (no key). On Cloud Run this is the service account. |
+| `RESQOS_LIVE_LOCATION`, `RESQOS_TEXT_LOCATION` | Vertex AI regions for the Live model (default `asia-south1`) and the text model (default `global`) |
+| `GEMINI_API_KEY` | Alternative backend for local use, used only when `GOOGLE_CLOUD_PROJECT` is empty |
 | `CAM_YOUTUBE_ID`, `CAM_START`, `CAM_END` | Patient camera clip (seconds) shown on the crew tablet from the en-route phase |
 | `RESQOS_SIM_TIME_SCALE` | How much faster than real time the simulated ambulances move |
 | `RESQOS_LIVE_MODEL`, `RESQOS_TEXT_MODEL` | Model overrides |

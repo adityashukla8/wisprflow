@@ -11,7 +11,6 @@ from .geo import Roads, haversine_m, load_pois
 
 ROADS: Optional[Roads] = None
 POIS: List[Dict] = []
-_client = None
 
 
 def load_world():
@@ -31,12 +30,21 @@ def in_coverage(lat: float, lon: float) -> bool:
     return b["south"] <= lat <= b["north"] and b["west"] <= lon <= b["east"]
 
 
-def genai_client():
-    global _client
-    if _client is None and config.key_set():
+_clients: Dict[str, Any] = {}
+
+
+def genai_client(kind: str = "text"):
+    """kind 'live' or 'text'. Vertex AI uses a regional endpoint for Live and the global one for text."""
+    if not config.key_set():
+        return None
+    if kind not in _clients:
         from google import genai
-        _client = genai.Client(api_key=config.GEMINI_API_KEY)
-    return _client
+        if config.use_vertex():
+            loc = config.LIVE_LOCATION if kind == "live" else config.TEXT_LOCATION
+            _clients[kind] = genai.Client(vertexai=True, project=config.GCP_PROJECT, location=loc)
+        else:
+            _clients[kind] = genai.Client(api_key=config.GEMINI_API_KEY)
+    return _clients[kind]
 
 
 async def llm_json(prompt: Any, fallback: Any) -> Any:

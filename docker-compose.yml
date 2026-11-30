@@ -4,7 +4,10 @@ services:
     ports:
       - "3000:3000"
     environment:
-      # Optional. Without it the app starts and shows every screen; live voice reads "key not set".
+      # Optional AI backend. Without one the app starts and shows every screen; live voice reads "key not set".
+      # Preferred: Vertex AI (GOOGLE_CLOUD_PROJECT + Google Cloud credentials). Alternative: GEMINI_API_KEY.
+      GOOGLE_CLOUD_PROJECT: ${GOOGLE_CLOUD_PROJECT:-}
+      GOOGLE_APPLICATION_CREDENTIALS: ${GOOGLE_APPLICATION_CREDENTIALS_IN_CONTAINER:-}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       RESQOS_SOURCES_URL: http://sources:8081
       CAM_YOUTUBE_ID: ${CAM_YOUTUBE_ID:-YMKpMXaLZdc}

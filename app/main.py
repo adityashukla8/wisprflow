@@ -130,7 +130,7 @@ async def get_config():
         scale = (await S.src_get("/health"))["time_scale"]
     except Exception:
         scale = None
-    return {"key_set": config.key_set(), "mode": "key set" if config.key_set() else "keyless", "live_model": config.LIVE_MODEL,
+    return {"key_set": config.key_set(), "mode": "key set" if config.key_set() else "keyless", "backend": config.backend(), "live_model": config.LIVE_MODEL,
             "camera": {"youtube_id": config.CAM_YOUTUBE_ID, "start": config.CAM_START, "end": config.CAM_END,
                        "credit": await clip_credit()},
             "sim_time_scale": scale, "coverage": S.coverage()}

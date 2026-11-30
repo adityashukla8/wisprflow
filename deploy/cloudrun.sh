@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Deploy ResQOS to Google Cloud Run (HTTPS, so phone/tablet microphones work).
 # Usage: PROJECT=my-gcp-project [REGION=asia-south1] ./deploy/cloudrun.sh
-# Reads GEMINI_API_KEY and CAM_* from .env if present. The project needs billing enabled.
+# Uses Vertex AI with the service's own Google Cloud identity (no API key). Reads CAM_* from .env if present.
+# The project needs billing enabled.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 : "${PROJECT:?set PROJECT to your GCP project id}"
@@ -10,7 +11,10 @@ REPO=resqos
 IMAGE="$REGION-docker.pkg.dev/$PROJECT/$REPO/resqos:$(date +%Y%m%d-%H%M%S)"
 [ -f .env ] && { set -a; . ./.env; set +a; }
 
-gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com --project "$PROJECT"
+gcloud services enable run.googleapis.com cloudbuild.googleapis.com artifactregistry.googleapis.com aiplatform.googleapis.com --project "$PROJECT"
+# Cloud Run's default service account calls Vertex AI
+SA="$(gcloud projects describe "$PROJECT" --format 'value(projectNumber)')-compute@developer.gserviceaccount.com"
+gcloud projects add-iam-policy-binding "$PROJECT" --member "serviceAccount:$SA" --role roles/aiplatform.user --condition None --quiet >/dev/null
 gcloud artifacts repositories describe "$REPO" --location "$REGION" --project "$PROJECT" >/dev/null 2>&1 ||
   gcloud artifacts repositories create "$REPO" --repository-format docker --location "$REGION" --project "$PROJECT"
 gcloud builds submit --tag "$IMAGE" --project "$PROJECT" .
@@ -26,7 +30,9 @@ SOURCES_URL=$(gcloud run services describe resqos-sources --region "$REGION" --p
 ENV_FILE=$(mktemp); trap 'rm -f "$ENV_FILE"' EXIT
 cat > "$ENV_FILE" <<EOF
 RESQOS_SOURCES_URL: "$SOURCES_URL"
-GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+GOOGLE_CLOUD_PROJECT: "$PROJECT"
+RESQOS_LIVE_LOCATION: "${RESQOS_LIVE_LOCATION:-asia-south1}"
+RESQOS_TEXT_LOCATION: "${RESQOS_TEXT_LOCATION:-global}"
 CAM_YOUTUBE_ID: "${CAM_YOUTUBE_ID:-}"
 CAM_START: "${CAM_START:-0}"
 CAM_END: "${CAM_END:-0}"

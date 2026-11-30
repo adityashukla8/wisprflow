@@ -55,7 +55,7 @@ class DeviceSession:
         )
 
     async def run(self):
-        client = S.genai_client()
+        client = S.genai_client("live")
         async with client.aio.live.connect(model=config.LIVE_MODEL, config=self.live_config()) as live:
             self.live = live
             await self.to_browser({"type": "status", "state": "live", "model": config.LIVE_MODEL})
